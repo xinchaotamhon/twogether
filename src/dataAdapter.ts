@@ -6,9 +6,9 @@ import {
 } from "./approvedCurriculum";
 import {
   EMPOWER_KNOWLEDGE_CARDS,
-  EMPOWER_VOCABULARY_DRAFT_CARDS,
-  EMPOWER_VOCABULARY_REVIEW_EDGE,
-  EMPOWER_VOCABULARY_REVIEW_NODE,
+  EMPOWER_VOCABULARY_CARDS,
+  EMPOWER_VOCABULARY_EDGE,
+  EMPOWER_VOCABULARY_NODE,
 } from "./empowerCurriculum";
 import { applyRating, createInitialFsrsCard } from "./scheduler";
 import type {
@@ -195,10 +195,10 @@ export function createLocalDataAdapter(
   const cards = [
     ...APPROVED_ENGLISH_CARDS,
     ...EMPOWER_KNOWLEDGE_CARDS,
-    ...EMPOWER_VOCABULARY_DRAFT_CARDS,
+    ...EMPOWER_VOCABULARY_CARDS,
   ];
-  const nodes = [...APPROVED_ENGLISH_NODES, EMPOWER_VOCABULARY_REVIEW_NODE];
-  const edges = [...APPROVED_ENGLISH_EDGES, EMPOWER_VOCABULARY_REVIEW_EDGE];
+  const nodes = [...APPROVED_ENGLISH_NODES, EMPOWER_VOCABULARY_NODE];
+  const edges = [...APPROVED_ENGLISH_EDGES, EMPOWER_VOCABULARY_EDGE];
 
   const load = (): LocalStore => {
     const raw = storage.getItem(LOCAL_DATA_STORAGE_KEY);

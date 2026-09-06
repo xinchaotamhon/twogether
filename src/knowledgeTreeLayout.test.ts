@@ -25,7 +25,7 @@ describe("bottom-root knowledge projection", () => {
     );
   });
 
-  it("uses a prerequisite as a visible branch when it is the only parent", () => {
+  it("uses one prerequisite as the primary memory-tree anchor when it is the only parent", () => {
     const edges: ConceptEdge[] = [
       { from: "english", to: "react", type: "prerequisite" },
     ];
@@ -33,7 +33,7 @@ describe("bottom-root knowledge projection", () => {
     expect(layout.positions.get("english")!.rank).toBe(1);
     expect(layout.positions.get("react")!.rank).toBe(2);
     expect(layout.skeletonEdges).toContainEqual(edges[0]);
-    expect(layout.overlayEdges).toEqual([]);
+    expect(layout.secondaryRelations).toEqual([]);
   });
 
   it("renders a multi-parent node once, choosing one tree parent while retaining the other relation", () => {
@@ -46,7 +46,24 @@ describe("bottom-root knowledge projection", () => {
     );
     expect([...layout.positions.keys()].filter((id) => id === "shared")).toHaveLength(1);
     expect(layout.skeletonEdges.filter((edge) => edge.to === "shared")).toHaveLength(1);
-    expect(layout.overlayEdges.filter((edge) => edge.to === "shared")).toHaveLength(1);
+    expect(layout.secondaryRelations.filter((edge) => edge.to === "shared")).toHaveLength(1);
+  });
+
+  it("retains cross-links as secondary information without adding another visible parent", () => {
+    const layout = projectKnowledgeLayout(
+      [node("root"), node("branch"), node("example")],
+      [
+        { from: "root", to: "branch", type: "part_of" },
+        { from: "branch", to: "example", type: "part_of" },
+        { from: "root", to: "example", type: "applies_to" },
+      ],
+    );
+    expect(layout.skeletonEdges.filter((edge) => edge.to === "example")).toHaveLength(1);
+    expect(layout.secondaryRelations).toContainEqual({
+      from: "root",
+      to: "example",
+      type: "applies_to",
+    });
   });
 
   it("fans sibling branches around their parent instead of placing the curriculum in one flat row", () => {

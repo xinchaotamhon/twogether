@@ -1,19 +1,29 @@
 import { describe, expect, it } from "vitest";
 import {
+  EMPOWER_ALL_CARDS,
   EMPOWER_KNOWLEDGE_CARDS,
-  EMPOWER_VOCABULARY_DRAFT_CARDS,
+  EMPOWER_VOCABULARY_CARDS,
 } from "./empowerCurriculum";
 import { glossaryTermsFor } from "./glossary";
 
 describe("Empower A2 runtime curriculum", () => {
   it("resolves every declared glossary term for all 81 cards", () => {
-    const cards = [...EMPOWER_KNOWLEDGE_CARDS, ...EMPOWER_VOCABULARY_DRAFT_CARDS];
+    const cards = EMPOWER_ALL_CARDS;
     expect(cards).toHaveLength(81);
     for (const card of cards) {
       const refs = card.glossary_refs ?? [];
       expect(refs.length, card.id).toBeGreaterThan(0);
       expect(glossaryTermsFor(refs), card.id).toHaveLength(new Set(refs).size);
     }
+  });
+
+  it("publishes the exact seven Vocabulary Focus cards from Hiệp's approval", () => {
+    expect(EMPOWER_VOCABULARY_CARDS).toHaveLength(7);
+    expect(
+      EMPOWER_VOCABULARY_CARDS.every(
+        (card) => card.status === "published" && card.reviewer === "hiep",
+      ),
+    ).toBe(true);
   });
 
   it("answers the corrected school-to-library transfer situation", () => {

@@ -11,7 +11,7 @@ export interface KnowledgePosition {
 export interface ProjectedKnowledgeLayout {
   positions: Map<string, KnowledgePosition>;
   skeletonEdges: Array<ConceptEdge & { virtual?: boolean }>;
-  overlayEdges: ConceptEdge[];
+  secondaryRelations: ConceptEdge[];
   entryNodeIds: string[];
   stageWidth: number;
   stageHeight: number;
@@ -21,8 +21,8 @@ export interface ProjectedKnowledgeLayout {
  * Projects the content DAG into a readable, bottom-root presentation.
  * The complete DAG remains intact. One deterministic incoming relation per
  * node becomes the visual trunk/branch skeleton; every other relation remains
- * an overlay. This makes the map look like a tree without pretending a concept
- * has only one legitimate prerequisite.
+ * available as secondary information. The canvas draws one calm botanical
+ * structure while the complete DAG is still inspectable.
  */
 export function projectKnowledgeLayout(
   nodes: readonly ConceptNode[],
@@ -32,11 +32,12 @@ export function projectKnowledgeLayout(
   const horizontalGap = options.horizontalGap ?? 250;
   const verticalGap = options.verticalGap ?? 205;
   const nodeIds = new Set(nodes.map((node) => node.id));
-  const structuralEdges = edges.filter(
+  const validEdges = edges.filter(
+    (edge) => nodeIds.has(edge.from) && nodeIds.has(edge.to),
+  );
+  const structuralEdges = validEdges.filter(
     (edge) =>
-      (edge.type === "part_of" || edge.type === "prerequisite") &&
-      nodeIds.has(edge.from) &&
-      nodeIds.has(edge.to),
+      edge.type === "part_of" || edge.type === "prerequisite",
   );
   const hasVisualParent = new Set(structuralEdges.map((edge) => edge.to));
   const entryNodeIds = nodes
@@ -73,7 +74,7 @@ export function projectKnowledgeLayout(
   }
 
   const chosenKeys = new Set(chosenParentEdges.map((edge) => `${edge.from}\u0000${edge.to}\u0000${edge.type}`));
-  const overlayEdges = structuralEdges.filter(
+  const secondaryRelations = validEdges.filter(
     (edge) => !chosenKeys.has(`${edge.from}\u0000${edge.to}\u0000${edge.type}`),
   );
   const skeletonEdges: Array<ConceptEdge & { virtual?: boolean }> = [
@@ -139,7 +140,7 @@ export function projectKnowledgeLayout(
   return {
     positions,
     skeletonEdges,
-    overlayEdges,
+    secondaryRelations,
     entryNodeIds,
     stageWidth,
     stageHeight,

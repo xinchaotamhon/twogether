@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { COLLECTION_FIXTURES, cardsInCollection, createRunPlan, dueCardIdsForCollection, qualifyRun, wouldCreatePrerequisiteCycle } from "./collections";
 import { APPROVED_ENGLISH_CARDS, APPROVED_ENGLISH_COLLECTIONS, APPROVED_ENGLISH_EDGES } from "./approvedCurriculum";
-import { EMPOWER_KNOWLEDGE_CARDS, EMPOWER_KNOWLEDGE_COLLECTIONS, EMPOWER_VOCABULARY_COLLECTION } from "./empowerCurriculum";
+import { EMPOWER_KNOWLEDGE_CARDS, EMPOWER_KNOWLEDGE_COLLECTIONS, EMPOWER_VOCABULARY_CARDS, EMPOWER_VOCABULARY_COLLECTION } from "./empowerCurriculum";
 import { createInitialFsrsCard } from "./scheduler";
 import type { LearnerSnapshot } from "./types";
 
@@ -16,11 +16,12 @@ describe("collection domain", () => {
     expect(cardsInCollection(cards, COLLECTION_FIXTURES[0])).toHaveLength(8);
   });
 
-  it("adds 74 coursebook knowledge cards while keeping seven vocabulary cards in review", () => {
+  it("publishes all 81 coursebook cards after the exact second owner approval", () => {
     expect(EMPOWER_KNOWLEDGE_CARDS).toHaveLength(74);
     expect(EMPOWER_KNOWLEDGE_COLLECTIONS).toHaveLength(7);
     expect(EMPOWER_KNOWLEDGE_COLLECTIONS.flatMap((collection) => collection.cardIds)).toHaveLength(74);
-    expect(EMPOWER_VOCABULARY_COLLECTION.status).toBe("review");
+    expect(EMPOWER_VOCABULARY_CARDS).toHaveLength(7);
+    expect(EMPOWER_VOCABULARY_COLLECTION.status).toBe("published");
     expect(EMPOWER_VOCABULARY_COLLECTION.cardIds).toHaveLength(7);
   });
 

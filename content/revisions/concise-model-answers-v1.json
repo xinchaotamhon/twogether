@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "revision_id": "concise-model-answers-v1-2026-09-06",
+  "status": "owner_directed_runtime_revision",
+  "decided_by": "hiep",
+  "authored_by": "codex",
+  "reason": "Model answers must be compact recall seeds: clear, simple and easy to retrieve, while preserving precise technical keywords. Deeper reasoning belongs in explanation and must not be repeated in model_answer.",
+  "source_packets": [
+    {
+      "path": "content/drafts/english-core-beginner-revision-v2.json",
+      "sha256": "c49057ca566a91933bfe26bc667c8e407d476687a78d6b7457d200c069343b5c",
+      "card_count": 89
+    },
+    {
+      "path": "content/drafts/empower-a2-coursebook-final-review-v1.json",
+      "sha256": "d6488abe34c4416e32ca1cd3ce9a16e97765d22a8cbdc5e31349c4dcf41e1af5",
+      "card_count": 81
+    }
+  ],
+  "review_contract": {
+    "primary_test": "The first sentence should answer the prompt directly and leave one stable idea or operation the learner can recall.",
+    "normal_shape": "Prefer one compact statement; add one short worked example or contrast only when the prompt cannot be answered honestly without it.",
+    "soft_length_signal": "About 18-32 whitespace-delimited words is the normal target. Up to about 40 is acceptable for a necessary worked example, contrast or production answer.",
+    "manual_review_signal": "Review answers above about 40 words or three sentences, but never shorten only to satisfy a count.",
+    "keep": [
+      "precise technical keywords",
+      "the minimum mechanism needed for honest self-grading",
+      "one essential worked answer when the prompt asks for production",
+      "source meaning, examples that carry the distinction, and provenance"
+    ],
+    "move_out_of_model_answer": [
+      "a second explanation of why the answer works",
+      "grading instructions already present in the prompt",
+      "extra examples that do not change the distinction",
+      "caveats that belong in explanation or boundary cards"
+    ]
+  },
+  "audit_summary_before": {
+    "total_cards": 170,
+    "core_cards": 89,
+    "empower_cards": 81,
+    "all_mean_words": 39.7,
+    "all_median_words": 39,
+    "all_p90_words": 53,
+    "all_max_words": 73,
+    "answers_over_45_words": 53,
+    "answers_over_55_words": 15
+  },
+  "prompt_scope_blockers": [
+    {
+      "card_id": "core-en-16",
+      "reason": "The prompt asks for several functions of be, do and have plus the generative-learning argument; a truly single-focus answer requires splitting or narrowing the prompt."
+    },
+    {
+      "card_id": "core-en-24",
+      "reason": "The prompt combines two different wh-question constructions and an explanation of why their operations differ."
+    },
+    {
+      "card_id": "core-en-25",
+      "reason": "The prompt asks for three abstract systems and a worked analysis of a fourth-layer verb string."
+    },
+    {
+      "card_id": "core-en-27",
+      "reason": "The prompt requires a three-way aspect contrast; this is useful but not one retrieval target."
+    },
+    {
+      "card_id": "core-en-31",
+      "reason": "The prompt requires three produced sentences and an additional duration-versus-experience boundary."
+    },
+    {
+      "card_id": "core-en-46",
+      "reason": "The prompt asks for three successive expansions, the remaining core after every step, and the function of each addition."
+    },
+    {
+      "card_id": "core-en-63",
+      "reason": "The prompt combines the shadowing procedure with three separate listening diagnostics."
+    },
+    {
+      "card_id": "core-en-73",
+      "reason": "The prompt requires four production stages before the final sentence."
+    },
+    {
+      "card_id": "core-en-74",
+      "reason": "The prompt asks for three transformations and a separate meaning explanation after each."
+    },
+    {
+      "card_id": "core-en-78",
+      "reason": "The prompt combines four-layer analysis, lexical replacement and active-voice production."
+    },
+    {
+      "card_id": "core-en-80",
+      "reason": "The prompt combines teach-back, three examples and a boundary; it should become a small bundle if short recall is the priority."
+    }
+  ],
+  "overrides": [
+    {
+      "card_id": "core-en-01",
+      "model_answer": "Câu tổ chức một sự việc theo vai trò: ‘The child’ là subject/người làm, ‘opened’ là verb/sự việc, ‘the door’ là object/vật chịu tác động. Toàn nhóm là một clause."
+    },
+    {
+      "card_id": "core-en-03",
+      "model_answer": "Trong trật tự mặc định, noun phrase trước verb là subject/người đuổi; sau verb là object/vật bị đuổi. Đổi chỗ hai noun phrase thì vai trò và nghĩa đổi."
+    },
+    {
+      "card_id": "core-en-04",
+      "model_answer": "‘The quiet room’ chỉ gọi tên một đối tượng nên là noun phrase. ‘The room is quiet’ tổ chức một nhận định có thể đúng hoặc sai nên là clause."
+    },
+    {
+      "card_id": "core-en-05",
+      "model_answer": "Khuôn subject–verb–object chỉ là mặc định. ‘The window broke’ không có object; ‘The window was broken’ là passive, đưa vật chịu tác động lên đầu và có thể bỏ tác nhân."
+    },
+    {
+      "card_id": "core-en-07",
+      "model_answer": "Ví dụ: ‘I finished my notes.’ I = subject; finished = finite verb đánh dấu quá khứ; my notes = object. Đây là một clause hoàn chỉnh."
+    },
+    {
+      "card_id": "core-en-09",
+      "model_answer": "Has là finite auxiliary, gánh tense/agreement của clause. Walked là non-finite lexical verb, mang nghĩa đi bộ. Hai từ chia nhau chức năng ngữ pháp và nội dung."
+    },
+    {
+      "card_id": "core-en-10",
+      "model_answer": "Be tạo progressive/passive; do tạo câu hỏi/phủ định khi chưa có auxiliary; have + V3 tạo perfect. Cả ba là auxiliaries khi làm những công việc này."
+    },
+    {
+      "card_id": "core-en-11",
+      "model_answer": "‘She walks’: walks vừa mang nghĩa vừa là finite verb. ‘She is walking’: is là finite auxiliary; walking là non-finite verb mang sự việc và progressive aspect."
+    },
+    {
+      "card_id": "core-en-12",
+      "model_answer": "‘I have a car’: have là lexical verb sở hữu, theo sau noun phrase. ‘I have finished’: have là auxiliary, theo sau V3 để tạo perfect."
+    },
+    {
+      "card_id": "core-en-13",
+      "model_answer": "Agreement với subject số ít là cơ chế chung, nhưng hình thức khác nhau: work → works, go → goes; have → has và be → is là irregular forms."
+    },
+    {
+      "card_id": "core-en-15",
+      "model_answer": "‘They leave early’: leave vừa mang nghĩa vừa là finite verb. ‘They have left’: have là finite auxiliary; left là non-finite lexical verb."
+    },
+    {
+      "card_id": "core-en-16",
+      "model_answer": "Học theo chức năng: be nối trạng thái/tạo progressive hoặc passive; do tạo hỏi/phủ định; have + V3 tạo perfect. Một số ít cơ chế sinh ra nhiều câu."
+    },
+    {
+      "card_id": "core-en-23",
+      "model_answer": "Ví dụ: ‘I study at night. Do I study at night? I do not study at night.’ Do tổ chức hỏi/phủ định; study giữ base form và nghĩa chính."
+    },
+    {
+      "card_id": "core-en-24",
+      "model_answer": "‘Who sent the message?’ hỏi subject nên không cần did. ‘What did Hoàng send?’ hỏi object nên subject còn lại, did tạo câu hỏi và send về base form."
+    },
+    {
+      "card_id": "core-en-25",
+      "model_answer": "Tense định vị quanh mốc nói; aspect chọn cách nhìn sự việc; modality biểu thị chắc chắn/khả năng/nghĩa vụ. ‘They must have left’: must = modality; have left = việc trước mốc nói."
+    },
+    {
+      "card_id": "core-en-26",
+      "model_answer": "Past form không chỉ mã hóa thời gian; nó còn tạo khoảng cách giả định. ‘If I knew…’ nói điều trái thực tế hiện tại, không kể một lần biết trong quá khứ."
+    },
+    {
+      "card_id": "core-en-27",
+      "model_answer": "‘I read… yesterday’ = past event; ‘I was reading… when you called’ = ongoing viewpoint; ‘I had read… before…’ = completed-before-past viewpoint. Khác biệt chính là aspect."
+    },
+    {
+      "card_id": "core-en-28",
+      "model_answer": "Will: quyết định tức thời/dự đoán. Be going to: ý định có trước/bằng chứng hiện tại. Present progressive: arrangement đã sắp xếp. Ba constructions không luôn thay thế nhau."
+    },
+    {
+      "card_id": "core-en-29",
+      "model_answer": "Bảng 12 thì trộn tense, aspect, modality và context. ‘She has left’ gồm present have + V3 tạo perfect; cách hiểu cụ thể vẫn phụ thuộc context."
+    },
+    {
+      "card_id": "core-en-30",
+      "model_answer": "May = khả năng; have = nhìn từ mốc sau; been waiting = progressive. Cả chuỗi: có khả năng việc chờ đã diễn tiến tới mốc đang xét."
+    },
+    {
+      "card_id": "core-en-31",
+      "model_answer": "‘I study English every day’ = habit; ‘I am studying English now’ = đang diễn ra; ‘I have studied English for two years’ = duration tới hiện tại. Experience: ‘I have studied English before.’"
+    },
+    {
+      "card_id": "core-en-32",
+      "model_answer": "Could tạo khoảng cách và thường làm request bớt trực tiếp; can trực tiếp hơn. Could ở đây không chỉ quá khứ, và độ lịch sự còn phụ thuộc quan hệ, giọng nói, context."
+    },
+    {
+      "card_id": "core-en-34",
+      "model_answer": "Idea là head noun; a giới thiệu một referent chưa xác định; useful mô tả nó; surprisingly bổ nghĩa cho useful. Cả nhóm là noun phrase."
+    },
+    {
+      "card_id": "core-en-36",
+      "model_answer": "A dog giới thiệu referent mới; the dog đánh dấu referent đã nhận diện được trong discourse. Determiner cho biết người nghe phải xác định đối tượng thế nào."
+    },
+    {
+      "card_id": "core-en-37",
+      "model_answer": "Dogs không có determiner để nói khái quát về loài; the dogs chỉ một nhóm cụ thể người nghe nhận diện được. Zero determiner cũng mang meaning."
+    },
+    {
+      "card_id": "core-en-38",
+      "model_answer": "Some tea trong lời mời gợi một lượng có sẵn; any tea trong câu hỏi trung tính không giả định trà có sẵn. Determiner phản ánh mục đích và kỳ vọng."
+    },
+    {
+      "card_id": "core-en-39",
+      "model_answer": "Một cửa đã biết: ‘Please close the door.’ Bất kỳ cửa nào: ‘Please close any door in the hallway.’ Determiner đổi theo mức xác định của referent."
+    },
+    {
+      "card_id": "core-en-40",
+      "model_answer": "‘A woman entered. She carried a folder.’ Nếu thêm một phụ nữ khác, dùng noun phrase rõ: ‘The first woman carried a folder’; tránh pronoun mơ hồ."
+    },
+    {
+      "card_id": "core-en-42",
+      "model_answer": "Verb có valency khác nhau: sleep cần subject; give thường cần thing + recipient; depend cần on + complement. Biết nghĩa verb chưa đủ để biết pattern đi kèm."
+    },
+    {
+      "card_id": "core-en-51",
+      "model_answer": "Active bắt đầu từ agent: ‘A storm damaged the roof.’ Passive bắt đầu từ patient: ‘The roof was damaged by a storm.’ Chọn passive để giữ roof làm topic hoặc bỏ agent."
+    },
+    {
+      "card_id": "core-en-56",
+      "model_answer": "‘A laptop arrived. It had a bright screen. A tablet arrived later, but the laptop was faster.’ A giới thiệu referent; it nhắc lại; noun phrase rõ tránh mơ hồ."
+    },
+    {
+      "card_id": "core-en-61",
+      "model_answer": "Âm tiết không nhấn có thể co hoặc nối khi tốc độ tăng; âm tiết nổi bật vẫn dẫn focus. Stress-timed là xu hướng nhịp, không phải các khoảng cách bằng nhau tuyệt đối."
+    },
+    {
+      "card_id": "core-en-63",
+      "model_answer": "Khi shadowing, kiểm ba thứ: thought groups, prominence và weak forms/linking. Ví dụ đổi ‘I NEED the blue one’ thành ‘I WANT…’ nhưng giữ cùng thought group."
+    },
+    {
+      "card_id": "core-en-66",
+      "model_answer": "Ưu tiên chunk vừa gặp thường xuyên vừa sắp cần dùng; ít gặp/ít cần dùng học sau. Frequency định hướng thứ tự, còn mục tiêu và context điều chỉnh."
+    },
+    {
+      "card_id": "core-en-69",
+      "model_answer": "‘Make a decision’ là collocation: cộng đồng dùng make + decision theo quy ước. Kiểm bằng collocation dictionary/corpus hoặc nhiều ví dụ thật, không dịch từng từ."
+    },
+    {
+      "card_id": "core-en-71",
+      "model_answer": "Nghĩa gốc break là làm mất nguyên vẹn; break a rule, break the news và the news broke là conventional extensions. Dùng hình ảnh để đoán, rồi kiểm bằng context."
+    },
+    {
+      "card_id": "core-en-72",
+      "model_answer": "Với make a decision: gọi lại từ meaning; dùng trong context mới; rồi tự dùng cho người khác. Mỗi lần phải retrieve và đổi context, không chép câu cũ."
+    },
+    {
+      "card_id": "core-en-77",
+      "model_answer": "Ví dụ prominence: nguyên lý chỉ cho biết cần kiểm focus; vẫn phải nghe input đa dạng và nhận feedback thật. Nguyên lý không thay thế âm thanh, collocation hay interaction."
+    },
+    {
+      "card_id": "core-en-78",
+      "model_answer": "The proposal = patient/subject; might = modality; have = trước mốc nói; been rejected = passive. Active: ‘The committee might have delayed the proposal.’ Agent thật vẫn cần context."
+    },
+    {
+      "card_id": "core-en-80",
+      "model_answer": "Ví dụ: finite verb tổ chức clause. ‘She works’, ‘Does she work?’ và ‘She can work’ cho ba ứng dụng. Boundary: collocation và context không suy hết từ nguyên lý này."
+    },
+    {
+      "card_id": "core-en-bridge-02",
+      "model_answer": "‘She walks’: walks mang sự việc và là finite verb. ‘She is walking’: walking mang sự việc/progressive aspect; is là finite auxiliary."
+    }
+  ]
+}

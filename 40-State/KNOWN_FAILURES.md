@@ -1,6 +1,6 @@
 ---
-last_verified: 2026-09-04
-verified_by: Codex session-study/content audit
+last_verified: 2026-09-06
+verified_by: Codex concise-content, library and botanical-tree audit
 status: active
 ---
 
@@ -119,8 +119,29 @@ status: active
 - Disposition: audited paired revisions now enter at the base-card boundary; workspace edits take precedence and study renders that merged card unchanged.
 - Regression: `src/approvedCurriculum.test.ts` and `content.learning-support-contract` preserve v2/revision authority and prohibit the old current-card overlay.
 
-## UI-005 — Initial tree fit clipped branches on small phones
+## UI-005 — A whole-tree phone view made cards too small, while a close view leaves distant branches off-screen
 
-- Reproduction: at 360×640, the old fit minimum of 0.46 placed Time, Aspect & Modality outside the viewport even before pan/zoom.
-- Disposition: lower both fit and viewport minimum to 0.08 with padded overview; retain explicit zoom/pan. Content-fit tests open multiple distant branches at this size with real pointer clicks.
-- Regression: `e2e/card-content-fit.spec.ts` through the required browser gate.
+- Reproduction: fitting every branch into 360×640 makes node text and tap targets tiny; starting near readable scale necessarily puts distant leaves outside the viewport.
+- Disposition: phones now open at a readable/tappable scale around the central trunk. The learner can pan naturally or press `Vừa màn hình` for the full overview, then zoom into another branch. All three controls stay above navigation; the phone minimap is hidden because it duplicated the overview and covered the root.
+- Regression: `e2e/p0.spec.ts` gates initial node size and control/navigation non-overlap. `e2e/card-content-fit.spec.ts` uses the real `Vừa màn hình` control before opening distant branches at 360×640.
+
+## CONTENT-006 — A source chapter label was mistaken for a new-word review type
+
+- Symptom: seven mechanism/usage cards from an Empower section named `Vocabulary Focus` remained in an item-by-item review panel even after Hiệp repeatedly said only actual new words should require review.
+- Root cause: runtime classification used the `coursebook-a2-vocab-*` ID prefix/source section instead of the card's learning target.
+- Disposition: fixed by Hiệp's exact seven-ID approval manifest and ADR-0022. All 81 Empower cards are published from the unchanged source packet. Future advance review is reserved for explicit lexeme records (new word/phrase form, sense, pronunciation or use), not source headings.
+- Regression: `content.empower-a2-review-contract`, `src/empowerCurriculum.test.ts` and the compact-library browser test.
+
+## CONTENT-007 — Main answers were too long to retrieve reliably
+
+- Symptom: many correct Core answers mixed the recall target, mechanism and multiple examples into one paragraph.
+- Impact: the learner could understand the reveal but could not form a stable, honestly gradable memory target.
+- Disposition: 41 owner-directed runtime overrides now use compact recall seeds while preserving technical keywords; deeper reasoning remains in `explanation`. The immutable approved source packet is unchanged.
+- Regression: `src/conciseAnswers.test.ts` and `content.personal-style-contract` validate the versioned revision; Human study feedback still outranks a mechanical word count.
+
+## UI-006 — The tree and card library exposed too much at once
+
+- Symptom: solid and dashed DAG edges crossed the canvas, while the card page rendered large answer/transfer previews for many cards.
+- Impact: the map did not read as one tree and an individual card was hard to find or edit.
+- Disposition: the canvas now renders one solid primary memory-tree skeleton and moves other semantic relations behind `Liên kết học thêm`. The library is searchable, filterable and paginated; answer/explanation/transfer/actions render only after `Sửa`.
+- Regression: layout unit tests plus `browser.p0-contract` cover the single-edge language, relation inspector and compact edit-on-demand catalogue.

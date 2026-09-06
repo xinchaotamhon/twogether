@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   Background,
   Controls,
@@ -29,6 +29,7 @@ interface KnowledgeNodeData extends Record<string, unknown> {
   availableCount: number;
   sessionOnly: boolean;
   onStartCollection: (collection: CardCollection) => void;
+  onInspect: (nodeId: string) => void;
 }
 type KnowledgeFlowNode = FlowNode<KnowledgeNodeData, "knowledge">;
 type KnowledgeFlowEdge = FlowEdge<{ relation: string }, "knowledge">;
@@ -129,14 +130,14 @@ const treeKindLabels: Record<DisplayNode["kind"], string> = {
 };
 
 function KnowledgeNode({ data }: NodeProps<KnowledgeFlowNode>) {
-  const { displayNode: node, progress, collection, availableCount, sessionOnly, onStartCollection } = data;
+  const { displayNode: node, progress, collection, availableCount, sessionOnly, onStartCollection, onInspect } = data;
   const content = <>
     <span className="node-kind">{treeKindLabels[node.kind]}</span>
     <strong>{node.title}</strong>
     {!sessionOnly && <span className="tree-node-meter" aria-hidden="true"><i style={{ width: `${progress.percent}%` }} /></span>}
     <span className="tree-node-progress">
       {collection && availableCount
-        ? `Bấm để học · ${availableCount} thẻ`
+        ? `Học · ${availableCount} thẻ`
         : collection
           ? `${progress.count} thẻ từ mới đang chờ duyệt`
           : progress.count
@@ -150,13 +151,14 @@ function KnowledgeNode({ data }: NodeProps<KnowledgeFlowNode>) {
     {collection && availableCount > 0
       ? <button type="button" className="flow-knowledge-node-action nodrag nopan" onClick={() => onStartCollection(collection)} aria-label={`Học bộ ${collection.title}, ${availableCount} thẻ`}>{content}</button>
       : <div className="flow-knowledge-node-static">{content}</div>}
+    {!node.virtual && <button type="button" className="flow-knowledge-node-info nodrag nopan" onClick={() => onInspect(node.id)} aria-label={`Xem liên kết của ${node.title}`}>i</button>}
     <Handle type="target" position={Position.Bottom} isConnectable={false} className="knowledge-handle" />
   </div>;
 }
 
-function KnowledgeEdge({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data }: EdgeProps<KnowledgeFlowEdge>) {
+function KnowledgeEdge({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition }: EdgeProps<KnowledgeFlowEdge>) {
   const [path] = getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition });
-  return <path id={id} data-testid="tree-link" className={`flow-knowledge-edge ${data?.relation ?? "part_of"}`} d={path} fill="none" />;
+  return <path id={id} data-testid="tree-link" className="flow-knowledge-edge growth" d={path} fill="none" />;
 }
 const nodeTypes = { knowledge: KnowledgeNode };
 const edgeTypes = { knowledge: KnowledgeEdge };
@@ -178,6 +180,8 @@ export function KnowledgeMap({
   sessionOnly?: boolean;
   onStartCollection: (collection: CardCollection) => void;
 }) {
+  const [inspectedNodeId, setInspectedNodeId] = useState<string | null>(null);
+  const phoneInitialView = typeof window !== "undefined" && window.matchMedia("(max-width: 560px)").matches;
   const domainProjection = useMemo(() => addDomainBranches(nodes, edges), [nodes, edges]);
   const projection = useMemo(() => addCollectionBranches(domainProjection.nodes, domainProjection.edges, collections), [collections, domainProjection]);
   const displayNodes: DisplayNode[] = useMemo(() => [UNIVERSAL_ROOT, ...projection.nodes], [projection.nodes]);
@@ -228,28 +232,43 @@ export function KnowledgeMap({
       id: node.id,
       type: "knowledge",
       position: { x: position.x - 112, y: position.y - 70 },
-      data: { displayNode: node, progress, collection, availableCount, sessionOnly, onStartCollection },
+      data: { displayNode: node, progress, collection, availableCount, sessionOnly, onStartCollection, onInspect: setInspectedNodeId },
       draggable: false,
       connectable: false,
       selectable: false,
       ariaLabel: collection && availableCount ? `${node.title}. Bấm để học ${availableCount} thẻ.` : `${node.title}. ${progress.published} thẻ học ngay.`,
     };
   }), [cards, collectionByRootNode, displayNodes, layout.positions, onStartCollection, progressByNodeId, sessionOnly]);
-  const projectedEdges = [...layout.skeletonEdges, ...layout.overlayEdges];
-  const flowEdges: KnowledgeFlowEdge[] = useMemo(() => projectedEdges.map((edge, index) => ({
+  const flowEdges: KnowledgeFlowEdge[] = useMemo(() => layout.skeletonEdges.map((edge, index) => ({
     id: `${edge.from}-${edge.to}-${edge.type}-${index}`,
     source: edge.from,
     target: edge.to,
     type: "knowledge",
-    data: { relation: edge.type },
-    ariaLabel: `${labelFor(edge.from)} ${edge.type === "prerequisite" ? "học trước" : "thuộc về"} ${labelFor(edge.to)}`,
-  })), [displayNodes, projectedEdges]);
+    data: { relation: "growth" },
+    ariaLabel: `${labelFor(edge.to)} mọc từ ${labelFor(edge.from)} trên cây ghi nhớ`,
+  })), [displayNodes, layout.skeletonEdges]);
+
+  const inspectedNode = inspectedNodeId
+    ? displayNodes.find((node) => node.id === inspectedNodeId)
+    : null;
+  const inspectedRelations = inspectedNodeId
+    ? projection.edges.filter((edge) => edge.from === inspectedNodeId || edge.to === inspectedNodeId)
+    : [];
+  const describeRelation = (edge: ConceptEdge) => {
+    const outgoing = edge.from === inspectedNodeId;
+    const other = labelFor(outgoing ? edge.to : edge.from);
+    if (edge.type === "prerequisite") return outgoing ? `Mở đường tới: ${other}` : `Nền nên học trước: ${other}`;
+    if (edge.type === "part_of") return outgoing ? `Tỏa ra nhánh: ${other}` : `Mọc từ nhánh: ${other}`;
+    if (edge.type === "contrasts_with") return `Đối chiếu với: ${other}`;
+    if (edge.type === "applies_to") return outgoing ? `Áp dụng vào: ${other}` : `Nhận áp dụng từ: ${other}`;
+    return outgoing ? `Có ví dụ: ${other}` : `Là ví dụ của: ${other}`;
+  };
 
   return <section className="map-page map-home" data-testid="map-home">
     <div className="map-home-stage">
       <div className="knowledge-flow" data-testid="knowledge-tree">
         <div className="knowledge-flow-canvas" data-testid="tree-map">
-          <ReactFlow nodes={flowNodes} edges={flowEdges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} fitView fitViewOptions={{ padding: 0.18, minZoom: 0.08, maxZoom: 1.08 }} minZoom={0.08} maxZoom={2.2} nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} deleteKeyCode={null} panOnDrag zoomOnPinch zoomOnScroll zoomOnDoubleClick ariaLabelConfig={{ "node.a11yDescription.default": "Nhánh có dòng Bấm để học sẽ mở ngay bộ thẻ tương ứng." }}>
+          <ReactFlow nodes={flowNodes} edges={flowEdges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} fitView fitViewOptions={{ padding: phoneInitialView ? 0.08 : 0.18, minZoom: phoneInitialView ? 0.44 : 0.08, maxZoom: 1.08 }} minZoom={0.08} maxZoom={2.2} nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} deleteKeyCode={null} panOnDrag zoomOnPinch zoomOnScroll zoomOnDoubleClick ariaLabelConfig={{ "node.a11yDescription.default": "Nhánh có dòng Bấm để học sẽ mở ngay bộ thẻ tương ứng." }}>
             <Background color="#d9d0c3" gap={28} size={1} />
             <MiniMap pannable zoomable nodeColor={(node) => node.id === UNIVERSAL_ROOT_ID ? "#ef6d4d" : "#94b8b7"} maskColor="rgba(247, 242, 233, .72)" />
             <Controls showInteractive={false} />
@@ -259,9 +278,15 @@ export function KnowledgeMap({
           <strong>{sessionOnly ? mapProgress.published : `${mapProgress.stable}/${mapProgress.count}`}</strong>
           <span>{sessionOnly ? `${mapProgress.count - mapProgress.published} chờ duyệt` : "thẻ đã bền"}</span>
         </div>
-        <div className="tree-legend" aria-label="Hướng dẫn bản đồ"><span>Bấm một nhánh có thẻ để học · kéo để đi quanh · dùng +/− để phóng to</span><span><i className="legend-line-solid" aria-hidden="true" /> cùng một cành</span><span><i className="legend-line-dashed" aria-hidden="true" /> cần học trước</span></div>
+        <div className="tree-legend" aria-label="Hướng dẫn bản đồ"><span>Đi từ gốc ở dưới lên thân, cành và lá · bấm nhánh có thẻ để học</span></div>
+        {inspectedNode && <aside className="map-node-relations surface" aria-label={`Liên kết học thêm của ${inspectedNode.title}`}>
+          <div><span className="eyebrow">LIÊN KẾT HỌC THÊM</span><button type="button" className="text-button" onClick={() => setInspectedNodeId(null)} aria-label="Đóng liên kết học thêm">Đóng</button></div>
+          <h2>{inspectedNode.title}</h2>
+          <p>{inspectedNode.purpose}</p>
+          {inspectedRelations.length ? <ul>{inspectedRelations.map((edge, index) => <li key={`${edge.from}-${edge.to}-${edge.type}-${index}`}>{describeRelation(edge)}</li>)}</ul> : <p>Nhánh này chưa có liên kết phụ.</p>}
+        </aside>}
       </div>
     </div>
-    <table className="map-accessible-table sr-only"><caption>Bản đồ tri thức và các bộ thẻ có thể học</caption><thead><tr><th>Nút</th><th>Loại</th><th>Tiến độ</th><th>Học</th></tr></thead><tbody>{displayNodes.map((node) => { const progress = progressFor(node.id); const collection = collectionByRootNode.get(node.id); const availableCount = collection?.cardIds.filter((id) => cards.some((card) => card.id === id && card.status === "published")).length ?? 0; return <tr key={node.id}><th scope="row">{node.title}</th><td>{treeKindLabels[node.kind]}</td><td>{sessionOnly ? `${progress.published} thẻ học ngay` : `${progress.stable}/${progress.count} thẻ đã bền`}</td><td>{collection && availableCount ? <button type="button" onClick={() => onStartCollection(collection)}>Học {collection.title}</button> : "Chưa có bộ thẻ đã duyệt"}</td></tr>; })}</tbody></table>
+    <table className="map-accessible-table sr-only"><caption>Bản đồ tri thức, liên kết và các bộ thẻ có thể học</caption><thead><tr><th>Nút</th><th>Loại</th><th>Liên kết</th><th>Tiến độ</th><th>Học</th></tr></thead><tbody>{displayNodes.map((node) => { const progress = progressFor(node.id); const collection = collectionByRootNode.get(node.id); const availableCount = collection?.cardIds.filter((id) => cards.some((card) => card.id === id && card.status === "published")).length ?? 0; const relations = projection.edges.filter((edge) => edge.from === node.id || edge.to === node.id).map((edge) => { const other = edge.from === node.id ? labelFor(edge.to) : labelFor(edge.from); return `${edge.type}: ${other}`; }).join("; "); return <tr key={node.id}><th scope="row">{node.title}</th><td>{treeKindLabels[node.kind]}</td><td>{relations || "Chưa có"}</td><td>{sessionOnly ? `${progress.published} thẻ học ngay` : `${progress.stable}/${progress.count} thẻ đã bền`}</td><td>{collection && availableCount ? <button type="button" onClick={() => onStartCollection(collection)}>Học {collection.title}</button> : "Chưa có bộ thẻ đã duyệt"}</td></tr>; })}</tbody></table>
   </section>;
 }

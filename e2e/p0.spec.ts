@@ -96,15 +96,19 @@ test.describe("Twogether P0 browser contract", () => {
     await expect(page.getByText("KNOWLEDGE MAP · DAG")).toHaveCount(0);
     await expect(page.getByText("shared content")).toHaveCount(0);
     await expect(page.getByText("Đây là một lối đi gợi ý, không phải chiếc cây hoàn hảo của tiếng Anh.")).toHaveCount(0);
-    await expect(page.getByTestId("tree-node-twogether-universal-root")).toContainText("163 thẻ học ngay");
+    await expect(page.getByTestId("tree-node-twogether-universal-root")).toContainText("170 thẻ học ngay");
     await expect(page.getByTestId("nav-progress")).toHaveCount(0);
     await expect(page.getByTestId("tree-map")).toBeVisible();
     expect(await page.getByTestId("tree-link").count()).toBeGreaterThan(0);
     await expect(page.getByTestId("tree-link").first()).toHaveAttribute("d", /M.+C/);
+    await expect(page.locator(".flow-knowledge-edge.prerequisite")).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Zoom In" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Zoom Out" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Fit View" })).toBeVisible();
-    await expect(page.getByTestId("tree-node-core-en-module-01")).toContainText("Bấm để học · 8 thẻ");
+    await expect(page.getByTestId("tree-node-core-en-module-01")).toContainText("Học · 8 thẻ");
+    await page.getByRole("button", { name: "Xem liên kết của Meaning → Clause" }).click();
+    await expect(page.getByRole("complementary", { name: /Liên kết học thêm của Meaning/ })).toBeVisible();
+    await page.getByRole("button", { name: "Đóng liên kết học thêm" }).click();
     await page.getByRole("button", { name: "Học bộ Verb Architecture, 9 thẻ" }).click();
     await expect(page.getByTestId("map-home")).toBeVisible();
     await expect(page.getByTestId("map-study-overlay")).toBeVisible();
@@ -157,13 +161,21 @@ test.describe("Twogether P0 browser contract", () => {
     await expect(canvas).toBeVisible();
     expect(await page.evaluate(() => document.scrollingElement!.scrollHeight <= window.innerHeight + 1)).toBe(true);
     await expect(page.getByRole("button", { name: "Zoom In" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Zoom Out" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Fit View" })).toBeVisible();
     await expect(page.getByTestId("nav-map")).toBeVisible();
     await expect(page.getByTestId("nav-study")).toHaveCount(0);
+    const meaningNodeBox = await page.getByTestId("tree-node-core-en-module-01").boundingBox();
+    expect(meaningNodeBox).not.toBeNull();
+    expect(meaningNodeBox!.width).toBeGreaterThanOrEqual(95);
     const legendBox = await page.locator(".tree-legend").boundingBox();
     const navBox = await page.locator(".bottom-nav").boundingBox();
+    const controlsBox = await page.locator(".react-flow__controls").boundingBox();
     expect(legendBox).not.toBeNull();
     expect(navBox).not.toBeNull();
+    expect(controlsBox).not.toBeNull();
     expect(legendBox!.y + legendBox!.height).toBeLessThan(navBox!.y);
+    expect(controlsBox!.y + controlsBox!.height).toBeLessThan(navBox!.y);
 
     await page.getByRole("button", { name: "Học bộ Meaning → Clause, 8 thẻ" }).click();
     await expect(page.getByTestId("map-study-overlay")).toBeVisible();
@@ -184,7 +196,7 @@ test.describe("Twogether P0 browser contract", () => {
     const serviceWorkerResponse = await request.get("/sw.js");
     const serviceWorker = await serviceWorkerResponse.text();
     expect(serviceWorkerResponse.ok()).toBe(true);
-    expect(serviceWorker).toContain("twogether-shell-v3");
+    expect(serviceWorker).toContain("twogether-shell-v4");
     expect(serviceWorker).not.toContain("private_notes");
     expect(serviceWorker).not.toContain("review_events");
 

@@ -1,7 +1,7 @@
 ---
-last_verified: 2026-09-04
-verified_by: Codex session-study and Empower integration
-status: active design — future cards still require Human approval
+last_verified: 2026-09-06
+verified_by: Codex concise-content and vocabulary-boundary integration
+status: active design — true lexemes require item review; non-lexeme knowledge follows owner policy and gates
 ---
 
 # Curriculum Expansion Roadmap
@@ -22,7 +22,7 @@ Use this maturity ladder when describing coverage:
 
 English Core v2 deliberately targets levels 1–3. A seven-day pilot must decide which level-4/5 branch comes next.
 
-Current English runtime coverage is 163 published cards: 89 owner-approved English Core cards plus 74 owner-scope-approved, source-linked Empower A2 knowledge cards. Seven Empower vocabulary cards remain in review. This increases teachable examples and coursebook coverage; it does not change the honest claim that the Core is a backbone rather than “all English.”
+Current English runtime coverage is 170 published cards: 89 owner-approved English Core cards plus all 81 source-linked Empower A2 cards. The first Empower manifest approved 74 by scope; the second manifest records Hiệp's exact approval of the remaining seven Vocabulary Focus IDs. This increases teachable examples and coursebook coverage; it does not change the honest claim that the Core is a backbone rather than “all English.”
 
 ## How the knowledge DAG grows
 
@@ -30,7 +30,7 @@ Current English runtime coverage is 163 published cards: 89 owner-approved Engli
 - A node may have several prerequisites. Never force one irreversible parent merely to make the picture look like a tree.
 - Layout depth is derived from prerequisite/part-of edges, not from a fixed `root/trunk/branch/leaf` label. Adding or moving an edge may therefore reposition a whole branch without changing card history.
 - Cross-subject analogy uses `applies_to` or `contrasts_with`; it must not create a fake prerequisite. React does not require English, even though both may share general ideas such as state, identity, boundary, and transformation.
-- New AI-generated content enters as draft with source references. Human approval publishes a version; editing it later creates a new draft revision and never erases review events. A Human may approve an exact, fingerprinted scope (as with the 74 non-vocabulary Empower cards), but exclusions and counts must remain machine-checkable.
+- New AI-generated content keeps source references and a versioned batch record. Under Hiệp's standing policy, non-lexeme knowledge may publish after schema/provenance/regression gates; true new words or phrases stay in item review. Editing any published card later creates a new draft revision and never erases review events.
 
 ## Pronunciation and IPA: integrate first, isolate only the minimum
 
@@ -71,6 +71,18 @@ The generative core is not “add `-er`/`-est`”:
 5. Determiners and complements finish the construction (`the`, `than`, `in/of`), while discourse determines what comparison set is understood.
 
 Card families should include form choice, `than` and comparison-set boundaries, irregulars, equality/inequality (`as…as`, `less/least`), changing degree (`bigger and bigger`), correlated change (`the more…, the more…`), error diagnosis, and fresh production. British Council’s reference confirms these common constructions; examples in Twogether should still be newly authored and source-traceable.
+
+## History as a causal branch, not trivia
+
+Historical questions are useful when they reveal why a field has its present shape. Each history bundle should attach to the principle it illuminates and cover only the rungs that add explanatory power:
+
+1. What earlier problem, constraint or mistaken model existed?
+2. What idea, tool or convention changed the situation?
+3. Through what mechanism did it help?
+4. What limitation, trade-off or competing path remained?
+5. What consequence can the learner still observe in the field today?
+
+Do not build a detached chronology deck or ask for isolated dates/names unless the date/name is a genuine causal anchor. Prefer prompts such as “What problem made this mechanism necessary?” and “Which present design choice is inherited from that constraint?” History may be a linked lens on English, React, business, geography or another domain; it is not a new universal root and must use authoritative sources for the field.
 
 ## React as the next subject trunk
 

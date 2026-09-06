@@ -12,7 +12,7 @@ describe("local development data adapter", () => {
     expect(hiep.reviewEvents).toHaveLength(0);
     expect(hoang.reviewEvents).toHaveLength(0);
     expect(adapter.listCards()).toHaveLength(170);
-    expect(Object.keys(hiep.cardStates)).toHaveLength(163);
+    expect(Object.keys(hiep.cardStates)).toHaveLength(170);
   });
 
   it("makes a duplicate review write idempotent", () => {
@@ -49,18 +49,18 @@ describe("local development data adapter", () => {
     expect(snapshot.cardStates["fixture-recall-01"].reviewCount).toBe(3);
     expect(snapshot.reviewEvents).toHaveLength(1);
     expect(snapshot.dailyGoalMinutes).toBe(20);
-    expect(Object.keys(snapshot.cardStates)).toHaveLength(164);
+    expect(Object.keys(snapshot.cardStates)).toHaveLength(171);
   });
 
-  it("adds FSRS state for a vocabulary card published later without deleting history", () => {
+  it("initializes all seven approved Vocabulary Focus cards without inventing review events", () => {
     const adapter = createLocalDataAdapter(createMemoryStorage());
-    const before = adapter.readLearner("hiep", "hiep");
-    const vocabulary = adapter.listCards().find((card) => card.id === "coursebook-a2-vocab-01")!;
-    adapter.ensurePublishedCards?.([{ ...vocabulary, status: "published", reviewer: "hiep" }]);
-    const after = adapter.readLearner("hiep", "hiep");
+    const snapshot = adapter.readLearner("hiep", "hiep");
+    const vocabularyIds = adapter.listCards()
+      .filter((card) => card.id.startsWith("coursebook-a2-vocab-"))
+      .map((card) => card.id);
 
-    expect(before.cardStates[vocabulary.id]).toBeUndefined();
-    expect(after.cardStates[vocabulary.id]?.reviewCount).toBe(0);
-    expect(after.reviewEvents).toEqual(before.reviewEvents);
+    expect(vocabularyIds).toHaveLength(7);
+    expect(vocabularyIds.every((id) => snapshot.cardStates[id]?.reviewCount === 0)).toBe(true);
+    expect(snapshot.reviewEvents).toEqual([]);
   });
 });

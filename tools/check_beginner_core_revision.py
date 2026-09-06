@@ -6,6 +6,7 @@ packet = json.loads((root / "content/drafts/english-core-beginner-revision-v2.js
 source = json.loads((root / "content/drafts/core-curriculum-drafts-v2.json").read_text(encoding="utf-8"))
 style = (root / "docs/CONTENT_STYLE_HIEP_HOANG.md").read_text(encoding="utf-8")
 library = (root / "src/CardLibraryView.tsx").read_text(encoding="utf-8")
+concise = json.loads((root / "content/revisions/concise-model-answers-v1.json").read_text(encoding="utf-8"))
 
 assert packet["status"] == "review"
 assert packet["provenance"]["review_status"] == "awaiting_owner_second_review"
@@ -26,6 +27,12 @@ assert all(card["node_id"] not in card["prerequisite_node_ids"] for card in card
 assert all(collection["status"] == "review" for collection in packet["collections"])
 assert sorted(len(collection["card_ids"]) for collection in packet["collections"]) == [8] + [9] * 9
 assert "There is no fixed number of cards per collection" in style
-assert "THỬ CHUYỂN SANG TÌNH HUỐNG MỚI" in library
-assert "transfer-preview-answer" in library
-print("Beginner Core v2 contract: 89 review cards, 9 bridges, no self-prerequisites, transfer routing paired.")
+assert "compact recall seed" in style
+assert "compact-card-list" in library
+assert "Đáp án ngắn" in library
+assert "draft-support-preview" not in library
+overrides = concise["overrides"]
+assert len(overrides) == len({record["card_id"] for record in overrides}) == 41
+assert all(record["card_id"] in {card["id"] for card in cards} for record in overrides)
+assert all(0 < len(record["model_answer"].split()) <= 55 for record in overrides)
+print("Beginner Core v2 contract: 89 cards, 9 bridges, paired transfer, compact library and 41 concise-answer revisions.")

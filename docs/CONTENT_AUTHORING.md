@@ -6,6 +6,14 @@ The audience-specific wording and feedback rules are owned by `docs/CONTENT_STYL
 
 Write a prompt that demands an answer, not recognition. Avoid “Which of these…?”, yes/no prompts without explanation, and prompts whose answer is copied verbatim from the question. Keep one main idea per card; split a large explanation into a bundle.
 
+## Compact answer, deep explanation
+
+- `model_answer` is the memory seed: direct, clear and normally one short statement. One concise worked example or contrast may follow when the prompt requires production or comparison.
+- `explanation` owns the causal teaching: why the answer works, how to derive it and what a beginner should notice.
+- Keep exact domain terms such as `finite`, `aspect`, `collocation` or `state identity`; connect them to glossary help instead of replacing them with a longer paraphrase.
+- Treat roughly 18–32 words as a useful drafting shape and review answers above roughly 40 words, but never shorten mechanically when a required worked example would be lost.
+- Do not repeat the same reasoning in both fields. A learner should be able to recall `model_answer`; they may reopen `explanation` to reconstruct the mechanism.
+
 ## Required fields
 
 ```json
@@ -29,7 +37,7 @@ Write a prompt that demands an answer, not recognition. Avoid “Which of these�
 }
 ```
 
-`card_type` is one of `core_recall`, `mechanism`, `contrast`, `boundary`, `application`, or `production`. `status` is `draft`, `review`, `published`, or `archived`. A published card needs a source reference and Human review for claims that are not purely project-local.
+`card_type` is one of `core_recall`, `mechanism`, `contrast`, `boundary`, `application`, or `production`. `status` is `draft`, `review`, `published`, or `archived`. Every published card needs a source reference. Hiệp's standing 2026-09-06 policy permits source-linked non-lexeme knowledge to publish after content and regression gates; true new-word/new-phrase lexeme records still require item-by-item Human review.
 
 `scaffold_prompt` and `scaffold_answer` are optional but must appear together. They help the learner understand the task without revealing `model_answer`; opening them never counts as an attempt and never changes FSRS. `glossary_refs` contains stable IDs from the structured glossary, not prose copied into every card. New glossary entries need a Vietnamese meaning, explanation, example, why-it-matters note, provenance, and review status.
 
@@ -59,7 +67,11 @@ Capture the source separately, hash it, and write a transformation note. Do not 
 
 `content/drafts/english-core-beginner-revision-v2.json` is the immutable beginner-first source/review packet. Hiệp approved its exact 89 English IDs on 2026-09-01 in `content/reviews/english-generative-core-v2-owner-approval-2026-09-01.json`; `src/approvedCurriculum.ts` derives the ten published variable-size collections with reviewer `hiep`. The earlier 80-card packet and approval remain historical provenance, not runtime authority. The ten React cards remain draft history.
 
-The immutable Empower A2 packet remains `review` provenance. Hiệp's 2026-09-04 scope manifest publishes exactly its 74 non-vocabulary IDs through `src/empowerCurriculum.ts`; seven `coursebook-a2-vocab-*` records remain draft and enter the tree one at a time only after Human approval. A scope approval is valid only when it fingerprints the source file and locks both included and excluded counts.
+The immutable Empower A2 packet remains `review` provenance. Hiệp's 2026-09-04 scope manifest publishes 74 IDs; his later exact-ID manifest publishes the remaining seven `coursebook-a2-vocab-*` cards. Runtime therefore derives 81 published Empower cards without rewriting any source record. Future true lexeme packets use their own review queue and exact approval.
+
+## Historical lens for a field
+
+History cards are welcome when history explains the field rather than testing trivia. Attach them to the relevant principle branch and retrieve a causal chain: the earlier problem/constraint → the idea or change → why it worked → its boundary/trade-off → the consequence visible today. Names and dates belong only when they anchor that causal explanation. Use authoritative historical sources and keep the main answer as compact as any other card.
 
 Editing an approved runtime card must create a new local draft revision. Do not rewrite the source packet, delete its published version, reset FSRS state, or erase review events. Future pronunciation, vocabulary, comparison, React, or other-subject branches follow `docs/CURRICULUM_EXPANSION_ROADMAP.md` and require their own bounded Human approval.
 

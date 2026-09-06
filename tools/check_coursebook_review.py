@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the inspected Empower A2 packet and Hiệp's scoped publication."""
+"""Validate the immutable Empower A2 packet and both owner approvals."""
 
 import hashlib
 import json
@@ -11,6 +11,7 @@ def main() -> int:
     packet_bytes = packet_path.read_bytes()
     packet = json.loads(packet_bytes.decode("utf-8"))
     approval = json.loads(Path("content/reviews/empower-a2-knowledge-owner-approval-2026-09-04.json").read_text(encoding="utf-8"))
+    vocabulary_approval = json.loads(Path("content/reviews/empower-a2-vocabulary-focus-owner-approval-2026-09-05.json").read_text(encoding="utf-8"))
     cards = packet.get("cards", [])
     vocabulary = [card for card in cards if str(card.get("id", "")).startswith("coursebook-a2-vocab-")]
     knowledge = [card for card in cards if card not in vocabulary]
@@ -35,7 +36,14 @@ def main() -> int:
     if len(knowledge) != 74 or approval.get("approved_scope", {}).get("expected_count") != 74:
         errors.append("approved non-vocabulary scope must contain exactly 74 cards")
     if len(vocabulary) != 7 or approval.get("retained_for_vocabulary_review", {}).get("expected_count") != 7:
-        errors.append("vocabulary review scope must contain exactly 7 cards")
+        errors.append("the first scope decision must retain exactly 7 cards")
+    vocabulary_ids = [card.get("id") for card in vocabulary]
+    if vocabulary_approval.get("decided_by") != "hiep" or vocabulary_approval.get("decision") != "approved_for_published_study_by_exact_ids":
+        errors.append("the seven-card publication lacks Hiệp's exact second approval")
+    if vocabulary_approval.get("source_sha256") != hashlib.sha256(packet_bytes).hexdigest():
+        errors.append("the seven-card approval does not fingerprint the immutable source packet")
+    if vocabulary_approval.get("expected_count") != 7 or vocabulary_approval.get("card_ids") != vocabulary_ids:
+        errors.append("the second approval must list the exact seven ordered Vocabulary Focus IDs")
 
     corrections = json.loads(Path("content/revisions/empower-a2-transfer-corrections-v1.json").read_text(encoding="utf-8"))
     glossary = json.loads(Path("content/revisions/empower-a2-glossary-v1.json").read_text(encoding="utf-8"))
@@ -54,19 +62,21 @@ def main() -> int:
         errors.append("Empower transfer correction must preserve the audited school-to-library answer")
 
     runtime = Path("src/empowerCurriculum.ts").read_text(encoding="utf-8")
-    for literal in ["EMPOWER_KNOWLEDGE_CARDS", "EMPOWER_VOCABULARY_DRAFT_CARDS", "knowledgeSourceCards.length !== 74", "vocabularySourceCards.length !== 7"]:
+    for literal in ["EMPOWER_KNOWLEDGE_CARDS", "EMPOWER_VOCABULARY_CARDS", "EMPOWER_ALL_CARDS", "knowledgeSourceCards.length !== 74", "vocabularySourceCards.length !== 7", "approved_for_published_study_by_exact_ids"]:
         if literal not in runtime:
             errors.append(f"runtime scope guard lacks {literal!r}")
-    panel = Path("src/CoursebookReviewPanel.tsx").read_text(encoding="utf-8")
-    for literal in ["CHỈ DUYỆT TỪ MỚI", "Duyệt và đưa vào cây", "74 thẻ kiến thức khác đã vào cây"]:
-        if literal not in panel:
-            errors.append(f"review panel lacks {literal!r}")
+    library = Path("src/CardLibraryView.tsx").read_text(encoding="utf-8")
+    for literal in ["compact-card-list", "0 từ mới thực sự chờ duyệt", "collection-empower-vocabulary-focus"]:
+        if literal not in library and literal not in runtime:
+            errors.append(f"compact library/publication boundary lacks {literal!r}")
+    if Path("src/CoursebookReviewPanel.tsx").exists():
+        errors.append("obsolete seven-card review panel must not remain in the active source")
     if errors:
         print(f"[FAIL] coursebook review contract: {len(errors)} error(s)")
         for error in errors[:20]:
             print(f" - {error}")
         return 1
-    print("[PASS] 176 inspected pages -> 74 knowledge + 7 vocabulary-review cards + 238 glossary terms + audited transfer correction")
+    print("[PASS] 176 inspected pages -> 74 scoped + 7 exact-ID approved = 81 published cards; immutable source, glossary and transfer provenance preserved")
     return 0
 
 

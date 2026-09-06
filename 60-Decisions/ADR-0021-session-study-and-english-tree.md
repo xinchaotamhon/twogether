@@ -1,6 +1,6 @@
 # ADR-0021 — Temporary session study and completed English tree
 
-- Status: accepted
+- Status: accepted for session mode; Empower publication and edge presentation superseded by ADR-0022
 - Date: 2026-09-04
 - Decision owner: Hiệp
 - Scope: active study persistence, map layout, card interaction, English coursebook publication

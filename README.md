@@ -16,7 +16,8 @@ With `VITE_STUDY_MODE=session` (also the fallback when the variable is absent), 
 - English Generative Core v2 is live as exactly 89 owner-approved cards: 80 beginner-first rewrites retain stable IDs/history and nine bridge cards start fresh.
 - The default home is a true one-screen knowledge tree: universal root at the bottom, domain branches above it, no sidebar or checkboxes, and one-click module-to-deck study with pan/zoom/minimap controls.
 - Every core card includes glossary help and a worked answer for its transfer task after the mandatory attempt.
-- Empower A2 adds 81 source-linked cards derived from visual inspection of all 176 coursebook pages. Hiệp approved the 74 non-vocabulary cards as a scope on 2026-09-04; they now enter seven English branches. Only seven `Vocabulary Focus` cards stay in **Thẻ** for one-by-one review.
+- Empower A2 adds 81 source-linked cards derived from visual inspection of all 176 coursebook pages. Hiệp approved 74 cards by scope on 2026-09-04 and the remaining seven `Vocabulary Focus` card IDs on 2026-09-05. All 81 are now connected to the English tree, for 170 published English cards in total and no pending true-word review.
+- **Thẻ** is a compact catalogue for finding and managing those 170 cards. A row shows only its question and metadata; answer, explanation, transfer task and archive controls appear only after **Sửa**.
 - The exam changes what should be prioritized first, not whether accepted knowledge remains in FSRS afterward.
 
 ## Cross-device persistence

@@ -1,7 +1,9 @@
 import packetJson from "../content/drafts/empower-a2-coursebook-final-review-v1.json";
 import approvalJson from "../content/reviews/empower-a2-knowledge-owner-approval-2026-09-04.json";
+import vocabularyApprovalJson from "../content/reviews/empower-a2-vocabulary-focus-owner-approval-2026-09-05.json";
 import transferCorrectionsJson from "../content/revisions/empower-a2-transfer-corrections-v1.json";
 import { glossaryIdForLabel } from "./glossary";
+import { CONCISE_MODEL_ANSWER_OVERRIDES } from "./conciseAnswers";
 import type { CardCollection } from "./featureTypes";
 import type { Card, ConceptEdge, ConceptNode } from "./types";
 
@@ -30,14 +32,25 @@ interface ScopeApproval {
   retained_for_vocabulary_review: { id_prefix: string; expected_count: number };
 }
 
+interface ExactApproval {
+  schema_version: number;
+  decided_by: string;
+  decision: string;
+  source_sha256: string;
+  card_ids: string[];
+  expected_count: number;
+}
+
 const packet = packetJson as CoursebookPacket;
 const approval = approvalJson as ScopeApproval;
+const vocabularyApproval = vocabularyApprovalJson as ExactApproval;
 const vocabularyPrefix = approval.retained_for_vocabulary_review.id_prefix;
 const transferCorrections = new Map(
   transferCorrectionsJson.overrides.map((record) => [record.card_id, record.transfer_answer]),
 );
 const knowledgeSourceCards = packet.cards.filter((card) => !card.id.startsWith(vocabularyPrefix));
 const vocabularySourceCards = packet.cards.filter((card) => card.id.startsWith(vocabularyPrefix));
+const approvedVocabularyIds = new Set(vocabularyApproval.card_ids);
 
 if (
   packet.schema_version !== 1 ||
@@ -48,9 +61,17 @@ if (
   approval.approved_scope.expected_count !== knowledgeSourceCards.length ||
   approval.retained_for_vocabulary_review.expected_count !== vocabularySourceCards.length ||
   knowledgeSourceCards.length !== 74 ||
-  vocabularySourceCards.length !== 7
+  vocabularySourceCards.length !== 7 ||
+  vocabularyApproval.schema_version !== 1 ||
+  vocabularyApproval.decided_by !== "hiep" ||
+  vocabularyApproval.decision !== "approved_for_published_study_by_exact_ids" ||
+  vocabularyApproval.source_sha256 !== approval.source_sha256 ||
+  vocabularyApproval.expected_count !== vocabularySourceCards.length ||
+  vocabularyApproval.card_ids.length !== vocabularySourceCards.length ||
+  approvedVocabularyIds.size !== vocabularySourceCards.length ||
+  vocabularySourceCards.some((card) => !approvedVocabularyIds.has(card.id))
 ) {
-  throw new Error("Phạm vi duyệt kiến thức Empower A2 không khớp packet nguồn.");
+  throw new Error("Các quyết định duyệt Empower A2 không khớp packet nguồn.");
 }
 
 function toRuntimeCard(source: CoursebookCard, status: Card["status"]): Card {
@@ -73,6 +94,9 @@ function toRuntimeCard(source: CoursebookCard, status: Card["status"]): Card {
     ...(transferCorrections.has(source.id)
       ? { transfer_answer: transferCorrections.get(source.id) }
       : {}),
+    ...(CONCISE_MODEL_ANSWER_OVERRIDES.has(source.id)
+      ? { model_answer: CONCISE_MODEL_ANSWER_OVERRIDES.get(source.id)! }
+      : {}),
     glossary_refs: [...new Set([...(card.glossary_refs ?? []), ...glossaryRefs])],
     status,
     reviewer: status === "published" ? "hiep" : null,
@@ -83,12 +107,17 @@ export const EMPOWER_KNOWLEDGE_CARDS: Card[] = knowledgeSourceCards.map((card) =
   toRuntimeCard(card, "published"),
 );
 
-export const EMPOWER_VOCABULARY_DRAFT_CARDS: Card[] = vocabularySourceCards.map((card) =>
-  toRuntimeCard(card, "draft"),
+export const EMPOWER_VOCABULARY_CARDS: Card[] = vocabularySourceCards.map((card) =>
+  toRuntimeCard(card, "published"),
 );
 
+export const EMPOWER_ALL_CARDS: Card[] = [
+  ...EMPOWER_KNOWLEDGE_CARDS,
+  ...EMPOWER_VOCABULARY_CARDS,
+];
+
 export const EMPOWER_KNOWLEDGE_CARD_IDS = new Set(EMPOWER_KNOWLEDGE_CARDS.map((card) => card.id));
-export const EMPOWER_VOCABULARY_CARD_IDS = new Set(EMPOWER_VOCABULARY_DRAFT_CARDS.map((card) => card.id));
+export const EMPOWER_VOCABULARY_CARD_IDS = new Set(EMPOWER_VOCABULARY_CARDS.map((card) => card.id));
 
 const collectionTitles = new Map<string, string>([
   ["core-en-module-01", "Empower · Tạo nghĩa và câu"],
@@ -123,29 +152,29 @@ export const EMPOWER_KNOWLEDGE_COLLECTIONS: CardCollection[] = [...collectionTit
   },
 );
 
-export const EMPOWER_VOCABULARY_REVIEW_NODE: ConceptNode = {
-  id: "core-en-vocabulary-review",
+export const EMPOWER_VOCABULARY_NODE: ConceptNode = {
+  id: "core-en-vocabulary-focus",
   kind: "leaf",
-  title: "Từ mới chờ Hiệp duyệt",
-  purpose: "Bảy thẻ Vocabulary Focus được giữ riêng để duyệt trước khi học chính thức.",
-  status: "review",
+  title: "Từ vựng trong ngữ cảnh",
+  purpose: "Dùng mạng nghĩa, collocation và ngữ cảnh để biến từ thành công cụ tạo câu.",
+  status: "published",
   source_refs: ["empower-a2-long-term-learning-review-v1"],
   maintainer: "hiep",
 };
 
-export const EMPOWER_VOCABULARY_REVIEW_EDGE: ConceptEdge = {
+export const EMPOWER_VOCABULARY_EDGE: ConceptEdge = {
   from: "core-en-module-09",
-  to: EMPOWER_VOCABULARY_REVIEW_NODE.id,
+  to: EMPOWER_VOCABULARY_NODE.id,
   type: "part_of",
 };
 
 export const EMPOWER_VOCABULARY_COLLECTION: CardCollection = {
-  id: "collection-empower-vocabulary-review",
-  title: "Empower · Từ mới",
-  description: "Bảy thẻ từ mới chỉ vào lịch học sau khi Hiệp duyệt.",
-  rootNodeId: EMPOWER_VOCABULARY_REVIEW_NODE.id,
-  status: "review",
-  cardIds: EMPOWER_VOCABULARY_DRAFT_CARDS.map((card) => card.id),
+  id: "collection-empower-vocabulary-focus",
+  title: "Empower · Từ vựng trong ngữ cảnh",
+  description: "Bảy thẻ đã duyệt về dạng từ, collocation, số, giá tiền và đơn vị đếm.",
+  rootNodeId: EMPOWER_VOCABULARY_NODE.id,
+  status: "published",
+  cardIds: EMPOWER_VOCABULARY_CARDS.map((card) => card.id),
 };
 
-export const EMPOWER_CONTENT_VERSION = "empower-a2-knowledge-74-owner-approved-2026-09-04";
+export const EMPOWER_CONTENT_VERSION = "empower-a2-all-81-owner-approved-2026-09-05";

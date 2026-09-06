@@ -2,6 +2,7 @@ import curriculumGraph from "../content/drafts/core-curriculum-drafts-v2.json";
 import beginnerCurriculum from "../content/drafts/english-core-beginner-revision-v2.json";
 import ownerApproval from "../content/reviews/english-generative-core-v2-owner-approval-2026-09-01.json";
 import transferRevision from "../content/revisions/english-core-transfer-novelty-v3.json";
+import { CONCISE_MODEL_ANSWER_OVERRIDES } from "./conciseAnswers";
 import type { CardCollection } from "./featureTypes";
 import type { Card, ConceptEdge, ConceptNode } from "./types";
 
@@ -64,7 +65,7 @@ function assertApproval(): void {
 
 assertApproval();
 
-export const APPROVED_CONTENT_VERSION = "english-tree-core-v2-plus-empower-knowledge-2026-09-04";
+export const APPROVED_CONTENT_VERSION = "english-tree-core-v2-plus-empower-81-2026-09-05";
 export const LEGACY_FIXTURE_COLLECTION_IDS = new Set(["english-foundations", "english-mechanism-lab"]);
 export const LEGACY_FIXTURE_CARD_IDS = new Set([
   "fixture-recall-01", "fixture-recall-02", "fixture-recall-03",
@@ -80,6 +81,9 @@ export const APPROVED_ENGLISH_CARDS: Card[] = packet.cards
   .map(({ track: _track, revision_of: _revisionOf, revision_reason: _revisionReason, ...card }) => ({
     ...card,
     ...transferOverrides.get(card.id),
+    ...(CONCISE_MODEL_ANSWER_OVERRIDES.has(card.id)
+      ? { model_answer: CONCISE_MODEL_ANSWER_OVERRIDES.get(card.id)! }
+      : {}),
     status: "published",
     reviewer: "hiep",
   }));

@@ -105,3 +105,9 @@ Raw logs and future screenshots belong under dated evidence subfolders; do not r
 - `content/reviews/empower-a2-knowledge-owner-approval-2026-09-04.json` fingerprints the immutable 81-card packet and publishes exactly 74 non-vocabulary cards; seven vocabulary cards remain draft for individual review.
 - `content/revisions/english-core-transfer-novelty-v3.json` corrects 30 audited transfer situations without rewriting the approved Core packet. Separate revision files supply the Empower directions correction, 238 declared A2 glossary terms and 33 supplemental Core labels.
 - ADR-0021 owns the reversible runtime/content/layout decision. Final unit, Chrome, build, audit and cumulative receipts are recorded in the evidence packet.
+
+## Concise answers, compact library, and botanical tree — 2026-09-06
+
+- `50-Evidence/concise-library-botanical-tree-2026-09-06.md` records Hiệp's exact seven-card approval, the true-lexeme-only review boundary, 41 targeted concise-answer overrides, 170-card publication, compact edit-on-demand library and single-skeleton tree.
+- `content/reviews/empower-a2-vocabulary-focus-owner-approval-2026-09-05.json` fingerprints the unchanged 81-card source and lists the exact seven approved IDs. ADR-0022 owns publication, content style, map presentation, library and causal-history decisions.
+- Final verification: 44/44 unit tests, 19/19 Chrome tests, production build, 0 dependency vulnerabilities and cumulative smoke receipt `20260906T025257Z-fdc0669f` (16/16 pass).

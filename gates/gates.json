@@ -127,7 +127,7 @@
     },
     {
       "id": "content.empower-a2-review-contract",
-      "description": "The inspected coursebook keeps immutable provenance while publishing Hiệp-approved knowledge and reviewing vocabulary only",
+      "description": "The inspected coursebook keeps immutable provenance while publishing all 81 cards through two exact owner decisions",
       "tier": "smoke",
       "command": ["{python}", "tools/check_coursebook_review.py"],
       "cwd": ".",
@@ -136,9 +136,9 @@
       "required": true,
       "enabled": true,
       "introduced_by": "empower-a2-long-term-branch-2026-09-01",
-      "invariant": "Exactly 74 owner-approved knowledge cards publish and seven vocabulary cards remain review-only, all anchored with page provenance",
+      "invariant": "The 74-card scope approval and later exact seven-ID approval jointly publish 81 source-linked cards without changing the immutable packet",
       "owner": "hiep",
-      "evidence": "50-Evidence/session-study-english-tree-2026-09-04.md"
+      "evidence": "50-Evidence/concise-library-botanical-tree-2026-09-06.md"
     },
     {
       "id": "app.session-study-contract",
@@ -157,7 +157,7 @@
     },
     {
       "id": "content.personal-style-contract",
-      "description": "Beginner Core revision follows Hiệp/Hoàng style, variable collection size, valid prerequisites and paired transfer routing",
+      "description": "Hiệp/Hoàng content keeps concise recall answers, precise terms, valid prerequisites and paired transfer routing",
       "tier": "smoke",
       "command": ["{python}", "tools/check_beginner_core_revision.py"],
       "cwd": ".",
@@ -166,9 +166,9 @@
       "required": true,
       "enabled": true,
       "introduced_by": "beginner-core-map-home-2026-09-01",
-      "invariant": "A new learner can enter Core without source-chat knowledge and transfer answers cannot appear detached from their prompts",
+      "invariant": "A new learner can enter Core without source-chat knowledge; answers stay retrievable without dropping terminology and transfer answers cannot detach from their prompts",
       "owner": "hiep",
-      "evidence": "50-Evidence/beginner-core-map-home-2026-09-01.md"
+      "evidence": "50-Evidence/concise-library-botanical-tree-2026-09-06.md"
     },
     {
       "id": "deployment.free-tier-contract",
@@ -217,7 +217,7 @@
     },
     {
       "id": "browser.p0-contract",
-      "description": "Production preview passes centered session flip study, glossary help, learner isolation, tree layout, responsive non-overlap, and PWA cache checks",
+      "description": "Production preview passes centered flip study, compact library, botanical tree, phone zoom/non-overlap, learner isolation and PWA cache checks",
       "tier": "smoke",
       "command": ["node", "tools/run_browser_gate.mjs"],
       "cwd": ".",
@@ -226,9 +226,9 @@
       "required": true,
       "enabled": true,
       "introduced_by": "browser-p0-contract",
-      "invariant": "Existing browsers gain the approved content without losing history and the critical learner path remains accessible",
+      "invariant": "Existing browsers gain all 170 approved cards without losing history; the tree, edit-on-demand library and critical learner path remain accessible",
       "owner": "hiep",
-      "evidence": "50-Evidence/session-study-english-tree-2026-09-04.md"
+      "evidence": "50-Evidence/concise-library-botanical-tree-2026-09-06.md"
     }
   ]
 }

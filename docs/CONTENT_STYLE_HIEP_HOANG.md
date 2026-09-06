@@ -11,11 +11,11 @@ This document owns the durable content preferences for Twogether. Every AI must 
 ## Wording contract
 
 1. Start in simple Vietnamese and with a concrete English example. Introduce the technical label only after its job is understandable.
-2. A model answer has two layers: a short plain-language answer first, then the precise grammar label when useful.
+2. A model answer is a **compact recall seed**: answer the prompt directly in one short statement, then add one essential example or contrast only when honest self-grading needs it. Keep precise technical labels; put the longer teaching path in `explanation` instead of repeating it in `model_answer`.
 3. One card has one bounded retrieval target. Split a card when a beginner must learn several new mechanisms before answering it.
 4. Every essential technical term must have a clickable glossary entry. A glossary may support comprehension; it must not silently replace the teaching sequence.
 5. Use natural, everyday English. An intentionally unusual sentence must be marked as a counterexample or diagnostic, not presented as the normal model.
-6. A model answer demonstrates an answer the learner can imitate. A grading rubric alone is not a model answer.
+6. A model answer demonstrates an answer the learner can imitate. It is normally one or two compact sentences or a few exact keywords, not a paragraph and not a grading rubric. Length is a review signal, not a mechanical quota.
 7. The learner's wording need not match the model. The model is one sound route, not the only accepted sentence.
 8. Do not remove a precise keyword merely because it may be unfamiliar. Keep the concise technical wording and attach an on-demand glossary explanation; apply this to the prompt, main answer, mechanism explanation, transfer prompt, and transfer answer.
 9. Do not make surrounding prose longer just to explain terminology. The glossary carries the optional expansion; the card keeps one bounded retrieval target.
@@ -54,10 +54,17 @@ When Hiệp says content is unsuitable:
 2. Create a versioned draft revision; never rewrite immutable source or erase FSRS/review history.
 3. Update this document when the correction generalizes to future cards.
 4. Add a deterministic checker or browser regression when software can detect the failure.
-5. Ask at least two independent review stances before the next Human approval: a fresh beginner and a skeptical language/content reviewer.
-6. Publication still requires Hiệp's explicit approval. AI review, local visibility, and passing tests are not Human approval.
+5. For a substantial, uncertain or high-impact batch, use independent fresh-beginner and skeptical-content review stances. Do not call extra agents mechanically when the change is small and deterministic; never trade content quality for quota savings.
+6. Follow the review boundary below: true lexemes require Hiệp's item approval; source-linked non-lexeme knowledge may publish under his standing policy only after the recorded gates. AI review and passing tests never expand that policy or count as approval of a new lexeme.
 
-An explicit Human scope decision may approve a mechanically identifiable class of cards rather than every ID. The approval record must fingerprint the immutable packet, state the exact inclusion rule and expected counts, and leave excluded material in review. Current example: Hiệp approved all 74 non-vocabulary Empower A2 cards; seven `coursebook-a2-vocab-*` cards remain individually reviewable.
+An explicit Human scope decision may approve a mechanically identifiable class of cards rather than every ID. The approval record must fingerprint the immutable packet and state exact inclusion rules/counts. Hiệp first approved 74 Empower A2 cards by scope, then explicitly approved the remaining seven `coursebook-a2-vocab-*` IDs. Both manifests remain beside the unchanged source packet.
+
+## What “only review new words” means
+
+- Advance item-by-item review is reserved for a **true lexeme record**: a new word or multiword expression whose main learning target is its form, sense, pronunciation or ordinary use.
+- A source heading such as “Vocabulary Focus” does not make every card a new-word card. A card teaching a mechanism—collocation choice, countability, time prepositions, number grouping or verb-form slots—is a knowledge card and follows the normal source/provenance gates.
+- If one draft mixes a new lexeme with a reusable mechanism, split them: the mechanism may enter the tree under Hiệp's standing policy; the lexeme remains in the vocabulary review queue.
+- Hiệp has authorized source-linked non-lexeme knowledge to enter the tree after schema, provenance and regression gates, then be corrected through versioned edits during study. This is not permission to invent claims, erase source status or silently publish true new words.
 
 ## Accepted corrections — 2026-09-01
 
@@ -77,3 +84,10 @@ An explicit Human scope decision may approve a mechanically identifiable class o
 - Only new-vocabulary material needs advance item-by-item review for the current Empower import. Other source-linked knowledge may publish under Hiệp's exact scope approval and be corrected through versioned edits during real study.
 - A declared glossary term must resolve to a real explanation and example; never silently drop missing terms. Link whole labels, not fragments inside longer words. Keep common vocabulary contextual instead of underlining every everyday word automatically.
 - Apply paired transfer corrections before user edits. Never spread an older support packet over the active card: the question, answer and library preview must describe the same revision.
+
+## Accepted corrections — 2026-09-06
+
+- Publish all seven existing Empower `Vocabulary Focus` learning cards: Hiệp approved their exact IDs. They teach connected usage mechanisms and are no longer a pending vocabulary queue.
+- Keep the answer face easy to retrieve: one clear, simple, short answer that retains the necessary domain keywords. Move supporting depth to `Vì sao`; never delete a precise term just to shorten the answer.
+- The card library is an index, not a wall of lessons. Show a compact searchable/filterable row and reveal answer, explanation, transfer and destructive actions only after `Sửa`.
+- Historical development can deepen a field when it explains a causal path from an old problem or constraint to a mechanism used today. Do not use isolated names and dates as trivia.

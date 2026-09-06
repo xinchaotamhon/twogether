@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "decision_id": "empower-a2-vocabulary-focus-owner-approval-2026-09-05",
+  "decided_at": "2026-09-05",
+  "decided_by": "hiep",
+  "decision": "approved_for_published_study_by_exact_ids",
+  "source_packet": "content/drafts/empower-a2-coursebook-final-review-v1.json",
+  "source_sha256": "d6488abe34c4416e32ca1cd3ce9a16e97765d22a8cbdc5e31349c4dcf41e1af5",
+  "card_ids": [
+    "coursebook-a2-vocab-01",
+    "coursebook-a2-vocab-02",
+    "coursebook-a2-vocab-03",
+    "coursebook-a2-vocab-04",
+    "coursebook-a2-vocab-05",
+    "coursebook-a2-vocab-06",
+    "coursebook-a2-vocab-07"
+  ],
+  "expected_count": 7,
+  "owner_note": "Hiệp explicitly approved all seven current Vocabulary Focus learning cards for the English tree. Going forward, advance item-by-item review applies only to true new-word or new-phrase lexeme records, not to every knowledge card from a source section named Vocabulary Focus."
+}

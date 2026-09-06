@@ -1,10 +1,10 @@
 # Collections, streak, graph growth, and AI authoring
 
-## Active temporary behavior — 2026-09-04
+## Active temporary behavior — 2026-09-06
 
 The map is now the only study entry surface. Activating a studyable branch opens one centered flip card over the dimmed tree. The learner can move backward/forward, drag/swipe, jump by range and shuffle. Only forgotten card IDs are kept in learner/deck-scoped `sessionStorage`; current builds do not schedule FSRS, qualify runs or show streak/progress. The durable behavior below remains implemented behind `VITE_STUDY_MODE=fsrs`.
 
-English currently contains 89 Core cards and 74 Empower knowledge cards in published study. Seven Empower vocabulary cards remain the only coursebook items requiring individual review. The active `Thẻ` view says this explicitly and can approve a vocabulary card into its pending tree branch.
+English currently contains 89 Core cards and all 81 source-linked Empower cards in published study: 170 cards total. Hiệp approved the first 74 by fingerprinted scope and later approved the exact seven `coursebook-a2-vocab-*` IDs. Those seven teach usage mechanisms even though their source heading is `Vocabulary Focus`; they are not a pending new-word queue.
 
 ## Domain contract
 
@@ -14,13 +14,15 @@ English currently contains 89 Core cards and 74 Empower knowledge cards in publi
 
 In durable FSRS mode, after selecting Hiệp or Hoàng, the learner chooses a deck from its tree node. The queue is fixed for that run, so editing a deck cannot silently change the denominator mid-session. An attempt is required before reveal, and only `Nhớ` and `Quên` are visible outcomes. Completing the finite run updates the streak once for that local day; a second deck the same day does not add another day.
 
-The durable `Tiến độ` view shows the streak; it is hidden in current session mode. `Thẻ` remains available for authoring. It can create/edit a draft, publish it with an explicit local-human action, archive it without deleting history, and import/export an AI packet. The packet is content-only: it never carries learner progress, private notes, or review events.
+The durable `Tiến độ` view shows the streak; it is hidden in current session mode. `Thẻ` remains available for authoring. It is a compact searchable, filterable and paginated catalogue: each row shows only the prompt and metadata, while full content and publish/archive actions appear only after `Sửa`. It can create/edit a draft, publish it with an explicit local-human action, archive it without deleting history, and import/export an AI packet. The packet is content-only: it never carries learner progress, private notes, or review events.
 
-The same view exposes English Generative Core v2 as ten approved, variable-size slices containing the exact 89 approved cards. The old 12 fixtures remain hidden without deleting their history. “Đưa vào chỉnh sửa” creates a local draft revision and never mutates the immutable approved packet or resets review state.
+The same view exposes English Generative Core v2 as ten approved, variable-size slices containing the exact 89 approved cards, plus eight Empower branches containing 81 approved cards. The old 12 fixtures remain hidden without deleting their history. Editing a built-in card creates a local revision and never mutates the immutable approved packet or resets review state.
 
-The library also exposes the separate 80-record support packet as an explicit browser-local preview. Preview overlays optional `scaffold_prompt`, `scaffold_answer`, and `glossary_refs` during study and preserves them in CRUD/import/export. It does not promote `ai_draft_unreviewed` support to Human-approved content and does not affect the scheduler.
+Published cards use their matching transfer task/answer and glossary references directly. The older 80-record support packet remains provenance only; do not restore it as a duplicate preview layer or treat visibility as approval for future changes. `model_answer` is the compact recall target, normally one or two short sentences or exact keywords; teaching depth belongs in `explanation`, while important technical terms stay intact and receive glossary help.
 
-The map is a presentation of the global DAG. A draft node may attach to an existing node with `part_of` or `prerequisite`; prerequisite cycles are rejected before the addition is stored. The lazy React Flow viewport provides pan/zoom/fit without owning node position as domain truth, and the accessible table lists the same graph for keyboard and screen-reader users.
+The map is a botanical presentation of the global DAG. It draws one calm, bottom-root primary skeleton so branches visibly split upward. Each node chooses one legitimate `part_of` or `prerequisite` memory anchor; all other semantic relations remain in data, the accessible table and the node's on-demand `Liên kết học thêm` panel instead of becoming a dashed/solid web. A draft node may attach to an existing node with `part_of` or `prerequisite`; prerequisite cycles are rejected before the addition is stored. The lazy React Flow viewport provides pan/zoom/fit without owning node position as domain truth.
+
+Only a true new word or multiword expression—where the retrieval target is its form, sense, pronunciation or ordinary use—requires advance item review. A source heading does not make a mechanism card a vocabulary card. Non-lexeme knowledge may publish under Hiệp's standing policy after provenance, schema and regression checks. Historical cards are welcome when they teach a causal chain (earlier constraint → change → mechanism → trade-off → present consequence), not detached name/date trivia.
 
 ## P1 boundary
 

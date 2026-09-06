@@ -25,6 +25,7 @@ for (const viewport of [{ width: 360, height: 640 }, { width: 1366, height: 768 
     await page.screenshot({ path: `test-results/session-map-${viewport.width}.png` });
     for (const id of longest) {
       const collection = source.collections.find((item) => item.card_ids.includes(id))!;
+      if (viewport.width <= 560) await page.getByRole("button", { name: "Fit View" }).click();
       await page.getByRole("button", { name: `Học bộ ${collection.title}, ${collection.card_ids.length} thẻ` }).click();
       await page.getByTestId("card-jump-range").fill(String(collection.card_ids.indexOf(id) + 1));
       const questionFits = await page.locator(".flip-question").evaluate((element) => {

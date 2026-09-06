@@ -1,24 +1,19 @@
 import { expect, test } from "@playwright/test";
 
-test("shows English Core v2 as ten owner-approved study slices", async ({ page }) => {
+test("keeps English Core compact and opens full content only for editing", async ({ page }) => {
   await page.goto("/");
   await page.getByTestId("learner-choice-hiep").click();
   await page.getByTestId("nav-cards").click();
 
-  const reviewArea = page.locator(".draft-core-library");
-  await expect(reviewArea.getByRole("heading", { name: "English Core v2 · 89 thẻ chính thức" })).toBeVisible();
-  await expect(reviewArea.getByRole("tab")).toHaveCount(10);
-  await expect(reviewArea.locator(".draft-review-card")).toHaveCount(8);
-  await expect(reviewArea.getByText("đã duyệt · đang học").first()).toBeVisible();
-  await expect(reviewArea.getByText("10 bộ · 89 thẻ")).toBeVisible();
+  await expect(page.locator(".library-results-bar")).toContainText("170");
+  await page.getByLabel("Bộ thẻ").selectOption("collection-english-core-04");
+  await expect(page.locator(".compact-card-row")).toHaveCount(9);
+  await expect(page.getByText(/Tense định vị quanh mốc nói/)).toHaveCount(0);
 
-  await page.getByTestId("draft-collection-collection-english-core-04").click();
-  await expect(page.getByTestId("draft-collection-panel")).toContainText("Time, Aspect & Modality");
-  await expect(page.getByTestId("draft-collection-panel").locator(".draft-review-card")).toHaveCount(9);
-  await expect(page.getByTestId("draft-card-core-en-25")).toContainText("THỬ CHUYỂN SANG TÌNH HUỐNG MỚI");
-
-  await page.getByTestId("draft-card-core-en-25").getByRole("button", { name: "Đưa vào chỉnh sửa" }).click({ force: true });
+  await page.getByTestId("library-row-core-en-25").getByRole("button", { name: /Sửa thẻ/ }).click();
   await expect(page.getByRole("textbox", { name: "Câu hỏi", exact: true })).toHaveValue(/Tense, aspect và modality/);
+  await expect(page.getByLabel("Đáp án ngắn")).toHaveValue(/Tense định vị quanh mốc nói/);
+  await page.getByRole("dialog").getByRole("button", { name: "Đóng" }).click();
 
   await page.getByTestId("nav-map").click({ force: true });
   await page.getByRole("button", { name: "Học bộ Meaning → Clause, 8 thẻ" }).click();
