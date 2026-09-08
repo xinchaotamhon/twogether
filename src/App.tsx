@@ -1231,9 +1231,9 @@ type TreeEdge = { from: string; to: string; type: string; virtual?: boolean };
 const UNIVERSAL_ROOT: DisplayNode = {
   id: "twogether-universal-root",
   kind: "universal",
-  title: "Bản chất chung",
+  title: "Hiểu để dự đoán và hành động",
   purpose:
-    "Mọi nhánh bắt đầu từ nguyên lý, đi qua cơ chế, ranh giới rồi chuyển sang tình huống mới.",
+    "Truy nguyên một điều thành mô hình có thể giải thích, dự đoán, kiểm tra và chuyển sang tình huống mới.",
   status: "framework",
   virtual: true,
 };

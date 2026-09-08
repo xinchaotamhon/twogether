@@ -19,6 +19,10 @@ This document owns the durable content preferences for Twogether. Every AI must 
 7. The learner's wording need not match the model. The model is one sound route, not the only accepted sentence.
 8. Do not remove a precise keyword merely because it may be unfamiliar. Keep the concise technical wording and attach an on-demand glossary explanation; apply this to the prompt, main answer, mechanism explanation, transfer prompt, and transfer answer.
 9. Do not make surrounding prose longer just to explain terminology. The glossary carries the optional expansion; the card keeps one bounded retrieval target.
+10. Use exact semantic labels. Do not call duration “experience”, a generated reason “given information”, or a source-section heading the card's learning target.
+11. Mark invented details as examples. Never imply that a detail generated to demonstrate a mechanism was present in the prompt or source.
+12. Integration and production cards need a compact worked result that the learner can compare with their attempt; a rubric alone is not a model answer.
+13. Default examples must sound natural in a plausible context. If an unusual form is useful for diagnosis, label the context or counterexample explicitly.
 
 ## Main answer and transfer answer are separate
 
@@ -66,28 +70,4 @@ An explicit Human scope decision may approve a mechanically identifiable class o
 - If one draft mixes a new lexeme with a reusable mechanism, split them: the mechanism may enter the tree under Hiệp's standing policy; the lexeme remains in the vocabulary review queue.
 - Hiệp has authorized source-linked non-lexeme knowledge to enter the tree after schema, provenance and regression gates, then be corrected through versioned edits during study. This is not permission to invent claims, erase source status or silently publish true new words.
 
-## Accepted corrections — 2026-09-01
-
-- English Core must teach Hoàng even though he never read the source discussion.
-- Do not describe the published ten collections as a permanent `8 cards per deck` structure.
-- The card-library preview must show `Thử chuyển sang tình huống mới` before `Lời giải chuyển giao`; the two screenshots with `My friend sent an email` and `My sister finished the report yesterday` exposed this routing failure.
-- Present-perfect duration such as `for two years` must not be mislabeled as experience.
-- Avoid unnatural default examples such as bare `Please close a door` without a context that makes an arbitrary door meaningful.
-- A generated reason such as `because he felt ill` must be labeled as one invented example, not information contained in the prompt.
-- Model answers for integration/production cards must show a worked answer, not only state a rubric.
-
-## Accepted corrections — 2026-09-04
-
-- Preserve important grammar keywords such as `finite`, `non-finite`, `clause`, `aspect`, and `modality`; make them clickable everywhere they appear instead of deleting or expanding the surrounding card.
-- Do not display a separate `Dễ nhầm` region during study. Preserve its source field for later editing and evidence.
-- `Thử chuyển sang tình huống mới` must contain a new analogous situation and its matching worked answer, never the same question repeated.
-- Only new-vocabulary material needs advance item-by-item review for the current Empower import. Other source-linked knowledge may publish under Hiệp's exact scope approval and be corrected through versioned edits during real study.
-- A declared glossary term must resolve to a real explanation and example; never silently drop missing terms. Link whole labels, not fragments inside longer words. Keep common vocabulary contextual instead of underlining every everyday word automatically.
-- Apply paired transfer corrections before user edits. Never spread an older support packet over the active card: the question, answer and library preview must describe the same revision.
-
-## Accepted corrections — 2026-09-06
-
-- Publish all seven existing Empower `Vocabulary Focus` learning cards: Hiệp approved their exact IDs. They teach connected usage mechanisms and are no longer a pending vocabulary queue.
-- Keep the answer face easy to retrieve: one clear, simple, short answer that retains the necessary domain keywords. Move supporting depth to `Vì sao`; never delete a precise term just to shorten the answer.
-- The card library is an index, not a wall of lessons. Show a compact searchable/filterable row and reveal answer, explanation, transfer and destructive actions only after `Sửa`.
-- Historical development can deepen a field when it explains a causal path from an old problem or constraint to a mechanism used today. Do not use isolated names and dates as trivia.
+Concrete incidents and their dispositions belong in `40-State/KNOWN_FAILURES.md`; current approvals, counts and runtime modes belong in `40-State/CURRENT_STATE.md`. Git retains chronology. This guide keeps only rules that should shape the next subject and the next AI session.

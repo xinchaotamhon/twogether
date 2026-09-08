@@ -2,7 +2,7 @@
 
 ## Active runtime switch — 2026-09-04
 
-The shipped default is temporarily `VITE_STUDY_MODE=session`. In this mode the app does not construct the Supabase client and does not read or write FSRS, review events, runs or streak. It keeps only wrong-card IDs in tab-scoped `sessionStorage`. This is an owner-requested reversible presentation/content phase, not a replacement backend decision. `VITE_STUDY_MODE=fsrs` restores the durable adapter path; cloud additionally requires an additive migration for the newly approved coursebook content and real security tests, because its prepared seed is still the older Core checkpoint. Do not delete old local/cloud history during either transition.
+The shipped default is temporarily `VITE_STUDY_MODE=session`. In this mode the app does not construct the Supabase client and does not read or write FSRS, review events, runs or streak. It keeps only wrong-card IDs in tab-scoped `sessionStorage`. This is an owner-requested reversible presentation/content phase, not a replacement backend decision. `VITE_STUDY_MODE=fsrs` restores the durable adapter path; cloud additionally requires an additive migration for the 81 Empower and 100 Web Systems cards plus real security tests, because its prepared seed is still the older 89-card Core checkpoint. Do not delete old local/cloud history during either transition.
 
 ## Proposed MVP stack
 

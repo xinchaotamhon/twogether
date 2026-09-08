@@ -1,10 +1,12 @@
 # Collections, streak, graph growth, and AI authoring
 
-## Active temporary behavior — 2026-09-06
+## Active temporary behavior — 2026-09-08
 
 The map is now the only study entry surface. Activating a studyable branch opens one centered flip card over the dimmed tree. The learner can move backward/forward, drag/swipe, jump by range and shuffle. Only forgotten card IDs are kept in learner/deck-scoped `sessionStorage`; current builds do not schedule FSRS, qualify runs or show streak/progress. The durable behavior below remains implemented behind `VITE_STUDY_MODE=fsrs`.
 
 English currently contains 89 Core cards and all 81 source-linked Empower cards in published study: 170 cards total. Hiệp approved the first 74 by fingerprinted scope and later approved the exact seven `coursebook-a2-vocab-*` IDs. Those seven teach usage mechanisms even though their source heading is `Vocabulary Focus`; they are not a pending new-word queue.
+
+Web Systems Generative Core v1 adds nine independently selectable collections totaling 100 source-linked non-lexeme cards. Its immutable packet stays `review`; runtime publication comes only from the exact fingerprinted owner/standing-policy manifest. Built-in study therefore contains 270 cards in 27 collections.
 
 ## Domain contract
 
@@ -16,7 +18,7 @@ In durable FSRS mode, after selecting Hiệp or Hoàng, the learner chooses a de
 
 The durable `Tiến độ` view shows the streak; it is hidden in current session mode. `Thẻ` remains available for authoring. It is a compact searchable, filterable and paginated catalogue: each row shows only the prompt and metadata, while full content and publish/archive actions appear only after `Sửa`. It can create/edit a draft, publish it with an explicit local-human action, archive it without deleting history, and import/export an AI packet. The packet is content-only: it never carries learner progress, private notes, or review events.
 
-The same view exposes English Generative Core v2 as ten approved, variable-size slices containing the exact 89 approved cards, plus eight Empower branches containing 81 approved cards. The old 12 fixtures remain hidden without deleting their history. Editing a built-in card creates a local revision and never mutates the immutable approved packet or resets review state.
+The same view exposes English Generative Core v2 as ten approved, variable-size slices containing the exact 89 approved cards, eight Empower branches containing 81 approved cards, and nine Web Systems branches containing 100 approved cards. The old 12 fixtures remain hidden without deleting their history. Editing a built-in card creates a local revision and never mutates an immutable approved packet or resets review state.
 
 Published cards use their matching transfer task/answer and glossary references directly. The older 80-record support packet remains provenance only; do not restore it as a duplicate preview layer or treat visibility as approval for future changes. `model_answer` is the compact recall target, normally one or two short sentences or exact keywords; teaching depth belongs in `explanation`, while important technical terms stay intact and receive glossary help.
 

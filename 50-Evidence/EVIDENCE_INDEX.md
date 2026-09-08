@@ -111,3 +111,9 @@ Raw logs and future screenshots belong under dated evidence subfolders; do not r
 - `50-Evidence/concise-library-botanical-tree-2026-09-06.md` records Hiệp's exact seven-card approval, the true-lexeme-only review boundary, 41 targeted concise-answer overrides, 170-card publication, compact edit-on-demand library and single-skeleton tree.
 - `content/reviews/empower-a2-vocabulary-focus-owner-approval-2026-09-05.json` fingerprints the unchanged 81-card source and lists the exact seven approved IDs. ADR-0022 owns publication, content style, map presentation, library and causal-history decisions.
 - Final verification: 44/44 unit tests, 19/19 Chrome tests, production build, 0 dependency vulnerabilities and cumulative smoke receipt `20260906T025257Z-fdc0669f` (16/16 pass).
+
+## Web Systems Core and shared-principle tree — 2026-09-08
+
+- `50-Evidence/web-systems-core-and-universal-tree-2026-09-08.md` records the 100-card/9-collection Web Systems publication, 83-term glossary, official source/version boundaries, independent beginner/skeptical audit, shared-principle tree decision and verification.
+- `content/reviews/web-systems-generative-core-v1-standing-approval-2026-09-08.json` fingerprints the immutable packet; ADR-0023 owns the non-lexeme publication and rejects both disconnected subject roots and physics as a fabricated universal prerequisite.
+- Final verification: 50/50 unit tests, 19/19 Chrome tests, production build, 0 dependency vulnerabilities and cumulative smoke receipt `20260908T032751Z-0b3805cb` (17/17 pass).

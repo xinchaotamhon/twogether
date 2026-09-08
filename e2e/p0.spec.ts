@@ -96,7 +96,9 @@ test.describe("Twogether P0 browser contract", () => {
     await expect(page.getByText("KNOWLEDGE MAP · DAG")).toHaveCount(0);
     await expect(page.getByText("shared content")).toHaveCount(0);
     await expect(page.getByText("Đây là một lối đi gợi ý, không phải chiếc cây hoàn hảo của tiếng Anh.")).toHaveCount(0);
-    await expect(page.getByTestId("tree-node-twogether-universal-root")).toContainText("170 thẻ học ngay");
+    await expect(page.getByTestId("tree-node-twogether-universal-root")).toContainText("270 thẻ học ngay");
+    await expect(page.getByTestId("tree-node-twogether-common-system")).toContainText("Mô hình một hệ thống");
+    await expect(page.getByTestId("tree-node-web-react")).toContainText("Học · 20 thẻ");
     await expect(page.getByTestId("nav-progress")).toHaveCount(0);
     await expect(page.getByTestId("tree-map")).toBeVisible();
     expect(await page.getByTestId("tree-link").count()).toBeGreaterThan(0);
@@ -196,7 +198,7 @@ test.describe("Twogether P0 browser contract", () => {
     const serviceWorkerResponse = await request.get("/sw.js");
     const serviceWorker = await serviceWorkerResponse.text();
     expect(serviceWorkerResponse.ok()).toBe(true);
-    expect(serviceWorker).toContain("twogether-shell-v4");
+    expect(serviceWorker).toContain("twogether-shell-v5");
     expect(serviceWorker).not.toContain("private_notes");
     expect(serviceWorker).not.toContain("review_events");
 

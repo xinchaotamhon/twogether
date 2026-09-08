@@ -65,7 +65,7 @@ function assertApproval(): void {
 
 assertApproval();
 
-export const APPROVED_CONTENT_VERSION = "english-tree-core-v2-plus-empower-81-2026-09-05";
+export const APPROVED_CONTENT_VERSION = "english-170-plus-web-systems-100-2026-09-08";
 export const LEGACY_FIXTURE_COLLECTION_IDS = new Set(["english-foundations", "english-mechanism-lab"]);
 export const LEGACY_FIXTURE_CARD_IDS = new Set([
   "fixture-recall-01", "fixture-recall-02", "fixture-recall-03",

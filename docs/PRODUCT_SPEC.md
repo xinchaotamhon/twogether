@@ -8,7 +8,7 @@ The answer face has two compact pages: main answer plus mechanism, and a genuine
 
 ## Intended outcome
 
-Hiệp and Hoàng should build durable English understanding from first principles, then expand into branches. A successful first slice lets either learner answer a fresh prompt in their own words, explain why, identify a boundary or counterexample, and apply the idea to a new situation more reliably after a week—not merely finish a lesson or recognize a choice.
+Hiệp and Hoàng should build durable understanding from first principles across English, Web Systems and later domains. A successful slice lets either learner answer a fresh prompt in their own words, explain why, identify a boundary or counterexample, and apply the idea to a new situation more reliably after a week—not merely finish a lesson or recognize a choice.
 
 The owner-pasted Claude captures supply two source layers: English foundations and React principles. Their direct share URLs remain inaccessible to this runtime, so the app uses the hashed owner captures. English Core v2 now has an exact Human approval manifest; React and every future revision remain `draft`/`review` until their own approval. See `docs/CLAUDE_SOURCE_STATUS.md`.
 
@@ -27,7 +27,7 @@ The owner-pasted Claude captures supply two source layers: English foundations a
 
 - No multiple-choice as the core assessment.
 - No public registration, social feed, chat, or global leaderboard.
-- No AI-generated card publication without Human review.
+- No card publication without a recorded owner decision or the owner's narrowly defined standing policy. True new lexemes still require item-level Human approval.
 - No promise that a perfect “tree” captures the whole English language or all principles.
 - No push notifications until the opt-in, HTTPS, server delivery, and unsubscribe path are tested.
 - No automatic scoring of nuanced free-text answers; self-grade remains explicit unless a later reviewed evaluator is added.

@@ -1,138 +1,114 @@
----
-last_verified: 2026-09-06
-verified_by: Codex concise-content and vocabulary-boundary integration
-status: active design — true lexemes require item review; non-lexeme knowledge follows owner policy and gates
----
-
 # Curriculum Expansion Roadmap
 
-## Honest completeness claim
+This file owns the durable way Twogether grows. Current counts, active runtime mode, deployment state and next actions belong only in `40-State/CURRENT_STATE.md`.
 
-English Generative Core v2 is a complete **foundation backbone**, not “all of English”. Its 89 approved beginner-first cards cover ten connected mechanisms: meaning-to-clause, verb architecture, negation/questions, time/aspect/modality, noun/reference, clause expansion, information flow, sound/listening, lexicon networks, and integrated production.
+## Honest completeness language
 
-That is enough to support “học 1 hiểu 10” at the principle level: a new construction should have a place to attach and a mechanism to compare against. It is not enough to claim complete vocabulary, pronunciation feedback, idiom/register knowledge, genre/pragmatics, dialect variation, or fluent production. Those are growing branches and feedback loops, not a finite checklist.
+A generative core is a **foundation backbone**, never “all of a field”. It is complete enough when a new construction, tool or case has a principled place to attach and the learner can explain the mechanism, boundary and transfer. Use this maturity ladder:
 
-Use this maturity ladder when describing coverage:
+1. **Backbone** — generative principles and real prerequisites exist.
+2. **Mechanisms and boundaries** — the learner can explain why a form works and when it fails.
+3. **Transfer** — the learner can produce or diagnose a fresh case.
+4. **Fluency and feedback** — retrieval survives realistic time and performance pressure.
+5. **Breadth** — vocabulary, APIs, registers, domains and cases grow from actual use.
 
-1. **Backbone** — the generative principles and their prerequisites exist.
-2. **Mechanisms and boundaries** — the learner can explain why a form works and when the rule fails.
-3. **Transfer** — the learner can produce or diagnose a fresh example.
-4. **Fluency and feedback** — recall works under listening/speaking pressure and errors create targeted repairs.
-5. **Breadth** — vocabulary, constructions, registers, accents, and domains expand over real use.
+Never turn a finite card count into a claim that a living language, programming ecosystem or profession is finished.
 
-English Core v2 deliberately targets levels 1–3. A seven-day pilot must decide which level-4/5 branch comes next.
+## One root without fake ancestry
 
-Current English runtime coverage is 170 published cards: 89 owner-approved English Core cards plus all 81 source-linked Empower A2 cards. The first Empower manifest approved 74 by scope; the second manifest records Hiệp's exact approval of the remaining seven Vocabulary Focus IDs. This increases teachable examples and coursebook coverage; it does not change the honest claim that the Core is a backbone rather than “all English.”
+The common root is a learning lens, not a claim that every discipline descends from one school subject. Model any domain as a system by asking:
 
-## How the knowledge DAG grows
+- What is being represented?
+- What state and identity persist through time?
+- What transformation maps input to output?
+- Where are the boundaries and contracts between parts?
+- Which constraints and trade-offs shape the solution?
+- What feedback or evidence tells us whether it works?
 
-- “Bản chất chung” is a virtual universal root. Every subject with no prerequisite parent becomes an entry branch automatically.
-- A node may have several prerequisites. Never force one irreversible parent merely to make the picture look like a tree.
-- Layout depth is derived from prerequisite/part-of edges, not from a fixed `root/trunk/branch/leaf` label. Adding or moving an edge may therefore reposition a whole branch without changing card history.
-- Cross-subject analogy uses `applies_to` or `contrasts_with`; it must not create a fake prerequisite. React does not require English, even though both may share general ideas such as state, identity, boundary, and transformation.
-- New AI-generated content keeps source references and a versioned batch record. Under Hiệp's standing policy, non-lexeme knowledge may publish after schema/provenance/regression gates; true new words or phrases stay in item review. Editing any published card later creates a new draft revision and never erases review events.
+Physics is a deep application of system, state, transformation, constraint and evidence; it is not a prerequisite for English grammar, HTTP or business. Cross-disciplinary analogies use `applies_to`, `example_of` or `contrasts_with`. Only a real learning dependency may use `prerequisite`.
 
-## Pronunciation and IPA: integrate first, isolate only the minimum
+The visual map projects one calm botanical skeleton from the complete DAG. A node may have several legitimate semantic parents; one becomes its visual branch and the others remain inspectable relations. Layout changes must never rewrite card identity or learner history.
 
-Do not begin by memorizing the entire IPA chart as detached symbols. IPA is a compact label for a sound distinction; hearing and producing the distinction is the learning target. The International Phonetic Association’s official chart separates consonants, vowels, and suprasegmentals, which supports three related but distinct branches: segment identity, word/syllable realization, and prominence/intonation.
+## Rule for adding a branch
 
-Recommended first branch: **English Sound & Word Form v1**, anchored to `Sound & Listening` and cross-linked to `Lexicon as a Network`.
+1. Name the observable capability, not merely the textbook chapter or product name.
+2. Attach it to the nearest common principle and to any real domain prerequisites.
+3. Give a beginner an observable entry example before requiring terminology.
+4. Cover the smallest honest ladder: entry → core idea → mechanism → boundary → guided transfer → production.
+5. Vary collection size with the learning target; never pad or compress to a cosmetic quota.
+6. Keep official/source provenance and version boundaries beside the derived packet.
+7. Publish only through the review boundary in `docs/CONTENT_STYLE_HIEP_HOANG.md`.
 
-- Minimal-pair listening: hear A/B, retrieve the word/meaning, then reveal IPA and audio provenance.
-- Articulation mechanism: place/manner/voicing for a small high-impact set of contrasts relevant to Hiệp/Hoàng.
-- Vowel map: mouth position and a known word anchor; IPA remains the label, not the answer by itself.
-- Stress, reduction, linking, segmentation, and intonation: use short audio/context prompts, because isolated phonemes do not explain connected speech.
-- Word cards use several retrieval views from one lexeme record: meaning → word, audio → word/meaning, context → production, and pronunciation diagnosis. Do not duplicate the lexical truth into unrelated cards.
+## English growth
 
-Future lexeme data should hold `lemma`, `senses`, `word_family`, `collocations`, `register`, `dialect`, `ipa_variants`, `audio_refs`, and example provenance. Audio is never embedded or generated without a traceable source/license.
+English Core supplies a principle backbone rather than all English. Pronunciation, vocabulary, comparison, register, pragmatics, genres, accents and fluent production remain expanding branches.
 
-## Vocabulary: learn a network, not a bilingual list
+### Sound and word form
 
-Add vocabulary in small frequency/use-driven batches after the core pilot. Each word should attach to:
+Integrate sound with meaning and use before isolating symbols. IPA labels a contrast; hearing and producing the contrast is the target. Connect segment identity, articulation, syllable/stress, reduction/linking and intonation to both `Sound & Listening` and `Lexicon as a Network`. Audio needs traceable source and license.
 
-- a meaning/sense node;
-- a word family or construction;
-- one or more collocations/chunks;
-- pronunciation variants and audio;
-- at least one fresh production context.
+### Vocabulary as a network
 
-Spaced retrieval remains appropriate, but mere repeated exposure is not enough. Research reviews of adult L2 vocabulary training support retrieval plus spacing while noting that optimal spacing and repetition count depend on the task. Therefore keep FSRS per card, use bounded same-session repair after `Quên`, and use varied contexts rather than grinding the same cue indefinitely.
+A lexeme record should connect sense, word family, collocations, register, dialect, pronunciation variants, audio and fresh production contexts. Generate several retrieval views from that shared record rather than copying a bilingual truth into unrelated cards. True new words and phrases stay in item review.
 
-## Comparative and superlative branch
+### Comparison as a scale
 
-Recommended bounded deck: **Comparison as a Scale v1**, 12–16 cards after Human review. It should attach primarily to `Meaning → Clause`, `Noun & Reference`, `Expanding the Clause`, `Information Flow`, and `Lexicon as a Network`.
+Attach comparative and superlative forms to gradable meaning, reference and comparison-set boundaries—not only to `-er/-est`. Cover the scale, comparison standard, extreme member, form strategy, `than`, `the`, `in/of`, irregulars, equality/inequality and changing degree. Form choice is partly lexical/phonological; context supplies the comparison set.
 
-The generative core is not “add `-er`/`-est`”:
+## Web systems and programming growth
 
-1. A gradable property creates a scale: height, speed, cost, interest.
-2. A comparative locates one referent relative to a comparison standard: `A is taller than B`.
-3. A superlative selects an extreme member inside a contextually defined set: `A is the tallest in the group`.
-4. English chooses a form strategy (`-er/-est`, `more/most`, or a lexical irregular such as `better/best`). This choice is partly phonological/lexical, not a universal meaning rule.
-5. Determiners and complements finish the construction (`the`, `than`, `in/of`), while discourse determines what comparison set is understood.
+Treat the contest stack as one interactive system rather than seven unrelated technology decks:
 
-Card families should include form choice, `than` and comparison-set boundaries, irregulars, equality/inequality (`as…as`, `less/least`), changing degree (`bigger and bigger`), correlated change (`the more…, the more…`), error diagnosis, and fresh production. British Council’s reference confirms these common constructions; examples in Twogether should still be newly authored and source-traceable.
+```text
+user intent → browser representation → event/state transformation
+            → HTTP boundary → Node/Express pipeline
+            → MongoDB representation → response → rendered feedback
+```
 
-## History as a causal branch, not trivia
+The durable learning order is:
 
-Historical questions are useful when they reveal why a field has its present shape. Each history bundle should attach to the principle it illuminates and cover only the rungs that add explanatory power:
+1. Web platform and data contracts.
+2. JavaScript values, functions, identity, modules and asynchronous flow.
+3. CSS cascade, boxes, layout and responsive constraints.
+4. Bootstrap as a CSS/JS abstraction with an explicit React boundary.
+5. React as a state-to-UI projection with purity, ownership, identity and effects.
+6. Node as the server-side JavaScript host and event-driven runtime.
+7. Express as an ordered HTTP middleware/route pipeline.
+8. MongoDB modeling from access patterns, atomicity and query cost.
+9. Full-stack vertical slices, validation, failure states and debugging.
 
-1. What earlier problem, constraint or mistaken model existed?
-2. What idea, tool or convention changed the situation?
+Cards should favor prediction, tracing, diagnosis and small production over API trivia. Version-sensitive claims must name the version boundary. Do not silently add Mongoose, Axios, React Router, JWT or another library to the core merely because it is common.
+
+## History as a causal lens
+
+History is useful when it explains present structure:
+
+1. What earlier problem or constraint existed?
+2. What idea or convention changed the situation?
 3. Through what mechanism did it help?
-4. What limitation, trade-off or competing path remained?
-5. What consequence can the learner still observe in the field today?
+4. What trade-off remained?
+5. What consequence is still visible today?
 
-Do not build a detached chronology deck or ask for isolated dates/names unless the date/name is a genuine causal anchor. Prefer prompts such as “What problem made this mechanism necessary?” and “Which present design choice is inherited from that constraint?” History may be a linked lens on English, React, business, geography or another domain; it is not a new universal root and must use authoritative sources for the field.
+Attach such cards to the principle they illuminate. Do not build detached chronology or test isolated names and dates unless they are genuine causal anchors.
 
-## React as the next subject trunk
+## Promotion gates for every branch
 
-After the English pilot is stable, build **React Generative Core v1** as a separate entry branch under “Bản chất chung”. Preserve the existing ten React draft cards as source history; expand/review them rather than auto-publishing them.
+1. Source capture/provenance is recorded; raw private chat stays outside Git.
+2. Schema, uniqueness, transfer-pair, glossary, DAG and natural-language checks pass.
+3. A fresh-beginner review and skeptical-content review challenge substantial batches.
+4. The applicable Human/standing publication decision is fingerprinted against the immutable packet.
+5. Runtime publication is additive and preserves stable card IDs, edits, FSRS state and review history.
+6. Focused tests, build, browser/accessibility gates and cumulative smoke gates pass.
+7. Real study or a practical lab supplies observed failures before breadth expands again.
 
-Suggested principle order, based on current official React documentation:
+## Stable primary references
 
-1. UI as a function/projection of data and state.
-2. Component boundaries and composition.
-3. Props and one-way data flow.
-4. Minimal state and a single owner/source of truth.
-5. Render/commit and component purity.
-6. Events versus Effects; Effects synchronize with external systems.
-7. State identity, position, keys, preservation, and reset.
-8. Reducers/context for scaling state transitions and ownership.
-9. Refs and escape hatches.
-10. Integration: model a real screen, diagnose state/effect bugs, and transfer the principles into code.
-
-React cards should ask for predictions, explanations, bug diagnosis, state ownership decisions, and small code production—not API trivia or multiple choice. The official React docs emphasize minimal state, one-way data flow, state ownership, purity, and Effects as external synchronization; these form the trunk from which hooks and library details can grow.
-
-## Cross-browser progress and identity
-
-The safe fallback adapter remains `localStorage`: it survives a deploy in one browser but does not follow the learner elsewhere. The Supabase adapter and pairing schema are implemented; remote authority still requires owner dashboard activation and real two-profile RLS tests.
-
-The current temporary session mode is intentionally even shorter-lived: only wrong-card IDs use `sessionStorage`, refresh in the same tab preserves them, and closing the tab clears them. It is not cross-browser persistence and does not use FSRS or streak. This temporary override ends only when Hiệp explicitly switches the deployment to `VITE_STUDY_MODE=fsrs`.
-
-Supabase provides shared content plus per-learner remote progress only after remote activation and security gates. Choosing “Hiệp” or “Hoàng” alone is not secure authentication; anyone with the URL could impersonate either learner. The implemented compromise keeps daily use simple:
-
-- a browser profile signs in anonymously and pairs once to Hiệp or Hoàng with an expiring one-use code;
-- a paired device can generate another short-lived code for a new phone/profile;
-- the browser stores only a revocable session, and Supabase RLS scopes progress to the authenticated identity;
-- export/rollback is tested before remote sync becomes authoritative.
-
-If the owner refuses every form of pairing/recovery, cross-browser sync can only be treated as low-privacy family data, not a securely isolated account system. `.env.local` containing a Supabase URL/key does not activate this path by itself.
-
-## Promotion gates for every future branch
-
-1. Source capture/provenance is recorded; raw private chat remains outside Git.
-2. AI draft passes schema, uniqueness, natural-language, DAG, and misconception/boundary checks.
-3. Hiệp explicitly accepts/revises/rejects the bounded deck.
-4. Runtime publication has a versioned manifest and a migration that preserves learner history.
-5. Unit, build, Chrome, accessibility/map, and cumulative gates pass.
-6. A short pilot supplies observed failures before expanding breadth.
-
-## Sources consulted
-
-- International Phonetic Association, official chart archive: <https://www.internationalphoneticassociation.org/content/ipa-chart-archive>
-- British Council, comparative and superlative adjectives: <https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/comparative-superlative-adjectives>
-- React, “Thinking in React”: <https://react.dev/learn/thinking-in-react>
-- React, “Sharing State Between Components”: <https://react.dev/learn/sharing-state-between-components>
-- React, “Synchronizing with Effects”: <https://react.dev/learn/synchronizing-with-effects>
-- React, “Preserving and Resetting State”: <https://react.dev/learn/preserving-and-resetting-state>
-- Cambridge review of adult second-language vocabulary training: <https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/review-of-laboratory-studies-of-adult-second-language-vocabulary-training/18F0A5D1FFC829CE05931B2EEE83124A>
+- International Phonetic Association chart archive: <https://www.internationalphoneticassociation.org/content/ipa-chart-archive>
+- British Council, comparatives and superlatives: <https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/comparative-superlative-adjectives>
+- MDN JavaScript Guide: <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide>
+- MDN CSS: <https://developer.mozilla.org/en-US/docs/Web/CSS>
+- Bootstrap 5.3 documentation: <https://getbootstrap.com/docs/5.3/>
+- React Learn: <https://react.dev/learn>
+- Node.js Learn: <https://nodejs.org/en/learn>
+- Express guide: <https://expressjs.com/en/guide/routing.html>
+- MongoDB data modeling: <https://www.mongodb.com/docs/manual/data-modeling/>

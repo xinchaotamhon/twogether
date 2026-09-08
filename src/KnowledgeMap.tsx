@@ -14,6 +14,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import type { CardCollection } from "./featureTypes";
+import { buildKnowledgeFramework } from "./knowledgeFramework";
 import { projectKnowledgeLayout, UNIVERSAL_ROOT_ID } from "./knowledgeTreeLayout";
 import type { Card, ConceptEdge, ConceptNode, LearnerSnapshot } from "./types";
 
@@ -37,58 +38,11 @@ type KnowledgeFlowEdge = FlowEdge<{ relation: string }, "knowledge">;
 const UNIVERSAL_ROOT: DisplayNode = {
   id: UNIVERSAL_ROOT_ID,
   kind: "universal",
-  title: "Bản chất chung",
-  purpose: "Mọi nhánh bắt đầu từ điều đã hiểu, đi qua cơ chế và ranh giới rồi mở sang tình huống mới.",
+  title: "Hiểu để dự đoán và hành động",
+  purpose: "Truy nguyên một điều thành mô hình có thể giải thích, dự đoán, kiểm tra và chuyển sang tình huống mới.",
   status: "framework",
   virtual: true,
 };
-
-const DOMAIN_DEFINITIONS = [
-  {
-    id: "twogether-domain-english",
-    title: "Tiếng Anh",
-    purpose: "Từ cách tạo nghĩa và dựng câu đến giao tiếp, phát âm, từ vựng và những nhánh mở rộng sau này.",
-    matches: (nodeId: string) => nodeId.startsWith("core-en-"),
-  },
-  {
-    id: "twogether-domain-react",
-    title: "React",
-    purpose: "Từ mô hình giao diện theo trạng thái đến component, dữ liệu, hiệu năng và kiến trúc ứng dụng.",
-    matches: (nodeId: string) => nodeId.startsWith("core-react-"),
-  },
-] as const;
-
-function addDomainBranches(nodes: ConceptNode[], edges: ConceptEdge[]) {
-  const projectedNodes = [...nodes];
-  const projectedEdges = [...edges];
-  for (const domain of DOMAIN_DEFINITIONS) {
-    const members = nodes.filter((node) => domain.matches(node.id));
-    if (!members.length) continue;
-    const memberIds = new Set(members.map((node) => node.id));
-    const hasParentInDomain = new Set(
-      edges
-        .filter((edge) =>
-          (edge.type === "part_of" || edge.type === "prerequisite") &&
-          memberIds.has(edge.from) &&
-          memberIds.has(edge.to),
-        )
-        .map((edge) => edge.to),
-    );
-    projectedNodes.push({
-      id: domain.id,
-      kind: "root",
-      title: domain.title,
-      purpose: domain.purpose,
-      status: "framework",
-      source_refs: ["docs/KNOWLEDGE_GRAPH.md"],
-      maintainer: "hiep",
-    });
-    members
-      .filter((node) => !hasParentInDomain.has(node.id))
-      .forEach((node) => projectedEdges.push({ from: domain.id, to: node.id, type: "part_of" }));
-  }
-  return { nodes: projectedNodes, edges: projectedEdges };
-}
 
 function addCollectionBranches(nodes: ConceptNode[], edges: ConceptEdge[], collections: CardCollection[]) {
   const projectedNodes = [...nodes];
@@ -182,7 +136,7 @@ export function KnowledgeMap({
 }) {
   const [inspectedNodeId, setInspectedNodeId] = useState<string | null>(null);
   const phoneInitialView = typeof window !== "undefined" && window.matchMedia("(max-width: 560px)").matches;
-  const domainProjection = useMemo(() => addDomainBranches(nodes, edges), [nodes, edges]);
+  const domainProjection = useMemo(() => buildKnowledgeFramework(nodes, edges), [nodes, edges]);
   const projection = useMemo(() => addCollectionBranches(domainProjection.nodes, domainProjection.edges, collections), [collections, domainProjection]);
   const displayNodes: DisplayNode[] = useMemo(() => [UNIVERSAL_ROOT, ...projection.nodes], [projection.nodes]);
   const layout = useMemo(() => projectKnowledgeLayout(projection.nodes, projection.edges), [projection]);

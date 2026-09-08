@@ -1,5 +1,6 @@
 import empowerGlossary from "../content/revisions/empower-a2-glossary-v1.json";
 import coreTerminology from "../content/revisions/english-core-terminology-v1.json";
+import webSystemsGlossary from "../content/revisions/web-systems-glossary-v1.json";
 
 export interface GlossaryTerm {
   id: string;
@@ -66,13 +67,24 @@ const supplementalCoreTerms: GlossaryTerm[] = coreTerminology.terms.map((term) =
   sourceRefs: [coreTerminology.revision_id, ...coreTerminology.source_refs],
   status: "draft",
 }));
-export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [...CORE_GLOSSARY_TERMS, ...coursebookTerms, ...supplementalCoreTerms];
+const webTerms: GlossaryTerm[] = webSystemsGlossary.terms.map((term) => ({
+  id: term.id,
+  label: term.label,
+  meaningVi: term.meaning_vi,
+  explanation: term.explanation,
+  example: term.example,
+  whyItMatters: term.why_it_matters,
+  sourceRefs: [webSystemsGlossary.revision_id, ...term.source_refs],
+  status: "published",
+}));
+export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [...CORE_GLOSSARY_TERMS, ...coursebookTerms, ...supplementalCoreTerms, ...webTerms];
 
 // Detect grammar labels across old cards, but do not underline every everyday word.
 // Common vocabulary remains clickable wherever that card explicitly declares it.
 const automaticLabels = new Set([
   ...CORE_GLOSSARY_TERMS.map((term) => term.label),
   ...supplementalCoreTerms.map((term) => term.label),
+  ...webTerms.map((term) => term.label),
   "adjective", "adverb", "adverb of frequency", "article", "base form", "base verb",
   "comparative", "superlative", "countable", "countable noun", "uncountable",
   "frequency adverb", "infinitive", "intonation", "inversion", "irregular verb",

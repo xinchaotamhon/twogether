@@ -1,0 +1,3458 @@
+{
+  "schema_version": 1,
+  "packet_id": "web-systems-generative-core-v1",
+  "curriculum_id": "web-systems-generative-core-v1",
+  "status": "review",
+  "created_at": "2026-09-08",
+  "provenance": {
+    "source_registry": "content/sources/web-systems-official-sources-v1.json",
+    "owner_request": "Create principle-first cards for the React, Bootstrap, CSS3, Express.js, Node.js, MongoDB and JavaScript contest stack to study immediately.",
+    "transformation": "Original Vietnamese open-recall prompts, compact model answers, causal explanations and novel worked transfers synthesized from official documentation.",
+    "review_boundary": "Non-lexeme knowledge is eligible for runtime publication under Hiệp's standing policy after recorded schema, provenance, fresh-agent and regression gates. No true lexeme records are present."
+  },
+  "nodes": [
+    {
+      "id": "web-system-root",
+      "kind": "root",
+      "title": "Hệ thống web tương tác",
+      "purpose": "Theo dấu ý định từ giao diện qua server và dữ liệu rồi quay lại thành feedback.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-platform-contracts",
+      "kind": "trunk",
+      "title": "Nền Web & hợp đồng dữ liệu",
+      "purpose": "Phân vai các tầng và đọc đúng request, response, JSON cùng trust boundary.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-javascript",
+      "kind": "trunk",
+      "title": "JavaScript · Giá trị đến sự kiện",
+      "purpose": "Dùng giá trị, function, identity và luồng bất đồng bộ để biểu diễn phép biến đổi.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-js-values",
+      "kind": "branch",
+      "title": "Giá trị, scope & function",
+      "purpose": "Hiểu dữ liệu là gì, tên nhìn thấy ở đâu và function biến đổi input thế nào.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-js-identity",
+      "kind": "branch",
+      "title": "Identity, object & mutation",
+      "purpose": "Theo dấu reference, alias và ranh giới giữa thay tại chỗ với tạo representation mới.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-js-async",
+      "kind": "branch",
+      "title": "Promise & event loop",
+      "purpose": "Mô hình hóa công việc chờ mà không nhầm async với một thread mới.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-browser-interface",
+      "kind": "trunk",
+      "title": "Giao diện trong browser",
+      "purpose": "Biến cấu trúc, style và state thành giao diện thích ứng có thể tương tác.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-css",
+      "kind": "branch",
+      "title": "CSS · Ràng buộc bố cục",
+      "purpose": "Suy layout từ cascade, box, flow, axes và không gian khả dụng.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-bootstrap",
+      "kind": "leaf",
+      "title": "Bootstrap · Hệ quy ước responsive",
+      "purpose": "Dùng grid, utilities và component mà vẫn giữ quyền kiểm soát CSS/React rõ ràng.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-react",
+      "kind": "branch",
+      "title": "React · State thành UI",
+      "purpose": "Tính cây UI từ props/state với purity, ownership và identity ổn định.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-react-state",
+      "kind": "branch",
+      "title": "Render, snapshot & ownership",
+      "purpose": "Biết state sống ở đâu, một render thấy gì và giá trị nào nên được suy ra.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-react-boundaries",
+      "kind": "leaf",
+      "title": "Effects, refs & composition",
+      "purpose": "Chỉ vượt khỏi render khi cần đồng bộ một hệ thống bên ngoài.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-server-side",
+      "kind": "trunk",
+      "title": "Máy chủ & HTTP pipeline",
+      "purpose": "Nhận input không tin cậy, điều phối I/O và trả một contract quan sát được.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-node",
+      "kind": "branch",
+      "title": "Node.js · JavaScript host",
+      "purpose": "Tách ngôn ngữ khỏi runtime, event loop, streams và cấu hình process.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-express",
+      "kind": "branch",
+      "title": "Express · Middleware đến API",
+      "purpose": "Đưa request qua một chuỗi route/middleware có thứ tự, validation và error path.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-data",
+      "kind": "trunk",
+      "title": "Dữ liệu bền vững",
+      "purpose": "Chọn representation theo access pattern, identity, atomicity và chi phí truy vấn.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-mongodb",
+      "kind": "branch",
+      "title": "MongoDB · Document đến query",
+      "purpose": "Thiết kế documents, relations, indexes và pipelines theo cách hệ thống thực sự dùng.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-integration",
+      "kind": "branch",
+      "title": "Lát cắt full-stack",
+      "purpose": "Ghép browser, React, HTTP, Express và MongoDB thành một dòng dữ liệu kiểm chứng được.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-integration-flow",
+      "kind": "leaf",
+      "title": "Dòng chảy & ranh giới",
+      "purpose": "Giữ cùng contract và identity qua mọi representation.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    },
+    {
+      "id": "web-integration-debug",
+      "kind": "leaf",
+      "title": "Feedback & chẩn đoán",
+      "purpose": "Đặt lỗi đúng tầng bằng bằng chứng từ UI, network, server và query.",
+      "status": "review",
+      "source_refs": [
+        "web-systems-official-sources-v1"
+      ],
+      "maintainer": "hiep"
+    }
+  ],
+  "edges": [
+    {
+      "from": "web-system-root",
+      "to": "web-platform-contracts",
+      "type": "part_of"
+    },
+    {
+      "from": "web-system-root",
+      "to": "web-javascript",
+      "type": "part_of"
+    },
+    {
+      "from": "web-javascript",
+      "to": "web-js-values",
+      "type": "part_of"
+    },
+    {
+      "from": "web-js-values",
+      "to": "web-js-identity",
+      "type": "prerequisite"
+    },
+    {
+      "from": "web-js-identity",
+      "to": "web-js-async",
+      "type": "prerequisite"
+    },
+    {
+      "from": "web-system-root",
+      "to": "web-browser-interface",
+      "type": "part_of"
+    },
+    {
+      "from": "web-browser-interface",
+      "to": "web-css",
+      "type": "part_of"
+    },
+    {
+      "from": "web-css",
+      "to": "web-bootstrap",
+      "type": "prerequisite"
+    },
+    {
+      "from": "web-browser-interface",
+      "to": "web-react",
+      "type": "part_of"
+    },
+    {
+      "from": "web-javascript",
+      "to": "web-react",
+      "type": "prerequisite"
+    },
+    {
+      "from": "web-react",
+      "to": "web-react-state",
+      "type": "part_of"
+    },
+    {
+      "from": "web-react-state",
+      "to": "web-react-boundaries",
+      "type": "prerequisite"
+    },
+    {
+      "from": "web-system-root",
+      "to": "web-server-side",
+      "type": "part_of"
+    },
+    {
+      "from": "web-javascript",
+      "to": "web-node",
+      "type": "prerequisite"
+    },
+    {
+      "from": "web-server-side",
+      "to": "web-node",
+      "type": "part_of"
+    },
+    {
+      "from": "web-platform-contracts",
+      "to": "web-express",
+      "type": "prerequisite"
+    },
+    {
+      "from": "web-node",
+      "to": "web-express",
+      "type": "prerequisite"
+    },
+    {
+      "from": "web-system-root",
+      "to": "web-data",
+      "type": "part_of"
+    },
+    {
+      "from": "web-data",
+      "to": "web-mongodb",
+      "type": "part_of"
+    },
+    {
+      "from": "web-system-root",
+      "to": "web-integration",
+      "type": "part_of"
+    },
+    {
+      "from": "web-react",
+      "to": "web-integration-flow",
+      "type": "prerequisite"
+    },
+    {
+      "from": "web-express",
+      "to": "web-integration-flow",
+      "type": "prerequisite"
+    },
+    {
+      "from": "web-mongodb",
+      "to": "web-integration-flow",
+      "type": "prerequisite"
+    },
+    {
+      "from": "web-integration",
+      "to": "web-integration-flow",
+      "type": "part_of"
+    },
+    {
+      "from": "web-integration-flow",
+      "to": "web-integration-debug",
+      "type": "prerequisite"
+    }
+  ],
+  "collections": [
+    {
+      "id": "collection-web-web-platform",
+      "track": "web-systems",
+      "node_id": "web-platform-contracts",
+      "title": "Nền Web & hợp đồng dữ liệu",
+      "description": "Tám thẻ phân vai hệ thống và giữ contract qua HTTP/JSON/trust boundaries.",
+      "card_ids": [
+        "web-core-001",
+        "web-core-002",
+        "web-core-003",
+        "web-core-004",
+        "web-core-005",
+        "web-core-006",
+        "web-core-007",
+        "web-core-008"
+      ],
+      "status": "review"
+    },
+    {
+      "id": "collection-web-javascript",
+      "track": "web-systems",
+      "node_id": "web-javascript",
+      "title": "JavaScript · Giá trị đến sự kiện",
+      "description": "Mười tám thẻ từ value và function đến identity, Promise, event loop và fetch.",
+      "card_ids": [
+        "web-core-009",
+        "web-core-010",
+        "web-core-011",
+        "web-core-012",
+        "web-core-013",
+        "web-core-014",
+        "web-core-015",
+        "web-core-016",
+        "web-core-017",
+        "web-core-018",
+        "web-core-019",
+        "web-core-020",
+        "web-core-021",
+        "web-core-022",
+        "web-core-023",
+        "web-core-024",
+        "web-core-025",
+        "web-core-026"
+      ],
+      "status": "review"
+    },
+    {
+      "id": "collection-web-css",
+      "track": "web-systems",
+      "node_id": "web-css",
+      "title": "CSS · Cascade đến responsive",
+      "description": "Mười hai thẻ suy bố cục từ cascade, box, flow, axes và responsive constraints.",
+      "card_ids": [
+        "web-core-027",
+        "web-core-028",
+        "web-core-029",
+        "web-core-030",
+        "web-core-031",
+        "web-core-032",
+        "web-core-033",
+        "web-core-034",
+        "web-core-035",
+        "web-core-036",
+        "web-core-037",
+        "web-core-038",
+        "web-core-039"
+      ],
+      "status": "review"
+    },
+    {
+      "id": "collection-web-bootstrap",
+      "track": "web-systems",
+      "node_id": "web-bootstrap",
+      "title": "Bootstrap 5.3 · Grid & utilities",
+      "description": "Sáu thẻ dùng Bootstrap 5.3 như abstraction có boundary, không như phép màu.",
+      "card_ids": [
+        "web-core-040",
+        "web-core-041",
+        "web-core-042",
+        "web-core-043",
+        "web-core-044",
+        "web-core-045"
+      ],
+      "status": "review"
+    },
+    {
+      "id": "collection-web-react",
+      "track": "web-systems",
+      "node_id": "web-react",
+      "title": "React · State thành UI",
+      "description": "Mười tám thẻ dựng mental model state-to-UI, purity, ownership, identity và Effects.",
+      "card_ids": [
+        "web-core-046",
+        "web-core-047",
+        "web-core-048",
+        "web-core-049",
+        "web-core-050",
+        "web-core-051",
+        "web-core-052",
+        "web-core-053",
+        "web-core-054",
+        "web-core-055",
+        "web-core-056",
+        "web-core-057",
+        "web-core-058",
+        "web-core-059",
+        "web-core-060",
+        "web-core-061",
+        "web-core-062",
+        "web-core-063",
+        "web-core-064",
+        "web-core-065"
+      ],
+      "status": "review"
+    },
+    {
+      "id": "collection-web-node",
+      "track": "web-systems",
+      "node_id": "web-node",
+      "title": "Node.js · Runtime & I/O",
+      "description": "Sáu thẻ tách JavaScript khỏi runtime và hiểu I/O, blocking, streams cùng secrets.",
+      "card_ids": [
+        "web-core-066",
+        "web-core-067",
+        "web-core-068",
+        "web-core-069",
+        "web-core-070",
+        "web-core-071",
+        "web-core-072"
+      ],
+      "status": "review"
+    },
+    {
+      "id": "collection-web-express",
+      "track": "web-systems",
+      "node_id": "web-express",
+      "title": "Express 5 · HTTP pipeline",
+      "description": "Tám thẻ lần request qua middleware, route, validation, status và error/security path.",
+      "card_ids": [
+        "web-core-073",
+        "web-core-074",
+        "web-core-075",
+        "web-core-076",
+        "web-core-077",
+        "web-core-078",
+        "web-core-079",
+        "web-core-080"
+      ],
+      "status": "review"
+    },
+    {
+      "id": "collection-web-mongodb",
+      "track": "web-systems",
+      "node_id": "web-mongodb",
+      "title": "MongoDB · Modeling & query",
+      "description": "Mười thẻ thiết kế document, query, index và atomic boundary theo access patterns.",
+      "card_ids": [
+        "web-core-081",
+        "web-core-082",
+        "web-core-083",
+        "web-core-084",
+        "web-core-085",
+        "web-core-086",
+        "web-core-087",
+        "web-core-088",
+        "web-core-089",
+        "web-core-090"
+      ],
+      "status": "review"
+    },
+    {
+      "id": "collection-web-fullstack",
+      "track": "web-systems",
+      "node_id": "web-integration",
+      "title": "Full-stack · Lát cắt hoàn chỉnh",
+      "description": "Mười thẻ ghép một vertical slice và chẩn đoán bằng evidence qua mọi tầng.",
+      "card_ids": [
+        "web-core-091",
+        "web-core-092",
+        "web-core-093",
+        "web-core-094",
+        "web-core-095",
+        "web-core-096",
+        "web-core-097",
+        "web-core-098",
+        "web-core-099",
+        "web-core-100"
+      ],
+      "status": "review"
+    }
+  ],
+  "cards": [
+    {
+      "id": "web-core-001",
+      "track": "web-systems",
+      "deck": "web-platform",
+      "node_id": "web-platform-contracts",
+      "card_type": "core_recall",
+      "prompt": "Khi người dùng bấm “Tạo task”, hãy gọi lại dòng chảy tối thiểu từ cú bấm đến lúc task mới hiện trên màn hình.",
+      "model_answer": "event → React state/handler → HTTP request → Express → MongoDB → HTTP response → state mới → render.",
+      "explanation": "Một hành động đi qua nhiều representation và boundary; mỗi mũi tên là nơi contract có thể sai.",
+      "misconception": "React nói trực tiếp với MongoDB trong browser.",
+      "transfer_prompt": "Nếu người dùng bấm “Xóa task”, hãy nêu cùng dòng chảy và vị trí cần xác nhận kết quả.",
+      "transfer_answer": "event → DELETE request → Express kiểm tra id/quyền → MongoDB xóa → response → React bỏ task khỏi state hoặc tải lại.",
+      "glossary_refs": [
+        "web-system",
+        "web-boundary",
+        "web-contract",
+        "web-request",
+        "web-response",
+        "web-state",
+        "web-render"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-002",
+      "track": "web-systems",
+      "deck": "web-platform",
+      "node_id": "web-platform-contracts",
+      "card_type": "contrast",
+      "prompt": "HTML, CSS, JavaScript, browser, server và database mỗi phần làm một việc cốt lõi gì?",
+      "model_answer": "HTML tạo cấu trúc/ý nghĩa; CSS trình bày; JavaScript hành vi; browser host UI; server giữ luật tin cậy; database giữ dữ liệu bền.",
+      "explanation": "Tách trách nhiệm giúp chọn đúng công cụ và không đặt secret hay invariant ở client.",
+      "misconception": "Bootstrap thay HTML; React thay server; MongoDB tự tạo UI.",
+      "transfer_prompt": "Một form nhìn đúng nhưng không lưu được. Bạn sẽ kiểm tra trách nhiệm của những tầng nào theo thứ tự?",
+      "transfer_answer": "Kiểm tra HTML/input và handler trong browser, network request, server route/validation, database write, rồi response/state/render.",
+      "glossary_refs": [
+        "web-client",
+        "web-server",
+        "web-boundary",
+        "web-state"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-003",
+      "track": "web-systems",
+      "deck": "web-platform",
+      "node_id": "web-platform-contracts",
+      "card_type": "mechanism",
+      "prompt": "Một HTTP request có những phần chính nào, và mỗi phần trả lời câu hỏi gì?",
+      "model_answer": "method = muốn làm gì; path = tài nguyên nào; headers = metadata; body = dữ liệu gửi kèm.",
+      "explanation": "Đọc request theo bốn phần giúp map đúng sang route, params/query và parser ở server.",
+      "misconception": "Mọi dữ liệu đều nằm trong body.",
+      "transfer_prompt": "Thiết kế request để đổi title của task 42 thành “Ôn React”.",
+      "transfer_answer": "PATCH /tasks/42, Content-Type: application/json, body {title:'Ôn React'}.",
+      "glossary_refs": [
+        "web-request",
+        "web-contract",
+        "web-endpoint"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-004",
+      "track": "web-systems",
+      "deck": "web-platform",
+      "node_id": "web-platform-contracts",
+      "card_type": "mechanism",
+      "prompt": "Một HTTP response phải truyền hai lớp thông tin nào để client phản ứng đúng?",
+      "model_answer": "status code truyền loại kết quả; headers/body mang metadata và dữ liệu hoặc lỗi cụ thể.",
+      "explanation": "Body đẹp nhưng status sai khiến client và công cụ quan sát hiểu sai outcome.",
+      "misconception": "Chỉ JSON body quyết định request thành công.",
+      "transfer_prompt": "API không tìm thấy task 42 nên trả gì?",
+      "transfer_answer": "Trả status 404 và một body lỗi ổn định, ví dụ {error:'Task not found'}.",
+      "glossary_refs": [
+        "web-response",
+        "web-status-code",
+        "web-contract"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-005",
+      "track": "web-systems",
+      "deck": "web-platform",
+      "node_id": "web-platform-contracts",
+      "card_type": "boundary",
+      "prompt": "HTTP stateless có nghĩa ứng dụng không thể nhớ người dùng không? Giải thích.",
+      "model_answer": "Không. Stateless nghĩa mỗi request tự đủ ngữ cảnh; ứng dụng vẫn tạo session bằng cookie/token và state phía server.",
+      "explanation": "Giao thức không tự nhớ request trước, nhưng application layer có thể nối các request bằng một identifier.",
+      "misconception": "Stateless đồng nghĩa không có state ở bất kỳ đâu.",
+      "transfer_prompt": "Hai request liên tiếp cùng mang một session cookie. Server nhận ra cùng người bằng cách nào?",
+      "transfer_answer": "Server dùng cookie như identifier để tìm session/account state; mỗi request vẫn tự mang cookie đó.",
+      "glossary_refs": [
+        "web-stateless",
+        "web-state",
+        "web-contract"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-006",
+      "track": "web-systems",
+      "deck": "web-platform",
+      "node_id": "web-platform-contracts",
+      "card_type": "boundary",
+      "prompt": "Vì sao JSON qua HTTP không phải là object JavaScript “còn sống”?",
+      "model_answer": "JSON là text serialization: function, prototype, undefined và identity/reference của object không tự đi qua mạng.",
+      "explanation": "Parse tạo representation mới ở phía nhận; kiểu như Date hoặc ObjectId cần chuyển đổi có chủ đích.",
+      "misconception": "JSON.stringify sao chép nguyên vẹn mọi giá trị JavaScript.",
+      "transfer_prompt": "Client gửi một Date trong JSON. Server cần làm gì trước khi dùng như thời gian?",
+      "transfer_answer": "Nhận string, validate định dạng rồi parse thành kiểu thời gian phù hợp; không giả định nó vẫn là Date.",
+      "glossary_refs": [
+        "web-json",
+        "web-representation",
+        "web-boundary",
+        "web-object-reference"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-007",
+      "track": "web-systems",
+      "deck": "web-platform",
+      "node_id": "web-platform-contracts",
+      "card_type": "boundary",
+      "prompt": "Vì sao validation ở form không đủ bảo vệ database?",
+      "model_answer": "Client validation cải thiện UX nhưng bị bỏ qua hoặc sửa được; server phải validate lại trước khi giữ invariant dữ liệu.",
+      "explanation": "Boundary tin cậy nằm ở server/database, vì request có thể đến từ script hay client khác.",
+      "misconception": "Ẩn nút và đặt required trong HTML là authorization.",
+      "transfer_prompt": "Form chặn title rỗng nhưng ai đó POST trực tiếp title rỗng. Tầng nào phải từ chối?",
+      "transfer_answer": "Express/server phải trả lỗi 4xx trước database write; database validation/constraint có thể làm lớp bảo vệ cuối.",
+      "glossary_refs": [
+        "web-client",
+        "web-server",
+        "web-boundary",
+        "web-contract"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-008",
+      "track": "web-systems",
+      "deck": "web-platform",
+      "node_id": "web-platform-contracts",
+      "card_type": "contrast",
+      "prompt": "CORS khác authentication và authorization thế nào?",
+      "model_answer": "CORS kiểm soát browser đọc response cross-origin; authentication biết ai; authorization quyết định người đó được làm gì.",
+      "explanation": "CORS là chính sách browser, không ngăn curl, Postman hay server khác gửi request.",
+      "misconception": "Bật CORS chỉ cho domain của mình là đã bảo vệ API.",
+      "transfer_prompt": "Một user đã đăng nhập cố xóa task của team khác. Cơ chế nào phải chặn?",
+      "transfer_answer": "Authorization ở server phải kiểm tra ownership/team permission; CORS không giải quyết quyền trên tài nguyên.",
+      "glossary_refs": [
+        "web-cors",
+        "web-authorization",
+        "web-boundary"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-009",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-values",
+      "card_type": "core_recall",
+      "prompt": "Trong JavaScript, biến hay giá trị mang type? Điều đó cho phép binding thay đổi ra sao?",
+      "model_answer": "Giá trị mang type; một let binding có thể lần lượt trỏ đến các giá trị khác type.",
+      "explanation": "Dynamic typing mô tả giá trị lúc chạy, không có nghĩa mọi phép toán đều hợp lệ hoặc dễ đoán.",
+      "misconception": "JavaScript không có type nên mọi value giống nhau.",
+      "transfer_prompt": "let result = 1; rồi result = 'done'. Điều gì đổi và điều gì không?",
+      "transfer_answer": "Cùng binding result đổi từ number value sang string value; type thuộc từng value.",
+      "glossary_refs": [
+        "web-binding",
+        "web-primitive"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-010",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-values",
+      "card_type": "mechanism",
+      "prompt": "Vì sao nên hiểu coercion và truthy/falsy thay vì chỉ học thuộc “luôn dùng ===”?",
+      "model_answer": "=== tránh coercion khi so sánh, nhưng input vẫn cần parse và điều kiện vẫn dùng truthiness; phải biết value đang được chuyển thế nào.",
+      "explanation": "Strict equality là công cụ tốt, không tự validate dữ liệu hay biến string '0' thành number 0.",
+      "misconception": "Dùng === thì không còn bug kiểu dữ liệu.",
+      "transfer_prompt": "Query page='2' cần cộng 1. Hãy nêu bước đúng trước khi tính.",
+      "transfer_answer": "Parse và validate page thành number trước, rồi mới cộng; không cộng trực tiếp string.",
+      "glossary_refs": [
+        "web-coercion",
+        "web-primitive",
+        "web-boundary"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-011",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-values",
+      "card_type": "boundary",
+      "prompt": "const bảo vệ điều gì, và không bảo vệ điều gì đối với object?",
+      "model_answer": "const cấm gán lại binding; nó không làm object được tham chiếu trở thành immutable.",
+      "explanation": "Binding và object là hai lớp khác nhau: properties vẫn có thể mutate nếu object không được freeze hay thay mới theo quy ước.",
+      "misconception": "const user nghĩa user.name không thể đổi.",
+      "transfer_prompt": "const items=[]; items.push('a') có hợp lệ không, và vì sao?",
+      "transfer_answer": "Hợp lệ: binding vẫn trỏ cùng array; push mutation array chứ không gán lại binding.",
+      "glossary_refs": [
+        "web-binding",
+        "web-object-reference",
+        "web-mutation"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-012",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-values",
+      "card_type": "mechanism",
+      "prompt": "Block scope của let/const giúp giới hạn một binding thế nào?",
+      "model_answer": "Binding chỉ nhìn thấy trong block bao nó; trước lúc khởi tạo trong block còn ở temporal dead zone.",
+      "explanation": "Scope giảm va chạm tên và làm closure giữ đúng môi trường lexical.",
+      "misconception": "let giống var nên có function scope và dùng được trước dòng khai báo như undefined.",
+      "transfer_prompt": "Một let khai báo trong if có dùng sau dấu } được không?",
+      "transfer_answer": "Không; binding thuộc block if. Hãy khai báo ở scope ngoài nếu kết quả thật sự cần bên ngoài.",
+      "glossary_refs": [
+        "web-binding",
+        "web-scope"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-013",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-values",
+      "card_type": "core_recall",
+      "prompt": "Hãy mô tả function như một phép biến đổi thay vì một đoạn lệnh.",
+      "model_answer": "Function nhận inputs, thực hiện quy tắc và trả output; side effects là phần cần gọi tên riêng.",
+      "explanation": "Mô hình input→output giúp tách tính toán thuần khỏi I/O và dễ kiểm thử/tái sử dụng.",
+      "misconception": "Function chỉ hữu ích khi có return; console.log là output của function.",
+      "transfer_prompt": "Tách logic tính tổng giá task khỏi việc render UI như thế nào?",
+      "transfer_answer": "Viết function thuần total(tasks) trả number; UI gọi nó rồi quyết định cách hiển thị.",
+      "glossary_refs": [
+        "web-transformation",
+        "web-purity"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-014",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-values",
+      "card_type": "mechanism",
+      "prompt": "Closure giữ điều gì khi function được tạo?",
+      "model_answer": "Closure giữ quyền truy cập các binding của lexical scope nơi function được tạo, không chụp một bản sao sâu mọi value.",
+      "explanation": "Nếu binding trỏ object bị mutate, closure có thể thấy object mới; còn mỗi lần gọi factory có môi trường riêng.",
+      "misconception": "Closure luôn đóng băng giá trị tại thời điểm tạo.",
+      "transfer_prompt": "makeCounter được gọi hai lần. Vì sao hai counter không dùng chung count?",
+      "transfer_answer": "Mỗi lần gọi tạo một lexical environment riêng; closure của mỗi counter giữ binding count của lần gọi đó.",
+      "glossary_refs": [
+        "web-closure",
+        "web-scope",
+        "web-binding"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-015",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-values",
+      "card_type": "application",
+      "prompt": "Callback và higher-order function giúp tách “làm gì” khỏi “duyệt thế nào” ra sao?",
+      "model_answer": "Higher-order function nhận callback mô tả hành vi; chính nó quản lý lúc/cách gọi callback.",
+      "explanation": "map, filter và event listener dùng cùng ý tưởng: truyền function như data để ghép hành vi.",
+      "misconception": "Callback luôn là bất đồng bộ.",
+      "transfer_prompt": "Dùng filter để lấy task chưa xong: callback phải trả điều gì?",
+      "transfer_answer": "tasks.filter(task => !task.done); callback trả boolean cho từng task.",
+      "glossary_refs": [
+        "web-callback",
+        "web-hof",
+        "web-transformation"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-016",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-identity",
+      "card_type": "contrast",
+      "prompt": "Gán primitive và gán object reference tạo khác biệt gì khi sau đó có mutation?",
+      "model_answer": "Primitive assignment sao chép value; object assignment có thể tạo hai bindings cùng tham chiếu một object.",
+      "explanation": "Aliasing khiến mutation qua tên này quan sát được qua tên kia.",
+      "misconception": "Dấu = luôn tạo bản sao độc lập.",
+      "transfer_prompt": "const a={done:false}; const b=a; b.done=true. a.done là gì, vì sao?",
+      "transfer_answer": "true, vì a và b alias cùng object; b.done mutate object chung.",
+      "glossary_refs": [
+        "web-primitive",
+        "web-object-reference",
+        "web-mutation"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-017",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-identity",
+      "card_type": "boundary",
+      "prompt": "Spread {...x} hoặc [...x] tạo bản sao sâu không?",
+      "model_answer": "Không. Spread tạo shallow copy lớp ngoài; object/array lồng vẫn có thể dùng chung reference.",
+      "explanation": "Muốn cập nhật bất biến một nhánh lồng, phải sao chép từng lớp trên đường thay đổi hoặc dùng công cụ phù hợp.",
+      "misconception": "Spread loại bỏ mọi aliasing.",
+      "transfer_prompt": "Sao chép user bằng {...user} rồi sửa copy.address.city. user.address.city có thể đổi không?",
+      "transfer_answer": "Có, nếu address vẫn là cùng object; cần copy cả address: {...user, address:{...user.address, city:newCity}}.",
+      "glossary_refs": [
+        "web-shallow-copy",
+        "web-object-reference",
+        "web-mutation"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-018",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-identity",
+      "card_type": "contrast",
+      "prompt": "map/filter khác sort/reverse ở nguy cơ mutation của array gốc thế nào?",
+      "model_answer": "map/filter trả array mới; sort/reverse mặc định mutate chính array nhận chúng.",
+      "explanation": "Trong React state, dùng [...items].sort(...) hoặc toSorted để không đổi array cũ.",
+      "misconception": "Mọi array method đều trả bản sao mới.",
+      "transfer_prompt": "Danh sách React bị đổi thứ tự ngoài ý muốn sau items.sort(). Sửa tối thiểu thế nào?",
+      "transfer_answer": "Dùng [...items].sort(compare) hoặc items.toSorted(compare), rồi render kết quả mới.",
+      "glossary_refs": [
+        "web-mutation",
+        "web-shallow-copy",
+        "web-derived-state"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-019",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-identity",
+      "card_type": "mechanism",
+      "prompt": "class trong JavaScript liên hệ với prototype ra sao?",
+      "model_answer": "class là cú pháp xây constructor/method trên prototype model; instance thường chia sẻ methods qua prototype.",
+      "explanation": "Class giúp tổ chức nhưng không đổi JavaScript thành mô hình class giống mọi ngôn ngữ khác.",
+      "misconception": "Mỗi instance nhận một bản sao riêng của mọi method trong class.",
+      "transfer_prompt": "Hai instance Task có cùng method toggle từ đâu?",
+      "transfer_answer": "Method thường nằm trên Task.prototype và được tìm qua prototype chain, không copy riêng vào mỗi instance.",
+      "glossary_refs": [
+        "web-object-reference"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-020",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-identity",
+      "card_type": "boundary",
+      "prompt": "this của function thường và arrow function được xác định khác nhau thế nào?",
+      "model_answer": "Function thường nhận this từ cách được gọi; arrow không bind this riêng mà dùng lexical this bên ngoài.",
+      "explanation": "Arrow không chỉ là cú pháp ngắn; chọn sai có thể mất receiver của method hoặc giữ nhầm context.",
+      "misconception": "this luôn là object nơi function được viết.",
+      "transfer_prompt": "Tách const f = obj.method rồi gọi f(). Vì sao this có thể không còn là obj?",
+      "transfer_answer": "Call site không còn receiver obj; hãy giữ obj.method() hoặc bind rõ ràng. Arrow method cũng không tự lấy obj làm this.",
+      "glossary_refs": [
+        "web-scope",
+        "web-closure"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-021",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-async",
+      "card_type": "boundary",
+      "prompt": "try/catch bắt lỗi Promise khi nào?",
+      "model_answer": "Nó bắt khi Promise được await trong try hoặc chain được return/await; một Promise bị bỏ rơi thoát khỏi control flow đó.",
+      "explanation": "Async error đi theo Promise chain, không nhảy ngược tùy ý vào try/catch đã kết thúc.",
+      "misconception": "Bọc lời gọi async trong try là đủ dù không await.",
+      "transfer_prompt": "Sửa try { fetchData(); } catch(e) {} để catch rejection.",
+      "transfer_answer": "Dùng try { await fetchData(); } catch (e) { ... } trong async function, hoặc return chain có .catch.",
+      "glossary_refs": [
+        "web-promise",
+        "web-boundary"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-022",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-async",
+      "card_type": "contrast",
+      "prompt": "ES module và CommonJS là gì, và vì sao không nên trộn ngẫu nhiên?",
+      "model_answer": "Đó là hai module systems với cú pháp/loading rules khác nhau; project phải xác định mode và boundary rõ.",
+      "explanation": "import/export thuộc ESM; require/module.exports thuộc CommonJS. Node dùng package metadata/extension để diễn giải.",
+      "misconception": "JavaScript tự hiểu require và import giống hệt nhau ở mọi nơi.",
+      "transfer_prompt": "package.json có type:'module'. File server nên export handler theo kiểu nào?",
+      "transfer_answer": "Dùng ESM export/import, hoặc đổi boundary/extension có chủ đích; không gọi require như thể file là CommonJS.",
+      "glossary_refs": [
+        "web-module",
+        "web-runtime",
+        "web-boundary"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-023",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-async",
+      "card_type": "mechanism",
+      "prompt": "Vì sao quên return một Promise trong .then có thể làm chain chạy quá sớm?",
+      "model_answer": "Chain chỉ chờ giá trị/Promise callback trả về; không return nghĩa callback hoàn tất với undefined.",
+      "explanation": "Promise composition phụ thuộc việc truyền result và rejection dọc chain.",
+      "misconception": "then tự phát hiện mọi Promise được tạo bên trong callback.",
+      "transfer_prompt": "Trong then(() => saveTask()), cần làm gì để bước sau chờ saveTask?",
+      "transfer_answer": "Return saveTask(): then(() => saveTask()), hoặc dùng async callback và await nó.",
+      "glossary_refs": [
+        "web-promise",
+        "web-transformation"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-024",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-async",
+      "card_type": "boundary",
+      "prompt": "async/await có biến CPU work thành non-blocking hoặc chạy ở thread mới không?",
+      "model_answer": "Không. await chỉ nhường khi chờ Promise; code CPU đồng bộ dài vẫn chạy và chặn thread hiện tại.",
+      "explanation": "Cú pháp async làm control flow dễ đọc, không thay đổi bản chất của computation đồng bộ.",
+      "misconception": "Đặt await trước một vòng lặp nặng sẽ tự đưa nó sang worker.",
+      "transfer_prompt": "Route async có vòng lặp 2 giây trước await. Request khác bị ảnh hưởng thế nào?",
+      "transfer_answer": "Event loop bị giữ 2 giây nên callback request khác không có lượt; phải giảm/chia/offload CPU work.",
+      "glossary_refs": [
+        "web-promise",
+        "web-event-loop",
+        "web-blocking"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-025",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-async",
+      "card_type": "mechanism",
+      "prompt": "Vì sao setTimeout(fn, 0) không chạy ngay?",
+      "model_answer": "Timer chỉ làm callback đủ điều kiện; event loop vẫn đợi stack hiện tại và các hàng đợi ưu tiên trước đó.",
+      "explanation": "JavaScript callback chạy run-to-completion: code đang chạy không bị timer chen giữa.",
+      "misconception": "0 ms là lời hứa thực thi tức thì.",
+      "transfer_prompt": "Code log A, hẹn timer 0 log B, rồi log C. Thứ tự tối thiểu là gì?",
+      "transfer_answer": "A, C, rồi B; callback timer chỉ chạy sau khi code đồng bộ hiện tại hoàn tất.",
+      "glossary_refs": [
+        "web-event-loop",
+        "web-callback"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-026",
+      "track": "web-systems",
+      "deck": "javascript",
+      "node_id": "web-js-async",
+      "card_type": "application",
+      "prompt": "fetch thành công ở tầng network nhưng server trả 404: Promise mặc định reject không?",
+      "model_answer": "Không. fetch thường resolve một Response; phải kiểm tra response.ok/status rồi mới parse hoặc ném HTTP error.",
+      "explanation": "Cần phân biệt network error, HTTP error và lỗi parse JSON để chẩn đoán đúng.",
+      "misconception": "fetch chỉ resolve cho status 2xx.",
+      "transfer_prompt": "Viết pipeline tải JSON tối thiểu có kiểm tra HTTP error.",
+      "transfer_answer": "const r=await fetch(url); if(!r.ok) throw new Error(`HTTP ${r.status}`); const data=await r.json();",
+      "glossary_refs": [
+        "web-promise",
+        "web-response",
+        "web-status-code",
+        "web-json"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-js",
+        "official-mdn-fetch"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-027",
+      "track": "web-systems",
+      "deck": "css",
+      "node_id": "web-css",
+      "card_type": "mechanism",
+      "prompt": "Khi hai khai báo CSS cùng áp dụng, cascade xét những lớp quyết định nào trước source order?",
+      "model_answer": "Xét origin/layer và importance trước, rồi specificity, phạm vi/proximity và cuối cùng mới source order khi còn hòa.",
+      "explanation": "“Rule dưới thắng” chỉ đúng khi các tầng ưu tiên trước đó ngang nhau.",
+      "misconception": "Selector viết dài hơn luôn thắng.",
+      "transfer_prompt": "Một utility !important thắng rule custom đặt dưới. Bạn kiểm tra tầng nào trước?",
+      "transfer_answer": "Kiểm tra importance và cascade layer/origin trước specificity hay vị trí file; sửa chiến lược layer/override thay vì kéo dài selector mù quáng.",
+      "glossary_refs": [
+        "web-cascade",
+        "web-specificity",
+        "web-utility-class"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-css",
+        "official-mdn-css-box",
+        "official-mdn-responsive"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-028",
+      "track": "web-systems",
+      "deck": "css",
+      "node_id": "web-css",
+      "card_type": "boundary",
+      "prompt": "Specificity giải quyết phần nào của cascade, và không giải quyết phần nào?",
+      "model_answer": "Specificity so trọng số selector trong cùng tầng ưu tiên; nó không vượt origin, layer hay !important thuộc tầng cao hơn.",
+      "explanation": "Tách specificity khỏi toàn cascade giúp đọc DevTools đúng nguyên nhân.",
+      "misconception": "Thêm nhiều id luôn thắng mọi CSS.",
+      "transfer_prompt": "Rule #app .btn không thắng một declaration !important. Vì sao?",
+      "transfer_answer": "Vì importance được xét trước specificity; selector nặng hơn vẫn ở tầng ưu tiên thấp hơn.",
+      "glossary_refs": [
+        "web-cascade",
+        "web-specificity"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-css",
+        "official-mdn-css-box",
+        "official-mdn-responsive"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-029",
+      "track": "web-systems",
+      "deck": "css",
+      "node_id": "web-css",
+      "card_type": "contrast",
+      "prompt": "Inheritance có nghĩa mọi property của parent tự truyền xuống child không?",
+      "model_answer": "Không. Chỉ các property được định nghĩa là inherited thường kế thừa; color thường có, margin mặc định không.",
+      "explanation": "Cascade cho mỗi element một computed value; inheritance chỉ là một nguồn giá trị theo quy tắc của property.",
+      "misconception": "Child luôn có toàn bộ style của parent.",
+      "transfer_prompt": "Đặt color và margin trên article. p bên trong mặc định nhận gì?",
+      "transfer_answer": "p thường nhận color qua inheritance, nhưng không nhận margin của article như giá trị margin riêng.",
+      "glossary_refs": [
+        "web-inheritance",
+        "web-cascade"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-css",
+        "official-mdn-css-box",
+        "official-mdn-responsive"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-030",
+      "track": "web-systems",
+      "deck": "css",
+      "node_id": "web-css",
+      "card_type": "mechanism",
+      "prompt": "Box model gồm bốn lớp nào, và border-box đổi ý nghĩa width ra sao?",
+      "model_answer": "Content, padding, border, margin; border-box tính padding và border bên trong width đã khai báo.",
+      "explanation": "Trong content-box mặc định, padding/border cộng thêm vào kích thước visible box; margin nằm ngoài border.",
+      "misconception": "width luôn là chiều rộng cuối cùng trên màn hình.",
+      "transfer_prompt": "Card width:100% cộng padding bị tràn. Một sửa nền tảng là gì?",
+      "transfer_answer": "Dùng box-sizing:border-box để padding/border nằm trong 100%, rồi kiểm tra margin và container.",
+      "glossary_refs": [
+        "web-box-model"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-css",
+        "official-mdn-css-box",
+        "official-mdn-responsive"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-031",
+      "track": "web-systems",
+      "deck": "css",
+      "node_id": "web-css",
+      "card_type": "boundary",
+      "prompt": "Vì sao normal flow nên là điểm xuất phát trước absolute positioning?",
+      "model_answer": "Normal flow giữ phần tử tác động lẫn nhau và co giãn theo nội dung; absolute thường rời flow và dễ chồng/tràn khi content đổi.",
+      "explanation": "Positioning phù hợp overlay/anchor cụ thể, không phải công cụ bố cục mặc định.",
+      "misconception": "Responsive tốt nhất là đặt mọi thứ bằng top/left.",
+      "transfer_prompt": "Một form dài thêm dòng lỗi. Layout normal flow và absolute khác nhau thế nào?",
+      "transfer_answer": "Normal flow đẩy phần sau xuống; absolute có thể chồng lên nội dung vì không giữ chỗ trong flow.",
+      "glossary_refs": [
+        "web-normal-flow",
+        "web-containing-block",
+        "web-responsive"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-css",
+        "official-mdn-css-box",
+        "official-mdn-responsive"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-032",
+      "track": "web-systems",
+      "deck": "css",
+      "node_id": "web-css",
+      "card_type": "contrast",
+      "prompt": "Khi nào chọn Flexbox, khi nào chọn Grid?",
+      "model_answer": "Flexbox cho phân phối/căn chỉnh chủ yếu một chiều; Grid cho quan hệ hàng–cột hai chiều.",
+      "explanation": "Hai công cụ có thể lồng nhau: Grid cho trang/gallery, Flexbox cho hàng control trong từng cell.",
+      "misconception": "Grid luôn hiện đại hơn nên thay Flexbox.",
+      "transfer_prompt": "Toolbar một hàng và gallery nhiều hàng/cột nên dùng gì?",
+      "transfer_answer": "Toolbar dùng Flexbox; gallery dùng Grid. Có thể dùng Flexbox bên trong từng grid card.",
+      "glossary_refs": [
+        "web-flexbox",
+        "web-grid",
+        "web-normal-flow"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-css",
+        "official-mdn-css-box",
+        "official-mdn-responsive"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-033",
+      "track": "web-systems",
+      "deck": "css",
+      "node_id": "web-css",
+      "card_type": "mechanism",
+      "prompt": "Trong Flexbox, main axis và cross axis do đâu quyết định?",
+      "model_answer": "flex-direction quyết định main axis; cross axis vuông góc. justify-content tác động main, align-items thường tác động cross.",
+      "explanation": "Không nên nhớ justify=ngang vì column đổi trục.",
+      "misconception": "justify-content luôn căn ngang và align-items luôn căn dọc.",
+      "transfer_prompt": "flex-direction:column; muốn căn item theo chiều ngang thì dùng nhóm property nào?",
+      "transfer_answer": "Dùng align-items/align-self trên cross axis ngang; justify-content lúc này điều khiển trục dọc.",
+      "glossary_refs": [
+        "web-flexbox"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-css",
+        "official-mdn-css-box",
+        "official-mdn-responsive"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-034",
+      "track": "web-systems",
+      "deck": "css",
+      "node_id": "web-css",
+      "card_type": "mechanism",
+      "prompt": "Grid tracks khác item thế nào?",
+      "model_answer": "Tracks là hàng/cột tạo lưới; items được đặt hoặc tự chảy vào các vùng do tracks xác định.",
+      "explanation": "fr phân chia phần không gian còn lại giữa tracks, không phải phần trăm tuyệt đối của viewport.",
+      "misconception": "Mỗi grid item tự tạo một column cố định.",
+      "transfer_prompt": "Tạo gallery tự co từ một đến nhiều cột mà card không nhỏ hơn 16rem.",
+      "transfer_answer": "grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); tạo tracks linh hoạt theo không gian container.",
+      "glossary_refs": [
+        "web-grid",
+        "web-responsive"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-css",
+        "official-mdn-css-box",
+        "official-mdn-responsive"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-035",
+      "track": "web-systems",
+      "deck": "css",
+      "node_id": "web-css",
+      "card_type": "mechanism",
+      "prompt": "Responsive design nên chọn breakpoint theo tên thiết bị hay theo lúc content bắt đầu vỡ?",
+      "model_answer": "Theo constraint của content/container; thêm breakpoint khi bố cục không còn đọc hoặc thao tác tốt.",
+      "explanation": "Thiết bị thay đổi liên tục, còn constraint quan sát được của content là lý do bền hơn.",
+      "misconception": "Cần breakpoint riêng cho từng model điện thoại.",
+      "transfer_prompt": "Hai card cạnh nhau bắt đầu quá hẹp ở 44rem. Bạn đặt breakpoint dựa trên điều gì?",
+      "transfer_answer": "Đặt tại ngưỡng content cần chuyển layout, ví dụ min-width:44rem cho hai cột; không đặt vì tên một máy cụ thể.",
+      "glossary_refs": [
+        "web-responsive",
+        "web-breakpoint"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-css",
+        "official-mdn-css-box",
+        "official-mdn-responsive"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-036",
+      "track": "web-systems",
+      "deck": "css",
+      "node_id": "web-css",
+      "card_type": "boundary",
+      "prompt": "Absolute element lấy top/left theo viewport trong mọi trường hợp không?",
+      "model_answer": "Không. Nó định vị theo containing block thích hợp, thường là ancestor có position khác static.",
+      "explanation": "Phải tìm containing block trước khi sửa offset.",
+      "misconception": "position:absolute luôn ghim vào màn hình.",
+      "transfer_prompt": "Badge cần bám góc card. Cấu trúc CSS tối thiểu?",
+      "transfer_answer": "Card position:relative; badge position:absolute; top/right theo card làm containing block.",
+      "glossary_refs": [
+        "web-containing-block",
+        "web-normal-flow"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-css",
+        "official-mdn-css-box",
+        "official-mdn-responsive"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-037",
+      "track": "web-systems",
+      "deck": "css",
+      "node_id": "web-css",
+      "card_type": "boundary",
+      "prompt": "Vì sao z-index:999999 vẫn có thể nằm sau overlay?",
+      "model_answer": "Element có thể bị giới hạn trong stacking context của nó; cả context đó được xếp dưới context overlay.",
+      "explanation": "z-index chỉ so có ý nghĩa trong hệ phân cấp stacking contexts, không phải một bảng số toàn trang.",
+      "misconception": "Số z-index lớn nhất luôn lên trên mọi element.",
+      "transfer_prompt": "Modal nằm trong parent có transform và sau overlay ngoài. Bạn kiểm tra gì?",
+      "transfer_answer": "Kiểm tra stacking context do transform tạo; có thể đưa modal ra layer/portal phù hợp hoặc sửa context cha.",
+      "glossary_refs": [
+        "web-stacking-context"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-css",
+        "official-mdn-css-box",
+        "official-mdn-responsive"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-038",
+      "track": "web-systems",
+      "deck": "css",
+      "node_id": "web-css",
+      "card_type": "boundary",
+      "prompt": "Một layout nhìn đúng nhưng thiếu label, focus hoặc reduced-motion có được coi là hoàn thành không?",
+      "model_answer": "Không. Presentation phải giữ semantic control, keyboard focus, label và tôn trọng motion/contrast needs.",
+      "explanation": "CSS có thể che outline, đổi thứ tự nhìn khác DOM hoặc tạo motion gây hại dù hình đẹp.",
+      "misconception": "Accessibility là việc của HTML/React, CSS không liên quan.",
+      "transfer_prompt": "Ẩn outline để đẹp. Thay thế đúng là gì?",
+      "transfer_answer": "Giữ hoặc thiết kế focus-visible rõ ràng với contrast đủ; không xóa tín hiệu keyboard mà không thay thế.",
+      "glossary_refs": [
+        "web-responsive",
+        "web-feedback"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-css",
+        "official-mdn-css-box",
+        "official-mdn-responsive"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-039",
+      "track": "web-systems",
+      "deck": "css",
+      "node_id": "web-css",
+      "card_type": "application",
+      "prompt": "DevTools gạch một declaration. Hãy nêu quy trình chẩn đoán thay vì tăng !important.",
+      "model_answer": "Xác nhận selector match, xem rule thắng, rồi lần cascade: origin/layer/importance → specificity → scope/order; kiểm tra computed value.",
+      "explanation": "Gạch ngang là bằng chứng declaration thua hoặc không có hiệu lực, không phải yêu cầu selector dài hơn ngay.",
+      "misconception": "Cứ thêm !important đến khi hết gạch.",
+      "transfer_prompt": "color của .card-title bị rule khác ghi đè. Bước đầu tiên?",
+      "transfer_answer": "Inspect đúng element và computed color, mở declaration thắng rồi so cascade context; sau đó sửa ownership/layer cụ thể.",
+      "glossary_refs": [
+        "web-cascade",
+        "web-specificity",
+        "web-feedback"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-css",
+        "official-mdn-css-box",
+        "official-mdn-responsive"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-040",
+      "track": "web-systems",
+      "deck": "bootstrap",
+      "node_id": "web-bootstrap",
+      "card_type": "core_recall",
+      "prompt": "Bootstrap là gì ở tầng bản chất, và nó không thay thế kiến thức nào?",
+      "model_answer": "Bootstrap là tập quy ước CSS, utilities và JS plugins; nó không thay hiểu cascade, layout, semantics hay state ownership.",
+      "explanation": "Abstraction tăng tốc khi biết contract và boundary; dùng class không tự bảo đảm responsive/accessibility.",
+      "misconception": "Bootstrap là framework React hoặc trình duyệt mới.",
+      "transfer_prompt": "Một class Bootstrap không cho kết quả mong muốn. Bạn debug từ lớp nào?",
+      "transfer_answer": "Đọc CSS/cascade và layout thật mà class tạo ra, rồi kiểm tra markup và breakpoint; không coi class như phép màu.",
+      "glossary_refs": [
+        "web-utility-class",
+        "web-cascade",
+        "web-responsive"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-bootstrap-grid",
+        "official-bootstrap-js",
+        "official-bootstrap-utilities"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-041",
+      "track": "web-systems",
+      "deck": "bootstrap",
+      "node_id": "web-bootstrap",
+      "card_type": "mechanism",
+      "prompt": "Grid mặc định Bootstrap 5.3 tổ chức layout bằng những phần nào?",
+      "model_answer": "Container đặt bề rộng/padding; row quản lý hàng/gutter; columns chia lưới 12 cột bằng Flexbox qua sáu breakpoint mặc định.",
+      "explanation": "Đúng nesting giữ gutters và alignment dự đoán được.",
+      "misconception": "Bootstrap grid mặc định chính là native CSS Grid.",
+      "transfer_prompt": "Dựng hai cột bằng nhau trong container ở mọi kích thước.",
+      "transfer_answer": "<div className='container'><div className='row'><div className='col-6'>…</div><div className='col-6'>…</div></div></div>.",
+      "glossary_refs": [
+        "web-flexbox",
+        "web-responsive",
+        "web-breakpoint"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-bootstrap-grid",
+        "official-bootstrap-js",
+        "official-bootstrap-utilities"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-042",
+      "track": "web-systems",
+      "deck": "bootstrap",
+      "node_id": "web-bootstrap",
+      "card_type": "contrast",
+      "prompt": "container, row, column và gutter giải quyết bốn trách nhiệm khác nhau nào?",
+      "model_answer": "Container giới hạn/đệm trang; row gom columns; column phân chia width; gutter tạo khoảng giữa columns.",
+      "explanation": "Trộn trách nhiệm dễ tạo negative margin/padding hoặc spacing lặp.",
+      "misconception": "Có thể bỏ mọi wrapper vì col tự biết viewport.",
+      "transfer_prompt": "Card grid bị sát mép trang và khoảng giữa card sai. Bạn kiểm tra chuỗi nào?",
+      "transfer_answer": "Kiểm tra container → row/g-* → col-* trước khi thêm margin tùy ý vào từng card.",
+      "glossary_refs": [
+        "web-box-model",
+        "web-responsive"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-bootstrap-grid",
+        "official-bootstrap-js",
+        "official-bootstrap-utilities"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-043",
+      "track": "web-systems",
+      "deck": "bootstrap",
+      "node_id": "web-bootstrap",
+      "card_type": "mechanism",
+      "prompt": ".col-md-6 có nghĩa gì theo mobile-first?",
+      "model_answer": "Từ md trở lên column chiếm 6/12; dưới md, nếu không có class nhỏ hơn, nó thường xếp full width.",
+      "explanation": "Breakpoint class là min-width tier và tiếp tục tác dụng ở tier lớn hơn cho đến khi bị override.",
+      "misconception": "Nó chỉ tác dụng đúng kích thước md.",
+      "transfer_prompt": "Muốn 1 cột phone, 2 cột md, 3 cột lg thì class nào?",
+      "transfer_answer": "Dùng col-12 col-md-6 col-lg-4.",
+      "glossary_refs": [
+        "web-breakpoint",
+        "web-responsive"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-bootstrap-grid",
+        "official-bootstrap-js",
+        "official-bootstrap-utilities"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-044",
+      "track": "web-systems",
+      "deck": "bootstrap",
+      "node_id": "web-bootstrap",
+      "card_type": "boundary",
+      "prompt": "Utilities giúp nhanh nhưng tạo rủi ro cascade gì khi custom CSS?",
+      "model_answer": "Nhiều utility biểu đạt declaration nhỏ và có chiến lược importance riêng; override tùy tiện có thể gây specificity/!important war.",
+      "explanation": "Chọn một ownership: utilities cho biến thể đơn giản, component class/layer cho quy tắc bền và có chủ đích.",
+      "misconception": "Custom CSS đặt dưới luôn thắng utility.",
+      "transfer_prompt": "Cần đổi spacing cho một component trên toàn app. Nên rải style inline hay tạo boundary nào?",
+      "transfer_answer": "Tạo component/class hoặc customize token/utility có chủ đích; tránh nhiều override ngẫu nhiên trên từng instance.",
+      "glossary_refs": [
+        "web-utility-class",
+        "web-cascade",
+        "web-specificity"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-bootstrap-grid",
+        "official-bootstrap-js",
+        "official-bootstrap-utilities"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-045",
+      "track": "web-systems",
+      "deck": "bootstrap",
+      "node_id": "web-bootstrap",
+      "card_type": "boundary",
+      "prompt": "Khi dùng Bootstrap JS plugin trong React, vấn đề ownership nào phải rõ?",
+      "model_answer": "Không để plugin và React cùng âm thầm điều khiển một DOM state; chọn tích hợp có lifecycle/cleanup hoặc để React sở hữu state.",
+      "explanation": "Một số component chỉ cần CSS, số khác cần JS/Popper; import CSS không tự khởi động mọi hành vi.",
+      "misconception": "Bootstrap và React luôn tự đồng bộ DOM cho nhau.",
+      "transfer_prompt": "Navbar collapse có markup nhưng nút không chạy. Bạn kiểm tra gì?",
+      "transfer_answer": "Kiểm tra plugin JS/bundle và data attributes; trong React cân nhắc controlled state để một bên sở hữu open/closed rõ ràng.",
+      "glossary_refs": [
+        "web-state",
+        "web-identity",
+        "web-boundary",
+        "web-component"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-bootstrap-grid",
+        "official-bootstrap-js",
+        "official-bootstrap-utilities"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-046",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react",
+      "card_type": "core_recall",
+      "prompt": "JSX và component mô tả UI theo hai lớp nào?",
+      "model_answer": "JSX mô tả element tree; component là function nhận input và trả JSX để cấu thành cây UI.",
+      "explanation": "JSX không phải string HTML và component không phải instance DOM.",
+      "misconception": "Browser chạy JSX trực tiếp như HTML.",
+      "transfer_prompt": "<Task title={name}/> biểu thị gì trước khi ra màn hình?",
+      "transfer_answer": "Một React element description yêu cầu render component Task với prop title; React sau đó commit thay đổi cần thiết vào DOM.",
+      "glossary_refs": [
+        "web-jsx",
+        "web-component",
+        "web-render",
+        "web-dom"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-047",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react",
+      "card_type": "mechanism",
+      "prompt": "Props và composition giúp component giao tiếp mà không chia sẻ mutation thế nào?",
+      "model_answer": "Parent truyền props readonly xuống; children/composition ghép component; child yêu cầu thay đổi bằng callback thay vì mutate props.",
+      "explanation": "One-way data flow giữ nguồn state và hướng thay đổi quan sát được.",
+      "misconception": "Child nên sửa object prop trực tiếp để báo parent.",
+      "transfer_prompt": "TaskItem cần yêu cầu xóa task. Prop boundary phù hợp?",
+      "transfer_answer": "Parent truyền task và onDelete(id); child gọi callback, parent sở hữu việc đổi state/request.",
+      "glossary_refs": [
+        "web-props",
+        "web-component",
+        "web-mutation",
+        "web-boundary"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-048",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react",
+      "card_type": "application",
+      "prompt": "Render list từ data cần hai quyết định nào ngoài việc gọi map?",
+      "model_answer": "Chọn JSX cho mỗi item và một key ổn định biểu diễn identity giữa các render.",
+      "explanation": "Key thuộc quan hệ sibling và không tự truyền thành prop nghiệp vụ.",
+      "misconception": "Index luôn là key tốt vì nó duy nhất trong lần render.",
+      "transfer_prompt": "Task list có thể reorder. Dùng key nào và vì sao?",
+      "transfer_answer": "Dùng task.id; identity theo entity vẫn ổn định khi vị trí đổi, tránh state bám nhầm index.",
+      "glossary_refs": [
+        "web-key",
+        "web-identity",
+        "web-hof"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-049",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react",
+      "card_type": "core_recall",
+      "prompt": "“UI declarative” nghĩa là gì khi form có loading, error và success?",
+      "model_answer": "Mô tả UI tương ứng với state hiện tại; event chuyển state, React tính lại UI thay vì ra lệnh bật/tắt từng DOM node.",
+      "explanation": "State machine nhỏ làm các trạng thái hợp lệ rõ hơn nhiều booleans mâu thuẫn.",
+      "misconception": "Declarative nghĩa không có event handler.",
+      "transfer_prompt": "Thay showSpinner(), hideForm(), showError() bằng mô hình gì?",
+      "transfer_answer": "Dùng status như 'idle'|'saving'|'success'|'error' và render có điều kiện từ status.",
+      "glossary_refs": [
+        "web-state",
+        "web-render",
+        "web-transformation"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-050",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-state",
+      "card_type": "mechanism",
+      "prompt": "Hai invariant của pure render là gì?",
+      "model_answer": "Cùng props/state/context cho cùng JSX, và render không mutate dữ liệu tồn tại trước hay gây side effect bên ngoài.",
+      "explanation": "Purity cho phép React gọi lại, tạm dừng hoặc bỏ một render mà không để lại nửa tác dụng.",
+      "misconception": "Pure nghĩa component không được tạo array cục bộ hoặc có handler.",
+      "transfer_prompt": "Vì sao gọi API trực tiếp trong body component là sai boundary?",
+      "transfer_answer": "Render có thể chạy lại; API call là side effect. Đặt theo event hoặc Effect/data layer phù hợp, không trong phép tính JSX.",
+      "glossary_refs": [
+        "web-purity",
+        "web-render",
+        "web-mutation"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-051",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-state",
+      "card_type": "mechanism",
+      "prompt": "State là snapshot giải thích thế nào việc setter không đổi ngay biến trong handler?",
+      "model_answer": "Mỗi render và handler thấy state snapshot của render đó; setter yêu cầu render kế tiếp, không mutate snapshot đang chạy.",
+      "explanation": "Thay state tạo một lần gọi component mới với value mới.",
+      "misconception": "React cố tình trì hoãn ghi vào biến mutable hiện tại.",
+      "transfer_prompt": "Trong click, setCount(count+1); console.log(count) in gì?",
+      "transfer_answer": "In count của snapshot hiện tại; UI chỉ nhận count mới ở render sau.",
+      "glossary_refs": [
+        "web-state-snapshot",
+        "web-render",
+        "web-closure"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-052",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-state",
+      "card_type": "mechanism",
+      "prompt": "Event handler cũ thấy state nào, và closure liên quan ra sao?",
+      "model_answer": "Handler được tạo trong một render nên closure của nó thấy bindings thuộc snapshot render đó.",
+      "explanation": "Async callback chạy sau vẫn có thể đọc snapshot cũ; đó là lexical closure, không phải state bị hỏng.",
+      "misconception": "Handler luôn đọc state mới nhất từ biến cùng tên.",
+      "transfer_prompt": "Click hẹn alert sau 3 giây rồi count đổi. Alert thường thấy count nào?",
+      "transfer_answer": "Thấy count của render lúc click tạo callback; muốn hành vi khác phải thiết kế state/ref boundary có chủ đích.",
+      "glossary_refs": [
+        "web-state-snapshot",
+        "web-closure",
+        "web-callback"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-053",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-state",
+      "card_type": "application",
+      "prompt": "Ba lần setCount(count+1) và ba functional updaters khác kết quả vì sao?",
+      "model_answer": "Ba direct updates cùng đọc snapshot count; ba updater lần lượt nhận pending state nên cộng dồn ba lần.",
+      "explanation": "Functional updater biểu diễn phép biến đổi state, phù hợp khi update phụ thuộc giá trị trước.",
+      "misconception": "Updater làm setter chạy đồng bộ ngay.",
+      "transfer_prompt": "Viết nút +3 đúng với functional updater.",
+      "transfer_answer": "setCount(c=>c+1); setCount(c=>c+1); setCount(c=>c+1); kết quả render kế tiếp tăng 3.",
+      "glossary_refs": [
+        "web-batching",
+        "web-functional-updater",
+        "web-state-snapshot",
+        "web-transformation"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-054",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-state",
+      "card_type": "boundary",
+      "prompt": "Vì sao object/array state nên được thay bằng representation mới thay vì mutate?",
+      "model_answer": "React cần reference mới để nhận tín hiệu thay đổi, và snapshot cũ phải giữ nghĩa ổn định cho render/handler trước.",
+      "explanation": "Copy đúng đường thay đổi tránh sửa dữ liệu qua alias; spread chỉ shallow.",
+      "misconception": "Gọi push rồi setter cùng array luôn an toàn.",
+      "transfer_prompt": "Thêm task vào state mà không mutate array.",
+      "transfer_answer": "setTasks(old => [...old, newTask]); tạo array representation mới.",
+      "glossary_refs": [
+        "web-state",
+        "web-mutation",
+        "web-shallow-copy",
+        "web-object-reference"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-055",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-state",
+      "card_type": "boundary",
+      "prompt": "Vì sao filteredItems thường không nên là state cập nhật bằng Effect?",
+      "model_answer": "Nó là derived state từ items và query; tính trong render giữ một nguồn sự thật và tránh render/effect phụ.",
+      "explanation": "Chỉ lưu dữ liệu không suy ra được hoặc cần tồn tại độc lập.",
+      "misconception": "Mọi giá trị dùng trong JSX nên có useState riêng.",
+      "transfer_prompt": "totalPrice suy từ cart. Nên lưu hay tính?",
+      "transfer_answer": "Tính từ cart trong render (có thể memo khi thật sự cần); không đồng bộ một total state thứ hai.",
+      "glossary_refs": [
+        "web-derived-state",
+        "web-state",
+        "web-effect"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-056",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-state",
+      "card_type": "mechanism",
+      "prompt": "Khi hai component phải luôn đồng bộ cùng dữ liệu, state nên sống ở đâu?",
+      "model_answer": "Ở closest common parent làm single owner; parent truyền value và callbacks xuống qua props.",
+      "explanation": "Mỗi unique state có một owner, không có nghĩa toàn app chỉ có một store.",
+      "misconception": "Copy cùng state vào hai child rồi dùng Effect đồng bộ.",
+      "transfer_prompt": "Hai bảng cần cùng filter query. Thiết kế ownership.",
+      "transfer_answer": "Parent giữ query, truyền query/onQueryChange cho cả hai bảng hoặc input; không nhân đôi state.",
+      "glossary_refs": [
+        "web-state",
+        "web-props",
+        "web-component"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-057",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-state",
+      "card_type": "mechanism",
+      "prompt": "React preserve hay reset state của component dựa trên identity nào?",
+      "model_answer": "Dựa trên vị trí trong tree cùng component type và key; đổi type/key hoặc vị trí identity có thể tạo state mới.",
+      "explanation": "Props đổi không tự reset state; key có thể chủ động tạo identity mới.",
+      "misconception": "Component có cùng JSX text thì state luôn được giữ.",
+      "transfer_prompt": "Chuyển từ hồ sơ A sang B cần reset form draft. Làm gì?",
+      "transfer_answer": "Render form với key={profile.id} hoặc thiết kế reset rõ; key mới tạo component identity/state mới.",
+      "glossary_refs": [
+        "web-identity",
+        "web-key",
+        "web-state"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-058",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-state",
+      "card_type": "mechanism",
+      "prompt": "Controlled input cần cặp props nào để vừa hiển thị state vừa gõ được?",
+      "model_answer": "value/checked lấy từ state và onChange cập nhật state đồng bộ.",
+      "explanation": "Chỉ truyền value biến input thành read-only từ góc nhìn user.",
+      "misconception": "defaultValue và value luôn tương đương.",
+      "transfer_prompt": "Input value={name} không gõ được. Sửa tối thiểu.",
+      "transfer_answer": "Thêm onChange={e => setName(e.target.value)}, hoặc dùng uncontrolled input với defaultValue nếu không cần controlled state.",
+      "glossary_refs": [
+        "web-controlled-input",
+        "web-state",
+        "web-feedback"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-059",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-boundaries",
+      "card_type": "contrast",
+      "prompt": "Event handler và Effect thuộc hai nguyên nhân chạy khác nhau nào?",
+      "model_answer": "Handler chạy vì một tương tác cụ thể; Effect chạy để đồng bộ với external system do render/commit hiện tại.",
+      "explanation": "Logic do nút bấm nên ở handler; derived calculation nên ở render; Effect là escape hatch.",
+      "misconception": "Hễ có fetch là bắt buộc useEffect.",
+      "transfer_prompt": "POST tạo task khi bấm Submit và subscribe WebSocket khi room đổi đặt ở đâu?",
+      "transfer_answer": "POST trong submit handler; subscription trong Effect với dependency room và cleanup.",
+      "glossary_refs": [
+        "web-effect",
+        "web-boundary",
+        "web-callback"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-060",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-boundaries",
+      "card_type": "mechanism",
+      "prompt": "Dependency và cleanup của Effect bảo vệ contract nào?",
+      "model_answer": "Dependencies khai báo reactive values Effect đọc; cleanup hoàn tác setup cũ trước lần đồng bộ mới hoặc unmount.",
+      "explanation": "Xóa dependency để ngăn chạy thường tạo stale closure; cleanup phải đối xứng với subscription/timer.",
+      "misconception": "Dependency array là lịch chạy tùy ý của lập trình viên.",
+      "transfer_prompt": "Effect subscribe roomId. Khi roomId đổi cần chuỗi gì?",
+      "transfer_answer": "Cleanup unsubscribe room cũ, rồi setup subscription room mới; roomId phải là dependency.",
+      "glossary_refs": [
+        "web-effect",
+        "web-closure",
+        "web-boundary"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-061",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-boundaries",
+      "card_type": "boundary",
+      "prompt": "Ref phù hợp giữ loại dữ liệu nào, và vì sao không dùng cho dữ liệu hiển thị?",
+      "model_answer": "Ref giữ DOM handle hoặc giá trị qua render không cần làm UI đổi; sửa ref không tự re-render.",
+      "explanation": "Nếu người dùng phải thấy value mới, state mới là tín hiệu render.",
+      "misconception": "Ref là state nhanh hơn và thay đổi luôn cập nhật màn hình.",
+      "transfer_prompt": "Giữ timer id và số điểm hiển thị: cái nào ref, cái nào state?",
+      "transfer_answer": "Timer id dùng ref; điểm hiển thị dùng state.",
+      "glossary_refs": [
+        "web-ref",
+        "web-state",
+        "web-render"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-062",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-boundaries",
+      "card_type": "contrast",
+      "prompt": "Reducer, context và custom Hook giải ba vấn đề khác nhau nào?",
+      "model_answer": "Reducer tổ chức state transitions; context vận chuyển value qua cây; custom Hook tái sử dụng stateful logic.",
+      "explanation": "Custom Hook không tự chia sẻ một state instance; mỗi lần gọi thường có state riêng trừ khi cùng nguồn ngoài/context.",
+      "misconception": "Dùng context là tự có reducer và global state.",
+      "transfer_prompt": "Hai component gọi cùng useCounter có tự dùng chung count không?",
+      "transfer_answer": "Không; mỗi call có state instance riêng. Muốn chia sẻ, lift state hoặc dùng shared external/context provider.",
+      "glossary_refs": [
+        "web-component",
+        "web-state",
+        "web-transformation"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-063",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-boundaries",
+      "card_type": "boundary",
+      "prompt": "Rules of Hooks bảo vệ invariant gì?",
+      "model_answer": "Thứ tự gọi Hook phải ổn định giữa renders để React ghép đúng stateful slot với component.",
+      "explanation": "Gọi Hook ở top level của component/custom Hook; đặt điều kiện bên trong Hook/effect hoặc render branch phù hợp.",
+      "misconception": "Tên bắt đầu bằng use cho phép gọi ở bất kỳ function nào.",
+      "transfer_prompt": "useEffect đang nằm trong if (online). Chuyển thế nào?",
+      "transfer_answer": "Gọi useEffect ở top level, rồi if (!online) return bên trong Effect hoặc điều chỉnh component boundary.",
+      "glossary_refs": [
+        "web-component",
+        "web-state",
+        "web-identity"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-064",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react-boundaries",
+      "card_type": "application",
+      "prompt": "Một response cũ về sau response mới có thể ghi đè UI. Đây là lỗi boundary nào và khắc phục hướng nào?",
+      "model_answer": "Async completion không giữ thứ tự theo intent; Effect/request cần cleanup, ignore flag, AbortController hoặc request identity.",
+      "explanation": "Snapshot đúng ở từng render nhưng external responses đến ngoài thứ tự; phải ràng buộc kết quả với request còn hiện hành.",
+      "misconception": "await tự bảo đảm response theo thứ tự người dùng nhập.",
+      "transfer_prompt": "User tìm “re” rồi “react”; response “re” về cuối. UI nên làm gì?",
+      "transfer_answer": "Bỏ/abort response thuộc request cũ và chỉ commit kết quả có identity hiện hành.",
+      "glossary_refs": [
+        "web-effect",
+        "web-identity",
+        "web-promise",
+        "web-feedback"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-065",
+      "track": "web-systems",
+      "deck": "react",
+      "node_id": "web-react",
+      "card_type": "production",
+      "prompt": "Hãy nêu state tối thiểu cho màn CRUD có danh sách, query, form và bốn trạng thái tải.",
+      "model_answer": "Giữ items, query, form fields và status/error cần thiết; derive filteredItems, totals và booleans hiển thị từ chúng.",
+      "explanation": "State shape nên loại các tổ hợp mâu thuẫn và không nhân đôi dữ liệu có thể suy ra.",
+      "misconception": "Mỗi phần JSX cần một boolean useState riêng.",
+      "transfer_prompt": "Thiết kế state cho nút Save đang lưu và lỗi server.",
+      "transfer_answer": "Dùng status:'idle'|'saving'|'success'|'error' cùng error nullable; disabled/loading/message derive từ status.",
+      "glossary_refs": [
+        "web-state",
+        "web-derived-state",
+        "web-controlled-input",
+        "web-contract"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-react-ui",
+        "official-react-state",
+        "official-react-snapshot",
+        "official-react-purity",
+        "official-react-effects"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-066",
+      "track": "web-systems",
+      "deck": "node",
+      "node_id": "web-node",
+      "card_type": "contrast",
+      "prompt": "JavaScript và Node.js khác nhau ở lớp nào?",
+      "model_answer": "JavaScript là ngôn ngữ; Node.js là runtime cung cấp engine và host APIs phía server như process, filesystem và network.",
+      "explanation": "Cùng syntax không có nghĩa browser và Node có cùng global APIs hay quyền truy cập.",
+      "misconception": "Node.js là một ngôn ngữ khác JavaScript.",
+      "transfer_prompt": "Đoạn code dùng document chạy trong Node thuần không? Vì sao?",
+      "transfer_answer": "Không; document là browser host API. Node không cung cấp DOM nếu không thêm một môi trường/thư viện riêng.",
+      "glossary_refs": [
+        "web-runtime",
+        "web-host-api",
+        "web-dom"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-node-about",
+        "official-node-event-loop",
+        "official-node-esm",
+        "official-node-http"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-067",
+      "track": "web-systems",
+      "deck": "node",
+      "node_id": "web-node",
+      "card_type": "boundary",
+      "prompt": "Vì sao phải phân biệt browser host APIs với Node host APIs khi tái dùng module?",
+      "model_answer": "Module chỉ tái dùng được ở cả hai nơi nếu không phụ thuộc API riêng, hoặc nếu boundary đó được inject/adapter hóa.",
+      "explanation": "Ngôn ngữ chung giúp chia sẻ phép tính thuần; I/O cần adapter theo runtime.",
+      "misconception": "Mọi package npm đều chạy được cả browser lẫn Node.",
+      "transfer_prompt": "Hàm formatTasks thuần và hàm readFile dùng fs: hàm nào chia sẻ trực tiếp cho frontend?",
+      "transfer_answer": "formatTasks có thể chia sẻ; readFile phụ thuộc Node host API nên phải ở server hoặc qua một boundary khác.",
+      "glossary_refs": [
+        "web-runtime",
+        "web-host-api",
+        "web-module",
+        "web-boundary"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-node-about",
+        "official-node-event-loop",
+        "official-node-esm",
+        "official-node-http"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-068",
+      "track": "web-systems",
+      "deck": "node",
+      "node_id": "web-node",
+      "card_type": "boundary",
+      "prompt": "Node hỗ trợ ESM và CommonJS; điều gì xác định file được diễn giải theo module system nào?",
+      "model_answer": "Extension và package.json module mode cùng cú pháp/import boundary quyết định; project nên pin một chiến lược nhất quán.",
+      "explanation": "Trộn import/require mà không hiểu mode gây lỗi load và default/named export khó đoán.",
+      "misconception": "Node tự đổi require thành import trong mọi trường hợp.",
+      "transfer_prompt": "Một project có package.json type:'module'. Bạn dùng cú pháp xuất nào?",
+      "transfer_answer": "Dùng ESM export/import trong .js; nếu cần CommonJS, dùng boundary/extension phù hợp thay vì trộn ngẫu nhiên.",
+      "glossary_refs": [
+        "web-module",
+        "web-runtime"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-node-about",
+        "official-node-event-loop",
+        "official-node-esm",
+        "official-node-http"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-069",
+      "track": "web-systems",
+      "deck": "node",
+      "node_id": "web-node",
+      "card_type": "mechanism",
+      "prompt": "Event loop giúp Node phục vụ nhiều client với I/O chờ như thế nào?",
+      "model_answer": "Node khởi động I/O không chặn, trả lượt; callback/Promise continuation chạy khi kết quả sẵn sàng và event loop có lượt.",
+      "explanation": "Khả năng đồng thời đến từ việc không giữ thread trong lúc chờ, không phải mọi request có một JavaScript thread riêng.",
+      "misconception": "Mỗi request Express luôn có một thread JavaScript riêng.",
+      "transfer_prompt": "Hai request cùng chờ database. Vì sao request thứ hai vẫn có thể được nhận?",
+      "transfer_answer": "Request đầu nhường event loop khi await I/O; loop có thể xử lý callback của request khác trong lúc database làm việc.",
+      "glossary_refs": [
+        "web-event-loop",
+        "web-promise",
+        "web-runtime"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-node-about",
+        "official-node-event-loop",
+        "official-node-esm",
+        "official-node-http"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-070",
+      "track": "web-systems",
+      "deck": "node",
+      "node_id": "web-node",
+      "card_type": "boundary",
+      "prompt": "Vì sao một callback CPU dài vẫn chặn Node dù function được đánh dấu async?",
+      "model_answer": "async chỉ khiến function trả Promise; CPU work đồng bộ vẫn giữ event loop. Worker Pool cũng chỉ nhận một số APIs/tác vụ, không tự nhận mọi vòng lặp.",
+      "explanation": "Giữ mỗi lượt xử lý nhỏ/bounded hoặc chia/offload computation nặng.",
+      "misconception": "await hoặc async tự chuyển code sang Worker Pool.",
+      "transfer_prompt": "Route tính toán 500 triệu vòng lặp rồi mới await. Cách chẩn đoán và hướng sửa?",
+      "transfer_answer": "Đo event-loop blocking; giảm thuật toán, chia việc hoặc dùng worker/process phù hợp. Thêm async không giải quyết.",
+      "glossary_refs": [
+        "web-runtime",
+        "web-blocking",
+        "web-event-loop",
+        "web-worker-pool"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-node-about",
+        "official-node-event-loop",
+        "official-node-esm",
+        "official-node-http"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-071",
+      "track": "web-systems",
+      "deck": "node",
+      "node_id": "web-node",
+      "card_type": "mechanism",
+      "prompt": "Stream giải quyết ràng buộc gì khi gửi file lớn qua HTTP?",
+      "model_answer": "Stream xử lý và chuyển dữ liệu theo chunks thay vì giữ toàn bộ file trong RAM; backpressure điều phối tốc độ đọc/ghi.",
+      "explanation": "Node HTTP là stream-oriented, nên pipeline phù hợp giữ memory bounded.",
+      "misconception": "Muốn response nhanh phải luôn readFile toàn bộ trước.",
+      "transfer_prompt": "Server gửi video lớn. Chọn readFile hay stream, và vì sao?",
+      "transfer_answer": "Dùng read stream pipe vào response để giới hạn memory và tôn trọng tốc độ client; vẫn xử lý lỗi/headers trước.",
+      "glossary_refs": [
+        "web-stream",
+        "web-response",
+        "web-runtime"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-node-about",
+        "official-node-event-loop",
+        "official-node-esm",
+        "official-node-http"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-072",
+      "track": "web-systems",
+      "deck": "node",
+      "node_id": "web-node",
+      "card_type": "boundary",
+      "prompt": "Environment variable phù hợp giữ gì, và secret nào tuyệt đối không được đưa vào frontend bundle?",
+      "model_answer": "Nó giữ cấu hình process như MONGODB_URI; database password/private key chỉ ở server, không dùng biến VITE_ hay commit Git.",
+      "explanation": "Frontend code tải về máy người dùng nên mọi giá trị bundle đều có thể bị đọc.",
+      "misconception": "Ẩn secret trong tên biến frontend là an toàn.",
+      "transfer_prompt": "React cần gọi API, còn server cần MongoDB URI. Hai giá trị đặt ở đâu?",
+      "transfer_answer": "Frontend chỉ có public API base URL; MongoDB URI nằm trong server environment variable và được server đọc qua process.env.",
+      "glossary_refs": [
+        "web-env",
+        "web-boundary",
+        "web-client",
+        "web-server"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-node-about",
+        "official-node-event-loop",
+        "official-node-esm",
+        "official-node-http"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-073",
+      "track": "web-systems",
+      "deck": "express",
+      "node_id": "web-express",
+      "card_type": "core_recall",
+      "prompt": "Hãy mô tả Express app như một pipeline thay vì một danh sách endpoint.",
+      "model_answer": "Request đi qua middleware/routes theo thứ tự; mỗi bước biến đổi context, kết thúc response hoặc chuyển quyền bằng next().",
+      "explanation": "Logger, parser, auth, route, 404 và error handler là một control flow có thứ tự.",
+      "misconception": "Express tự tìm và chạy mọi middleware phù hợp không phụ thuộc vị trí.",
+      "transfer_prompt": "Trace logger → express.json → auth → POST route cho một request tạo task.",
+      "transfer_answer": "Logger quan sát; parser tạo req.body; auth gắn identity; route validate/thực hiện và gửi response, trừ khi lỗi chuyển sang error path.",
+      "glossary_refs": [
+        "web-middleware",
+        "web-request",
+        "web-response",
+        "web-transformation"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-express-routing",
+        "official-express-middleware",
+        "official-express-errors",
+        "official-express-security"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-074",
+      "track": "web-systems",
+      "deck": "express",
+      "node_id": "web-express",
+      "card_type": "mechanism",
+      "prompt": "Express route match dựa trên hai phần nào của request?",
+      "model_answer": "HTTP method và path pattern; cùng path với GET và POST là hai hành vi khác nhau.",
+      "explanation": "Route params trích từ pattern sau khi cả method/path khớp.",
+      "misconception": "Tên function handler quyết định route.",
+      "transfer_prompt": "GET /tasks/42 khớp app.post('/tasks/:id') không?",
+      "transfer_answer": "Không, path pattern khớp nhưng method GET khác POST.",
+      "glossary_refs": [
+        "web-route",
+        "web-request",
+        "web-endpoint"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-express-routing",
+        "official-express-middleware",
+        "official-express-errors",
+        "official-express-security"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-075",
+      "track": "web-systems",
+      "deck": "express",
+      "node_id": "web-express",
+      "card_type": "contrast",
+      "prompt": "req.params, req.query và req.body lấy dữ liệu từ đâu?",
+      "model_answer": "params từ path placeholders; query từ phần ? của URL; body từ payload đã được parser đọc.",
+      "explanation": "Dùng đúng vị trí làm API contract rõ: identity tài nguyên ở path, tùy chọn lọc ở query, representation cập nhật ở body.",
+      "misconception": "Ba object này là các tên khác của cùng dữ liệu.",
+      "transfer_prompt": "GET /tasks/42?view=compact: id và view nằm ở đâu?",
+      "transfer_answer": "req.params.id là '42'; req.query.view là 'compact'; request GET này có thể không cần body.",
+      "glossary_refs": [
+        "web-route",
+        "web-request",
+        "web-contract"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-express-routing",
+        "official-express-middleware",
+        "official-express-errors",
+        "official-express-security"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-076",
+      "track": "web-systems",
+      "deck": "express",
+      "node_id": "web-express",
+      "card_type": "boundary",
+      "prompt": "express.json() làm gì và chưa làm gì?",
+      "model_answer": "Nó parse JSON body hợp lệ thành req.body; nó không chứng minh fields đúng type, range, ownership hay business invariant.",
+      "explanation": "Parsing đổi representation; validation mới kiểm tra contract.",
+      "misconception": "Có express.json là request body đã an toàn.",
+      "transfer_prompt": "POST {title:7} parse được nhưng contract cần string. Ai từ chối?",
+      "transfer_answer": "Route/validation middleware phải trả 400/422 theo contract trước khi gọi database.",
+      "glossary_refs": [
+        "web-middleware",
+        "web-json",
+        "web-boundary",
+        "web-contract"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-express-routing",
+        "official-express-middleware",
+        "official-express-errors",
+        "official-express-security"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-077",
+      "track": "web-systems",
+      "deck": "express",
+      "node_id": "web-express",
+      "card_type": "boundary",
+      "prompt": "Một middleware phải làm một trong hai việc nào để request không treo?",
+      "model_answer": "Kết thúc response hoặc gọi next()/next(err) đúng một lần để chuyển control.",
+      "explanation": "Không response và không next khiến pipeline dừng im; response rồi next có thể dẫn tới gửi headers hai lần.",
+      "misconception": "Express tự next khi function return.",
+      "transfer_prompt": "Middleware chỉ log rồi không next. Client thấy gì và sửa gì?",
+      "transfer_answer": "Request chờ mãi; thêm next() sau log, hoặc chủ động gửi response nếu middleware sở hữu outcome.",
+      "glossary_refs": [
+        "web-middleware",
+        "web-response"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-express-routing",
+        "official-express-middleware",
+        "official-express-errors",
+        "official-express-security"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-078",
+      "track": "web-systems",
+      "deck": "express",
+      "node_id": "web-express",
+      "card_type": "mechanism",
+      "prompt": "Vì sao thứ tự đăng ký middleware là hành vi chương trình?",
+      "model_answer": "Express xét stack theo thứ tự; parser/auth đặt sau route không chuẩn bị được req.body/identity cho route đó.",
+      "explanation": "404 và error handler cũng cần nằm sau routes để chỉ xử lý phần chưa được trả lời hoặc lỗi được chuyển tới.",
+      "misconception": "app.use tự sắp theo loại middleware.",
+      "transfer_prompt": "Route đọc req.body trước app.use(express.json()). Điều gì xảy ra?",
+      "transfer_answer": "Body chưa được JSON parser chuẩn bị cho route; đặt express.json trước routes cần body.",
+      "glossary_refs": [
+        "web-middleware",
+        "web-route",
+        "web-json"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-express-routing",
+        "official-express-middleware",
+        "official-express-errors",
+        "official-express-security"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-079",
+      "track": "web-systems",
+      "deck": "express",
+      "node_id": "web-express",
+      "card_type": "contrast",
+      "prompt": "404 khác error middleware thế nào trong Express?",
+      "model_answer": "404 thường là không route nào kết thúc response; error middleware nhận err qua signature bốn tham số và xử lý failure path.",
+      "explanation": "Không tìm route không tự là exception. Status phải phản ánh outcome: 201 tạo mới, 400 input sai, 404 không thấy, 500 lỗi server.",
+      "misconception": "Mọi 404 tự đi vào error handler.",
+      "transfer_prompt": "GET task id hợp lệ nhưng database không có document. Handler nên làm gì?",
+      "transfer_answer": "Chủ động trả 404 với body ổn định; đây là expected not-found outcome, không nhất thiết throw 500.",
+      "glossary_refs": [
+        "web-status-code",
+        "web-error-middleware",
+        "web-route",
+        "web-response"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-express-routing",
+        "official-express-middleware",
+        "official-express-errors",
+        "official-express-security"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-080",
+      "track": "web-systems",
+      "deck": "express",
+      "node_id": "web-express",
+      "card_type": "boundary",
+      "prompt": "Trong Express 5, rejected Promise từ async handler đi đâu, và vẫn cần boundary bảo mật nào?",
+      "model_answer": "Express 5 chuyển rejected Promise tới error handling; server vẫn phải xác thực identity, kiểm tra authorization và không lộ stack/secret.",
+      "explanation": "Error propagation không thay validation/quyền. Authentication biết ai; authorization kiểm tra hành động trên tài nguyên.",
+      "misconception": "async handler tự biến mọi lỗi thành response an toàn và đúng quyền.",
+      "transfer_prompt": "User A PATCH task của B, database còn hoạt động bình thường. Điều gì phải chặn trước update?",
+      "transfer_answer": "Authorization dùng identity đã xác thực và ownership/team rule; không tin userId trong body, rồi mới chạy scoped filter/update.",
+      "glossary_refs": [
+        "web-error-middleware",
+        "web-authorization",
+        "web-boundary",
+        "web-filter"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-express-routing",
+        "official-express-middleware",
+        "official-express-errors",
+        "official-express-security"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-081",
+      "track": "web-systems",
+      "deck": "mongodb",
+      "node_id": "web-mongodb",
+      "card_type": "core_recall",
+      "prompt": "MongoDB document/BSON và flexible schema cho phép gì, nhưng không bỏ nhu cầu gì?",
+      "model_answer": "Document lưu field, object/array bằng BSON linh hoạt; ứng dụng vẫn cần schema invariant, validation và type boundaries.",
+      "explanation": "Flexible nghĩa documents có thể khác shape, không có nghĩa dữ liệu tùy ý vẫn đúng.",
+      "misconception": "MongoDB schemaless nên không cần thiết kế schema.",
+      "transfer_prompt": "Một task thiếu title vẫn insert được trong cấu hình hiện tại. Bạn sửa ở đâu?",
+      "transfer_answer": "Validate ở server và cân nhắc database schema validation; flexible storage không thay contract.",
+      "glossary_refs": [
+        "web-document",
+        "web-bson",
+        "web-collection",
+        "web-contract"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mongodb-modeling",
+        "official-mongodb-embedding",
+        "official-mongodb-referencing",
+        "official-mongodb-query",
+        "official-mongodb-indexes",
+        "official-mongodb-aggregation",
+        "official-mongodb-transactions",
+        "official-mongodb-pool"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-082",
+      "track": "web-systems",
+      "deck": "mongodb",
+      "node_id": "web-mongodb",
+      "card_type": "boundary",
+      "prompt": "Vì sao string id từ URL không tự bằng MongoDB ObjectId?",
+      "model_answer": "Chúng là hai representations/types khác nhau; server phải validate và chuyển string sang ObjectId trước query.",
+      "explanation": "Chuyển đổi tại boundary cũng phân biệt id sai định dạng với document không tồn tại.",
+      "misconception": "MongoDB tự ép mọi string 24 ký tự thành ObjectId trong filter.",
+      "transfer_prompt": "GET /tasks/not-an-id nên thành 400 hay 404 trước query?",
+      "transfer_answer": "Thường trả 400 vì representation id không hợp lệ; id hợp lệ nhưng không có document mới là 404.",
+      "glossary_refs": [
+        "web-objectid",
+        "web-boundary",
+        "web-filter",
+        "web-status-code"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mongodb-modeling",
+        "official-mongodb-embedding",
+        "official-mongodb-referencing",
+        "official-mongodb-query",
+        "official-mongodb-indexes",
+        "official-mongodb-aggregation",
+        "official-mongodb-transactions",
+        "official-mongodb-pool"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-083",
+      "track": "web-systems",
+      "deck": "mongodb",
+      "node_id": "web-mongodb",
+      "card_type": "mechanism",
+      "prompt": "Vì sao MongoDB schema nên bắt đầu từ access patterns thay vì sao chép object UI?",
+      "model_answer": "Cách đọc, ghi, sort, tăng trưởng và nhu cầu atomicity quyết định grouping, references và indexes.",
+      "explanation": "UI representation có thể đổi; storage model phải phục vụ query/invariant thực tế.",
+      "misconception": "Mỗi React component nên có một collection tương ứng.",
+      "transfer_prompt": "App luôn list task theo team và createdAt. Điều đó ảnh hưởng gì?",
+      "transfer_answer": "Giữ teamId/createdAt dễ query và thiết kế compound index theo filter+sort; không chỉ lưu theo shape form.",
+      "glossary_refs": [
+        "web-access-pattern",
+        "web-index",
+        "web-document",
+        "web-atomicity"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mongodb-modeling",
+        "official-mongodb-embedding",
+        "official-mongodb-referencing",
+        "official-mongodb-query",
+        "official-mongodb-indexes",
+        "official-mongodb-aggregation",
+        "official-mongodb-transactions",
+        "official-mongodb-pool"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-084",
+      "track": "web-systems",
+      "deck": "mongodb",
+      "node_id": "web-mongodb",
+      "card_type": "contrast",
+      "prompt": "Khi nào embed, khi nào reference dữ liệu liên quan?",
+      "model_answer": "Embed khi cùng vòng đời, thường đọc cùng và bounded; reference khi entity độc lập, lớn/tăng không giới hạn, đổi riêng hoặc quan hệ phức tạp.",
+      "explanation": "Embedding cho một atomic document/read; reference tránh duplication/growth nhưng cần query/lookup bổ sung.",
+      "misconception": "Embed luôn nhanh hơn và vì thế luôn tốt hơn.",
+      "transfer_prompt": "Contest có team và hàng nghìn submissions độc lập. Nên embed hết submissions vào team không?",
+      "transfer_answer": "Thường reference bằng teamId trong submissions vì tập tăng lớn và query riêng; chỉ embed summary bounded nếu access pattern cần.",
+      "glossary_refs": [
+        "web-embedding",
+        "web-data-reference",
+        "web-access-pattern",
+        "web-atomicity"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mongodb-modeling",
+        "official-mongodb-embedding",
+        "official-mongodb-referencing",
+        "official-mongodb-query",
+        "official-mongodb-indexes",
+        "official-mongodb-aggregation",
+        "official-mongodb-transactions",
+        "official-mongodb-pool"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-085",
+      "track": "web-systems",
+      "deck": "mongodb",
+      "node_id": "web-mongodb",
+      "card_type": "mechanism",
+      "prompt": "Filter, projection và cursor trả lời ba câu hỏi truy vấn nào?",
+      "model_answer": "Filter chọn documents nào; projection chọn fields nào; cursor cho phép duyệt/batch kết quả.",
+      "explanation": "Tách chúng giúp giới hạn cả phạm vi và lượng dữ liệu truyền.",
+      "misconception": "Projection là cơ chế authorization nên field bị ẩn là an toàn tuyệt đối.",
+      "transfer_prompt": "Lấy title của task chưa xong thuộc team A mà không lấy description lớn.",
+      "transfer_answer": "find({teamId:A,done:false},{projection:{title:1,done:1}}) rồi consume cursor có giới hạn/pagination.",
+      "glossary_refs": [
+        "web-filter",
+        "web-projection",
+        "web-document"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mongodb-modeling",
+        "official-mongodb-embedding",
+        "official-mongodb-referencing",
+        "official-mongodb-query",
+        "official-mongodb-indexes",
+        "official-mongodb-aggregation",
+        "official-mongodb-transactions",
+        "official-mongodb-pool"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-086",
+      "track": "web-systems",
+      "deck": "mongodb",
+      "node_id": "web-mongodb",
+      "card_type": "boundary",
+      "prompt": "$set khác replacement update thế nào, và upsert thêm rủi ro gì?",
+      "model_answer": "$set đổi fields chỉ định; replacement thay document; upsert tạo document nếu filter không match.",
+      "explanation": "Filter sai cộng upsert có thể sinh record ngoài ý muốn; replacement có thể làm mất fields không gửi.",
+      "misconception": "Mọi update object tự merge với document cũ.",
+      "transfer_prompt": "Muốn chỉ đổi done mà giữ title, dùng update gì?",
+      "transfer_answer": "updateOne({_id:id,teamId}, {$set:{done:true}}); không gửi {done:true} như replacement.",
+      "glossary_refs": [
+        "web-update-operator",
+        "web-upsert",
+        "web-filter",
+        "web-atomicity"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mongodb-modeling",
+        "official-mongodb-embedding",
+        "official-mongodb-referencing",
+        "official-mongodb-query",
+        "official-mongodb-indexes",
+        "official-mongodb-aggregation",
+        "official-mongodb-transactions",
+        "official-mongodb-pool"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-087",
+      "track": "web-systems",
+      "deck": "mongodb",
+      "node_id": "web-mongodb",
+      "card_type": "mechanism",
+      "prompt": "Index đổi chi phí nào lấy lợi ích nào, và compound order xuất phát từ đâu?",
+      "model_answer": "Index tốn storage và write maintenance để tăng tốc query phù hợp; thứ tự compound fields phải theo filter/sort/range access pattern.",
+      "explanation": "Nhiều index không miễn phí và một index không hỗ trợ mọi thứ tự query như nhau.",
+      "misconception": "Index càng nhiều database càng nhanh.",
+      "transfer_prompt": "Query equality teamId, status rồi sort createdAt. Index khởi điểm hợp lý?",
+      "transfer_answer": "{teamId:1,status:1,createdAt:-1}, sau đó dùng explain/đo workload thật để xác nhận.",
+      "glossary_refs": [
+        "web-index",
+        "web-compound-index",
+        "web-access-pattern"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mongodb-modeling",
+        "official-mongodb-embedding",
+        "official-mongodb-referencing",
+        "official-mongodb-query",
+        "official-mongodb-indexes",
+        "official-mongodb-aggregation",
+        "official-mongodb-transactions",
+        "official-mongodb-pool"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-088",
+      "track": "web-systems",
+      "deck": "mongodb",
+      "node_id": "web-mongodb",
+      "card_type": "mechanism",
+      "prompt": "Aggregation pipeline giống chuỗi phép biến đổi ở điểm nào?",
+      "model_answer": "Mỗi stage nhận stream documents từ stage trước và tạo representation cho stage sau; thứ tự stage ảnh hưởng nghĩa và chi phí.",
+      "explanation": "Đưa $match chọn hẹp sớm thường giảm công việc, nhưng vẫn phải giữ semantics đúng.",
+      "misconception": "Các stages chạy độc lập nên đổi thứ tự không ảnh hưởng kết quả.",
+      "transfer_prompt": "Đếm task theo status của team A bằng pipeline nào?",
+      "transfer_answer": "[$match teamId:A, $group {_id:'$status',count:{$sum:1}}, $sort count:-1].",
+      "glossary_refs": [
+        "web-aggregation",
+        "web-transformation",
+        "web-filter"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mongodb-modeling",
+        "official-mongodb-embedding",
+        "official-mongodb-referencing",
+        "official-mongodb-query",
+        "official-mongodb-indexes",
+        "official-mongodb-aggregation",
+        "official-mongodb-transactions",
+        "official-mongodb-pool"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-089",
+      "track": "web-systems",
+      "deck": "mongodb",
+      "node_id": "web-mongodb",
+      "card_type": "boundary",
+      "prompt": "Một write trên một document và multi-document transaction khác nhau về atomicity thế nào?",
+      "model_answer": "Single-document write là atomic; transaction nhóm nhiều document operations cùng commit/rollback khi invariant thật sự trải nhiều documents.",
+      "explanation": "Transaction có chi phí và không thay thế model tốt; embed có thể đưa invariant vào một atomic boundary.",
+      "misconception": "Mọi request database nên bọc transaction.",
+      "transfer_prompt": "Đổi title của một task và chuyển điểm giữa hai accounts: trường hợp nào thường cần transaction?",
+      "transfer_answer": "Đổi một task không; chuyển điểm qua hai account documents có thể cần transaction để tổng không sai.",
+      "glossary_refs": [
+        "web-atomicity",
+        "web-transaction",
+        "web-document"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mongodb-modeling",
+        "official-mongodb-embedding",
+        "official-mongodb-referencing",
+        "official-mongodb-query",
+        "official-mongodb-indexes",
+        "official-mongodb-aggregation",
+        "official-mongodb-transactions",
+        "official-mongodb-pool"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-090",
+      "track": "web-systems",
+      "deck": "mongodb",
+      "node_id": "web-mongodb",
+      "card_type": "mechanism",
+      "prompt": "Vì sao server thường tái sử dụng một MongoClient thay vì tạo/close mỗi request?",
+      "model_answer": "Mỗi MongoClient quản lý connection pool; tái sử dụng giảm handshake/latency và giới hạn số connections.",
+      "explanation": "Request mượn connection từ pool rồi trả lại; vòng đời client thường theo process.",
+      "misconception": "Mở client mới cho mỗi request làm kết nối sạch và nhanh hơn.",
+      "transfer_prompt": "Express route đang new MongoClient rồi close mỗi lần. Hướng sửa?",
+      "transfer_answer": "Khởi tạo/kết nối client một lần ở app startup hoặc module boundary, tái sử dụng db/pool và close khi process shutdown.",
+      "glossary_refs": [
+        "web-connection-pool",
+        "web-runtime",
+        "web-boundary"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mongodb-modeling",
+        "official-mongodb-embedding",
+        "official-mongodb-referencing",
+        "official-mongodb-query",
+        "official-mongodb-indexes",
+        "official-mongodb-aggregation",
+        "official-mongodb-transactions",
+        "official-mongodb-pool"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-091",
+      "track": "web-systems",
+      "deck": "fullstack",
+      "node_id": "web-integration-flow",
+      "card_type": "application",
+      "prompt": "Theo dấu thao tác Create task và nêu representation ở mỗi boundary.",
+      "model_answer": "Form state → JS object → JSON request → validated server data → BSON document → JSON response → React state → DOM.",
+      "explanation": "Cùng một ý định được mã hóa nhiều lần; parse/validate/map ở từng boundary phải có chủ đích.",
+      "misconception": "Một object duy nhất đi nguyên vẹn từ input đến database rồi quay lại.",
+      "transfer_prompt": "Theo dấu thao tác Edit title qua cùng các tầng.",
+      "transfer_answer": "Input state → PATCH JSON → params id + validated body → $set document → updated JSON → replace item by id in state → render.",
+      "glossary_refs": [
+        "web-representation",
+        "web-boundary",
+        "web-json",
+        "web-bson",
+        "web-render"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-react-state",
+        "official-express-routing",
+        "official-mongodb-modeling"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-092",
+      "track": "web-systems",
+      "deck": "fullstack",
+      "node_id": "web-integration-flow",
+      "card_type": "production",
+      "prompt": "Thiết kế contract tối thiểu cho CRUD /tasks bằng method, path và status chính.",
+      "model_answer": "GET /tasks→200; POST /tasks→201; PATCH /tasks/:id→200/204; DELETE /tasks/:id→204; input sai→4xx; lỗi server→500.",
+      "explanation": "Method/path thể hiện intent và identity; status cho client phân nhánh outcome.",
+      "misconception": "Mọi thao tác CRUD nên dùng POST và trả 200.",
+      "transfer_prompt": "Thêm endpoint lấy một task và not-found behavior.",
+      "transfer_answer": "GET /tasks/:id → 200 kèm task; id sai định dạng →400; id hợp lệ không tồn tại/không thấy trong scope→404.",
+      "glossary_refs": [
+        "web-contract",
+        "web-endpoint",
+        "web-status-code",
+        "web-route"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-react-state",
+        "official-express-routing",
+        "official-mongodb-modeling"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-093",
+      "track": "web-systems",
+      "deck": "fullstack",
+      "node_id": "web-integration-flow",
+      "card_type": "boundary",
+      "prompt": "Validation nên chia giữa client, server và database thế nào?",
+      "model_answer": "Client cho feedback sớm; server là authority kiểm tra type/quyền/business rules; database giữ invariant cuối như unique/schema khi phù hợp.",
+      "explanation": "Cùng rule có thể hiện ở nhiều tầng vì mục tiêu khác nhau, nhưng server không được tin client.",
+      "misconception": "Chỉ validate ở database là UX tốt; chỉ validate ở React là an toàn.",
+      "transfer_prompt": "Username phải unique. Ba tầng làm gì?",
+      "transfer_answer": "Client báo sớm; server normalize/validate và xử lý conflict; database unique index bảo vệ race condition.",
+      "glossary_refs": [
+        "web-feedback",
+        "web-boundary",
+        "web-contract",
+        "web-index"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-react-state",
+        "official-express-routing",
+        "official-mongodb-modeling"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-094",
+      "track": "web-systems",
+      "deck": "fullstack",
+      "node_id": "web-integration-flow",
+      "card_type": "contrast",
+      "prompt": "Search/filter nào nên derived trong React, khi nào phải đẩy vào API/MongoDB?",
+      "model_answer": "Dataset nhỏ đã tải: derive ở render; dataset lớn/phân trang: query server và index database, trả page có contract rõ.",
+      "explanation": "Không nhân đôi filtered state; nơi thực thi phụ thuộc data ownership và cost.",
+      "misconception": "Mọi filter đều cần Effect và endpoint riêng.",
+      "transfer_prompt": "10.000 tasks, cần search và sort. Thiết kế dòng dữ liệu.",
+      "transfer_answer": "React giữ query/sort controls; gửi query params; Express validate; Mongo filter/sort/index; response trả page; UI render loading/empty/error.",
+      "glossary_refs": [
+        "web-derived-state",
+        "web-access-pattern",
+        "web-index",
+        "web-contract"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-react-state",
+        "official-express-routing",
+        "official-mongodb-modeling"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-095",
+      "track": "web-systems",
+      "deck": "fullstack",
+      "node_id": "web-integration-flow",
+      "card_type": "mechanism",
+      "prompt": "Một stable task id nối React key, URL param và MongoDB _id thế nào mà không đồng nhất kiểu?",
+      "model_answer": "Chúng cùng biểu diễn entity identity qua các boundary; React dùng key, URL dùng string, server validate/convert sang ObjectId.",
+      "explanation": "Giữ ý nghĩa identity nhất quán nhưng chuyển representation/type đúng ở boundary.",
+      "misconception": "Có cùng chữ id nghĩa mọi tầng dùng cùng type object.",
+      "transfer_prompt": "Reorder list rồi PATCH task. Điều gì ngăn sửa nhầm item?",
+      "transfer_answer": "Dùng stable task id làm key và request path; server convert/authorize id; không dùng array index làm identity.",
+      "glossary_refs": [
+        "web-identity",
+        "web-key",
+        "web-objectid",
+        "web-boundary"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-react-state",
+        "official-express-routing",
+        "official-mongodb-modeling"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-096",
+      "track": "web-systems",
+      "deck": "fullstack",
+      "node_id": "web-integration-debug",
+      "card_type": "application",
+      "prompt": "Vì sao nên mô hình UI bằng loading/empty/ready/saving/error thay vì nhiều booleans?",
+      "model_answer": "Một status hữu hạn loại trạng thái mâu thuẫn và khiến mỗi response/event có transition quan sát được.",
+      "explanation": "Error không chỉ console.log; UI cần feedback và khả năng retry có chủ đích.",
+      "misconception": "isLoading, isSuccess và isError cùng true vẫn không sao.",
+      "transfer_prompt": "Request lưu thất bại sau optimistic update. UI cần state/transition nào?",
+      "transfer_answer": "Chuyển saving→error, giữ/rollback dữ liệu theo policy, hiển thị lỗi và cho retry; không giả success.",
+      "glossary_refs": [
+        "web-state",
+        "web-feedback",
+        "web-response"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-react-state",
+        "official-express-routing",
+        "official-mongodb-modeling"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-097",
+      "track": "web-systems",
+      "deck": "fullstack",
+      "node_id": "web-integration-flow",
+      "card_type": "contrast",
+      "prompt": "CORS, authentication, authorization và secret storage bảo vệ bốn thứ khác nhau nào?",
+      "model_answer": "CORS là browser read policy; authentication xác định ai; authorization kiểm tra quyền; secret chỉ tồn tại ở trusted server environment.",
+      "explanation": "Không cơ chế nào thay cơ chế kia; bảo mật cần boundary server và query scoped theo identity.",
+      "misconception": "API không hiện nút xóa và bật CORS chặt là đủ.",
+      "transfer_prompt": "Kẻ dùng curl gọi DELETE dù UI ẩn nút. Điều gì chặn?",
+      "transfer_answer": "Server authentication + authorization và scoped database operation; CORS/hidden UI không chặn curl.",
+      "glossary_refs": [
+        "web-cors",
+        "web-authorization",
+        "web-env",
+        "web-boundary"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-react-state",
+        "official-express-routing",
+        "official-mongodb-modeling"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-098",
+      "track": "web-systems",
+      "deck": "fullstack",
+      "node_id": "web-integration-flow",
+      "card_type": "boundary",
+      "prompt": "Khi Bootstrap và custom CSS cùng style React component, nên phân quyền thế nào?",
+      "model_answer": "React sở hữu state/markup; Bootstrap cung cấp grid/utilities; custom CSS sở hữu rule riêng qua class/layer/token có chủ đích.",
+      "explanation": "Tránh để Bootstrap JS và React cùng sửa cùng open state, hoặc override utility bằng cuộc chiến specificity.",
+      "misconception": "Cứ thêm !important vào file CSS cuối là boundary rõ.",
+      "transfer_prompt": "Dựng modal React responsive dùng Bootstrap. Ai sở hữu open/close?",
+      "transfer_answer": "React state sở hữu open/close; Bootstrap CSS/layout tạo presentation. Chỉ dùng plugin nếu lifecycle/cleanup và ownership được tích hợp rõ.",
+      "glossary_refs": [
+        "web-component",
+        "web-state",
+        "web-utility-class",
+        "web-cascade"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-react-state",
+        "official-express-routing",
+        "official-mongodb-modeling"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-099",
+      "track": "web-systems",
+      "deck": "fullstack",
+      "node_id": "web-integration-debug",
+      "card_type": "application",
+      "prompt": "Request chậm: hãy nêu chuỗi bằng chứng để đặt lỗi đúng tầng.",
+      "model_answer": "Đo render/UI → Network timing → Express middleware/handler → event-loop blocking → Mongo query explain/index; tối ưu tầng có bằng chứng.",
+      "explanation": "Không đo sẽ dễ memo React khi bottleneck là collection scan, hoặc thêm index khi CPU callback đang chặn.",
+      "misconception": "Ứng dụng chậm thì luôn do React render quá nhiều.",
+      "transfer_prompt": "Network chờ 2s, server log handler 1.9s, Mongo explain quét toàn collection. Ưu tiên gì?",
+      "transfer_answer": "Sửa query/access pattern và index phù hợp, rồi đo lại; chưa có bằng chứng cần memo UI.",
+      "glossary_refs": [
+        "web-feedback",
+        "web-blocking",
+        "web-index",
+        "web-access-pattern"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-react-state",
+        "official-express-routing",
+        "official-mongodb-modeling"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    },
+    {
+      "id": "web-core-100",
+      "track": "web-systems",
+      "deck": "fullstack",
+      "node_id": "web-integration-debug",
+      "card_type": "production",
+      "prompt": "Trong 60 phút, một mini-app quản lý đội thi cần acceptance criteria nào để chứng minh hiểu full-stack?",
+      "model_answer": "CRUD chạy thật; validation server; stable ids; responsive UI; loading/empty/error; Mongo persistence; một query/index; lỗi không lộ secret.",
+      "explanation": "Tiêu chí quan sát được tốt hơn checklist thư viện. Làm vertical slice Create/List trước rồi mở Update/Delete/search.",
+      "misconception": "Import đủ React, Bootstrap, Express và MongoDB là hoàn thành.",
+      "transfer_prompt": "Nếu chỉ còn 20 phút và Create/List đã chạy, ưu tiên gì?",
+      "transfer_answer": "Hoàn thiện validation/error states và một Update/Delete end-to-end trước trang trí; giữ contract chạy được và kiểm thử luồng chính.",
+      "glossary_refs": [
+        "web-contract",
+        "web-boundary",
+        "web-feedback",
+        "web-responsive",
+        "web-index"
+      ],
+      "prerequisite_node_ids": [],
+      "source_refs": [
+        "web-systems-official-sources-v1",
+        "official-mdn-web",
+        "official-react-state",
+        "official-express-routing",
+        "official-mongodb-modeling"
+      ],
+      "status": "review",
+      "author": "codex",
+      "reviewer": null
+    }
+  ]
+}

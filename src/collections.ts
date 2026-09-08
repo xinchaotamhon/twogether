@@ -5,12 +5,14 @@ import {
   EMPOWER_KNOWLEDGE_COLLECTIONS,
   EMPOWER_VOCABULARY_COLLECTION,
 } from "./empowerCurriculum";
+import { WEB_SYSTEMS_COLLECTIONS } from "./webSystemsCurriculum";
 
 /** Built-in collections are content-versioned; learner-created collections live in localWorkspace. */
 export const COLLECTION_FIXTURES: readonly CardCollection[] = [
   ...APPROVED_ENGLISH_COLLECTIONS,
   ...EMPOWER_KNOWLEDGE_COLLECTIONS,
   EMPOWER_VOCABULARY_COLLECTION,
+  ...WEB_SYSTEMS_COLLECTIONS,
 ];
 
 export function cardsInCollection(cards: readonly Card[], collection: CardCollection): Card[] {

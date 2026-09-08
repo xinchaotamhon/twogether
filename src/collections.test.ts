@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { COLLECTION_FIXTURES, cardsInCollection, createRunPlan, dueCardIdsForCollection, qualifyRun, wouldCreatePrerequisiteCycle } from "./collections";
 import { APPROVED_ENGLISH_CARDS, APPROVED_ENGLISH_COLLECTIONS, APPROVED_ENGLISH_EDGES } from "./approvedCurriculum";
 import { EMPOWER_KNOWLEDGE_CARDS, EMPOWER_KNOWLEDGE_COLLECTIONS, EMPOWER_VOCABULARY_CARDS, EMPOWER_VOCABULARY_COLLECTION } from "./empowerCurriculum";
+import { WEB_SYSTEMS_CARDS, WEB_SYSTEMS_COLLECTIONS } from "./webSystemsCurriculum";
 import { createInitialFsrsCard } from "./scheduler";
 import type { LearnerSnapshot } from "./types";
 
@@ -23,6 +24,13 @@ describe("collection domain", () => {
     expect(EMPOWER_VOCABULARY_CARDS).toHaveLength(7);
     expect(EMPOWER_VOCABULARY_COLLECTION.status).toBe("published");
     expect(EMPOWER_VOCABULARY_COLLECTION.cardIds).toHaveLength(7);
+  });
+
+  it("publishes the 100-card Web Systems core as nine variable-size collections", () => {
+    expect(WEB_SYSTEMS_CARDS).toHaveLength(100);
+    expect(WEB_SYSTEMS_COLLECTIONS).toHaveLength(9);
+    expect(WEB_SYSTEMS_COLLECTIONS.map((collection) => collection.cardIds.length)).toEqual([8, 18, 13, 6, 20, 7, 8, 10, 10]);
+    expect(new Set(WEB_SYSTEMS_COLLECTIONS.flatMap((collection) => collection.cardIds)).size).toBe(100);
   });
 
   it("scopes due work to the selected collection", () => {

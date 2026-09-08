@@ -1,6 +1,6 @@
 ---
-last_verified: 2026-09-06
-verified_by: Codex concise-content, library and botanical-tree audit
+last_verified: 2026-09-08
+verified_by: Codex Web Systems Core and project-memory audit
 status: active
 ---
 
@@ -101,9 +101,9 @@ status: active
 - Disposition: 30 audited Core cards use paired versioned base-card revisions with changed situations. One Empower directions answer is corrected separately. The durable authoring rule rejects repeated scenarios.
 - Regression gates: `content.learning-support-contract` and `browser.p0-contract`.
 
-## R-007 — Dormant Supabase seed trails the session English tree
+## R-007 — Dormant Supabase seed trails the session knowledge tree
 
-- Risk: the prepared cloud seed still represents the last verified 89-card Core checkpoint, while the active session/local tree has 74 additional approved Empower knowledge cards and may gain approved vocabulary cards.
+- Risk: the prepared cloud seed still represents the last verified 89-card Core checkpoint, while the active session/local tree has 81 Empower and 100 Web Systems cards beyond that seed.
 - Control: Supabase is not initialized in current session mode, so no false cloud write occurs. Before any `VITE_STUDY_MODE=fsrs` + `VITE_SYNC_MODE=cloud` deployment, create an additive, provenance-preserving seed/migration for the then-current approved content and rerun two-profile RLS/conflict tests.
 - Do not overwrite remote cards or review history merely to make counts match.
 
@@ -145,3 +145,17 @@ status: active
 - Impact: the map did not read as one tree and an individual card was hard to find or edit.
 - Disposition: the canvas now renders one solid primary memory-tree skeleton and moves other semantic relations behind `Liên kết học thêm`. The library is searchable, filterable and paginated; answer/explanation/transfer/actions render only after `Sửa`.
 - Regression: layout unit tests plus `browser.p0-contract` cover the single-edge language, relation inspector and compact edit-on-demand catalogue.
+
+## MEMORY-001 — Stable rules were mixed with dated state and correction history
+
+- Symptom: the authoring/style/roadmap documentation repeated temporary counts, runtime modes and dated correction narratives, while the JSON example omitted `transfer_answer` even though the prose required it.
+- Impact: a later AI could follow stale numbers, miss the paired-transfer schema or spend context reconstructing which statements were durable.
+- Disposition: `CONTENT_AUTHORING.md` now requires both transfer fields; the style guide retains reusable rules only; the roadmap retains expansion principles only. Counts, modes and immediate work live in `40-State/CURRENT_STATE.md`/`NEXT_ACTIONS.md`; concrete incidents live here and Git retains chronology. `START_HERE.md` was already correctly routing volatile state and was not duplicated.
+- Regression: `foundation.memory-routing` plus the content-specific gates.
+
+## CONTENT-008 — Subject names were treated as unexplained first-level roots
+
+- Symptom: `English` and a future `React` branch sat directly below `Bản chất chung`, which grouped topics but did not tell the learner what transferable idea joined them.
+- Risk: forcing physics above every field would replace one shallow taxonomy with a false prerequisite.
+- Disposition: ADR-0023 adds a reusable system lens—representation, transformation, state/identity/time, boundary/contract, constraints/trade-offs and feedback/evidence. English and Web Systems attach structurally to honest anchors while other valid relations remain `applies_to` links in the DAG inspector. Physics may later be an application, not a fabricated universal ancestor.
+- Regression: `src/knowledgeFramework.test.ts`, `src/knowledgeTreeLayout.test.ts` and `content.web-systems-core-contract`.

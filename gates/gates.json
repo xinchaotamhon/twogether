@@ -126,6 +126,21 @@
       "evidence": "50-Evidence/learning-support-map-and-sync-review-2026-08-31.md"
     },
     {
+      "id": "content.web-systems-core-contract",
+      "description": "Web Systems Core keeps exact owner-authorized content, official provenance, glossary coverage and shared-principle DAG wiring",
+      "tier": "smoke",
+      "command": ["{python}", "tools/check_web_systems_core.py"],
+      "cwd": ".",
+      "timeout_seconds": 20,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "web-systems-generative-core-v1-2026-09-08",
+      "invariant": "Exactly 100 source-linked non-lexeme cards publish from the immutable packet into nine studyable collections without flattening the multi-domain principle graph",
+      "owner": "hiep",
+      "evidence": "50-Evidence/web-systems-core-and-universal-tree-2026-09-08.md"
+    },
+    {
       "id": "content.empower-a2-review-contract",
       "description": "The inspected coursebook keeps immutable provenance while publishing all 81 cards through two exact owner decisions",
       "tier": "smoke",

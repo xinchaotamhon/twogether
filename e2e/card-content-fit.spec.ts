@@ -1,30 +1,35 @@
 import { expect, test } from "@playwright/test";
 import source from "../content/drafts/english-core-beginner-revision-v2.json" with { type: "json" };
 import revision from "../content/revisions/english-core-transfer-novelty-v3.json" with { type: "json" };
+import webSource from "../content/drafts/web-systems-generative-core-v1.json" with { type: "json" };
 
-const cards = source.cards.map((card) => ({
+const englishCards = source.cards.map((card) => ({
   ...card,
   ...revision.overrides.find((item) => item.card_id === card.id),
 }));
+const webCards = webSource.cards;
+const cards = [...englishCards, ...webCards];
+const collections = [...source.collections, ...webSource.collections];
 const longest = new Set<string>();
 for (const size of [
   (card: typeof cards[number]) => card.prompt.length,
   (card: typeof cards[number]) => card.model_answer.length + card.explanation.length,
-  (card: typeof cards[number]) => card.transfer_prompt.length + card.transfer_answer.length,
+  (card: typeof cards[number]) => card.transfer_prompt.length + (card.transfer_answer?.length ?? 0),
 ]) {
-  [...cards].sort((a, b) => size(b) - size(a)).slice(0, 3).forEach((card) => longest.add(card.id));
+  [...cards].sort((a, b) => size(b) - size(a)).slice(0, 2).forEach((card) => longest.add(card.id));
+  [...webCards].sort((a, b) => size(b) - size(a)).slice(0, 1).forEach((card) => longest.add(card.id));
 }
 
 for (const viewport of [{ width: 360, height: 640 }, { width: 1366, height: 768 }]) {
-  test(`keeps the longest Core content readable inside its frame at ${viewport.width}x${viewport.height}`, async ({ page }) => {
-    test.setTimeout(60000);
+  test(`keeps the longest English/Web principle content readable inside its frame at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    test.setTimeout(90000);
     await page.setViewportSize(viewport);
     await page.goto("/");
     await page.getByTestId("learner-choice-hiep").click();
     await expect(page.getByTestId("tree-map")).toBeVisible();
     await page.screenshot({ path: `test-results/session-map-${viewport.width}.png` });
     for (const id of longest) {
-      const collection = source.collections.find((item) => item.card_ids.includes(id))!;
+      const collection = collections.find((item) => item.card_ids.includes(id))!;
       if (viewport.width <= 560) await page.getByRole("button", { name: "Fit View" }).click();
       await page.getByRole("button", { name: `Học bộ ${collection.title}, ${collection.card_ids.length} thẻ` }).click();
       await page.getByTestId("card-jump-range").fill(String(collection.card_ids.indexOf(id) + 1));

@@ -10,6 +10,11 @@ import {
   EMPOWER_VOCABULARY_EDGE,
   EMPOWER_VOCABULARY_NODE,
 } from "./empowerCurriculum";
+import {
+  WEB_SYSTEMS_CARDS,
+  WEB_SYSTEMS_EDGES,
+  WEB_SYSTEMS_NODES,
+} from "./webSystemsCurriculum";
 import { applyRating, createInitialFsrsCard } from "./scheduler";
 import type {
   AttemptKind,
@@ -196,9 +201,10 @@ export function createLocalDataAdapter(
     ...APPROVED_ENGLISH_CARDS,
     ...EMPOWER_KNOWLEDGE_CARDS,
     ...EMPOWER_VOCABULARY_CARDS,
+    ...WEB_SYSTEMS_CARDS,
   ];
-  const nodes = [...APPROVED_ENGLISH_NODES, EMPOWER_VOCABULARY_NODE];
-  const edges = [...APPROVED_ENGLISH_EDGES, EMPOWER_VOCABULARY_EDGE];
+  const nodes = [...APPROVED_ENGLISH_NODES, EMPOWER_VOCABULARY_NODE, ...WEB_SYSTEMS_NODES];
+  const edges = [...APPROVED_ENGLISH_EDGES, EMPOWER_VOCABULARY_EDGE, ...WEB_SYSTEMS_EDGES];
 
   const load = (): LocalStore => {
     const raw = storage.getItem(LOCAL_DATA_STORAGE_KEY);

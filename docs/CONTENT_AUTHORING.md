@@ -26,6 +26,7 @@ Write a prompt that demands an answer, not recognition. Avoid “Which of these�
   "explanation": "Why the answer works.",
   "misconception": "The most likely wrong-but-plausible idea.",
   "transfer_prompt": "Apply the idea to a new situation.",
+  "transfer_answer": "A concise worked answer to that exact new situation.",
   "scaffold_prompt": "Optional question that clarifies what the main prompt asks.",
   "scaffold_answer": "Optional explanation of the requested operation, not the main answer.",
   "glossary_refs": ["stable-term-id"],
@@ -47,6 +48,7 @@ Write a prompt that demands an answer, not recognition. Avoid “Which of these�
 - Is the expected answer bounded enough for honest self-grading?
 - Does the answer explain why, not only what?
 - Is there a nearest confusion, boundary, counterexample, or transfer prompt?
+- Does `transfer_answer` answer the exact `transfer_prompt`, with a genuinely new situation rather than a paraphrase of the main prompt?
 - Is the card appropriate for the node’s prerequisites?
 - Are English examples natural, concise, and not dependent on a private context?
 - Is the source/license/provenance recorded and the uncertainty visible?
@@ -69,11 +71,13 @@ Capture the source separately, hash it, and write a transformation note. Do not 
 
 The immutable Empower A2 packet remains `review` provenance. Hiệp's 2026-09-04 scope manifest publishes 74 IDs; his later exact-ID manifest publishes the remaining seven `coursebook-a2-vocab-*` cards. Runtime therefore derives 81 published Empower cards without rewriting any source record. Future true lexeme packets use their own review queue and exact approval.
 
+`content/drafts/web-systems-generative-core-v1.json` is the immutable 100-card Web Systems review packet. Its exact SHA-256 approval/standing-policy manifest derives nine published runtime collections; `content/sources/web-systems-official-sources-v1.json` owns versioned official provenance and `content/revisions/web-systems-glossary-v1.json` owns clickable technical support. Never rewrite the packet to simulate publication.
+
 ## Historical lens for a field
 
 History cards are welcome when history explains the field rather than testing trivia. Attach them to the relevant principle branch and retrieve a causal chain: the earlier problem/constraint → the idea or change → why it worked → its boundary/trade-off → the consequence visible today. Names and dates belong only when they anchor that causal explanation. Use authoritative historical sources and keep the main answer as compact as any other card.
 
-Editing an approved runtime card must create a new local draft revision. Do not rewrite the source packet, delete its published version, reset FSRS state, or erase review events. Future pronunciation, vocabulary, comparison, React, or other-subject branches follow `docs/CURRICULUM_EXPANSION_ROADMAP.md` and require their own bounded Human approval.
+Editing an approved runtime card must create a new local draft revision. Do not rewrite the source packet, delete its published version, reset FSRS state, or erase review events. Future pronunciation, vocabulary, comparison, React, or other-subject branches follow `docs/CURRICULUM_EXPANSION_ROADMAP.md`. True lexemes require bounded Human approval; source-linked non-lexeme knowledge may use Hiệp's standing publication policy after the recorded content and regression gates.
 
 The published 89-card packet includes matching worked transfer answers and glossary references. Older support packets remain provenance; do not restore a duplicate preview layer or treat visibility as Human approval for future changes.
 
