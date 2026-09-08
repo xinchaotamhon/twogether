@@ -71,7 +71,7 @@ English is structurally anchored below representation; Web Systems is structural
 - Final unit suite: 50/50 passed across 18 files.
 - Final production build: passed; 277 modules transformed.
 - Final Chrome suite: 19/19 passed inside `browser.p0-contract`, including migration, full-screen map, phone fit, centered card, glossary, PWA checks and longest English/Web card fit at 360×640 plus 1366×768.
-- Project-memory audit: 81 Markdown files scanned with no reported warning/error.
+- Final project-memory audit: 79 Markdown files scanned with no reported warning/error (temporary Playwright error-context files from the first run were no longer present).
 - Dependency audit: 0 vulnerabilities across production and development metadata.
 - Final cumulative smoke receipt after the PWA cache bump and expanded content-fit gate: `20260908T032751Z-0b3805cb`, 17/17 required gates passed.
 
