@@ -124,6 +124,7 @@ export function KnowledgeMap({
   collections,
   snapshot,
   sessionOnly = false,
+  isDark,
   onStartCollection,
 }: {
   nodes: ConceptNode[];
@@ -132,8 +133,10 @@ export function KnowledgeMap({
   collections: CardCollection[];
   snapshot: LearnerSnapshot;
   sessionOnly?: boolean;
+  isDark?: boolean;
   onStartCollection: (collection: CardCollection) => void;
 }) {
+  const activeDark = isDark ?? (typeof document !== "undefined" && document.documentElement.dataset.theme === "dark");
   const [inspectedNodeId, setInspectedNodeId] = useState<string | null>(null);
   const phoneInitialView = typeof window !== "undefined" && window.matchMedia("(max-width: 560px)").matches;
   const domainProjection = useMemo(() => buildKnowledgeFramework(nodes, edges), [nodes, edges]);
@@ -223,8 +226,8 @@ export function KnowledgeMap({
       <div className="knowledge-flow" data-testid="knowledge-tree">
         <div className="knowledge-flow-canvas" data-testid="tree-map">
           <ReactFlow nodes={flowNodes} edges={flowEdges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} fitView fitViewOptions={{ padding: phoneInitialView ? 0.08 : 0.18, minZoom: phoneInitialView ? 0.44 : 0.08, maxZoom: 1.08 }} minZoom={0.08} maxZoom={2.2} nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} deleteKeyCode={null} panOnDrag zoomOnPinch zoomOnScroll zoomOnDoubleClick ariaLabelConfig={{ "node.a11yDescription.default": "Nhánh có dòng Bấm để học sẽ mở ngay bộ thẻ tương ứng." }}>
-            <Background color="#d9d0c3" gap={28} size={1} />
-            <MiniMap pannable zoomable nodeColor={(node) => node.id === UNIVERSAL_ROOT_ID ? "#ef6d4d" : "#94b8b7"} maskColor="rgba(247, 242, 233, .72)" />
+            <Background color={activeDark ? "#322e28" : "#d9d0c3"} gap={28} size={1} />
+            <MiniMap pannable zoomable nodeColor={(node) => node.id === UNIVERSAL_ROOT_ID ? (activeDark ? "#f17653" : "#ef6d4d") : (activeDark ? "#5a8482" : "#94b8b7")} maskColor={activeDark ? "rgba(22, 21, 19, .76)" : "rgba(247, 242, 233, .72)"} />
             <Controls showInteractive={false} />
           </ReactFlow>
         </div>

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { createContext, lazy, Suspense, useContext, useEffect, useMemo, useState } from "react";
 import {
   hashCardState,
   localDataAdapter,
@@ -129,7 +129,82 @@ function shuffled<T>(values: readonly T[]): T[] {
   return result;
 }
 
+export type Theme = "light" | "dark";
+
+export interface ThemeContextValue {
+  theme: Theme;
+  toggleTheme: () => void;
+}
+
+export const ThemeContext = createContext<ThemeContextValue>({
+  theme: "light",
+  toggleTheme: () => {},
+});
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window === "undefined") return "light";
+    const stored = window.localStorage.getItem("twogether.theme");
+    if (stored === "dark" || stored === "light") return stored;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "theme-color");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", theme === "dark" ? "#161513" : "#f3eee5");
+    try {
+      window.localStorage.setItem("twogether.theme", theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+}
+
+export function useTheme() {
+  return useContext(ThemeContext);
+}
+
+export function ThemeToggleButton({ className = "theme-toggle" }: { className?: string }) {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <button
+      type="button"
+      className={className}
+      onClick={toggleTheme}
+      aria-label={theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+      title={theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+      data-testid="theme-toggle"
+    >
+      {theme === "dark" ? "☀️" : "🌙"}
+    </button>
+  );
+}
+
 function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
+  );
+}
+
+function AppContent() {
   const client = useMemo(
     () => (SESSION_ONLY_MODE ? null : createSupabaseBrowserClient()),
     [],
@@ -454,11 +529,14 @@ function LoginView({ onChoose }: { onChoose: (learnerId: LearnerId) => void }) {
       <div className="login-orbit orbit-one" />
       <div className="login-orbit orbit-two" />
       <section className="login-panel" aria-labelledby="welcome-title">
-        <div className="brand-lockup">
-          <span className="brand-word">
-            twogether<span>.</span>
-          </span>
-          <span className="brand-note">learn for keeps</span>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "86px" }}>
+          <div className="brand-lockup" style={{ marginBottom: 0 }}>
+            <span className="brand-word">
+              twogether<span>.</span>
+            </span>
+            <span className="brand-note">learn for keeps</span>
+          </div>
+          <ThemeToggleButton />
         </div>
         <div className="eyebrow">PRIVATE LEARNING STUDIO · LOCAL PREVIEW</div>
         <h1 id="welcome-title">
@@ -507,6 +585,7 @@ function LearningApp({
   onLogout: () => void;
   adapter?: DataAdapter & Partial<SupabaseDataAdapter>;
 }) {
+  const { theme } = useTheme();
   const baseCards = useMemo(() => adapter.listCards(), [adapter]);
   const baseNodes = useMemo(() => adapter.listNodes(), [adapter]);
   const baseEdges = useMemo(() => adapter.listEdges(), [adapter]);
@@ -907,6 +986,7 @@ function LearningApp({
                 collections={collections}
                 snapshot={snapshot}
                 sessionOnly={SESSION_ONLY_MODE}
+                isDark={theme === "dark"}
                 onStartCollection={startCollection}
               />
             </Suspense>
@@ -1000,6 +1080,7 @@ function AppHeader({
         <span className="brand-note">learn for keeps</span>
       </div>
       <div className="header-user">
+        <ThemeToggleButton />
         {streak !== null && <span className="header-streak" aria-label={`${streak} ngày streak`}>🔥 {streak}</span>}
         <button
           className={`avatar avatar-small ${learner.tone} learner-switch`}
