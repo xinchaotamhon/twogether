@@ -211,6 +211,8 @@ unit assertion.
 - Readiness result: guided labs can begin locally; confident approval of
   Cursor-generated code is not yet supported because Lab 6 and the other
   failure/observability evidence are not implemented.
+- Cumulative smoke receipt `20260911T144840Z-8dd6a4db` passes all 21 enabled
+  gates, including the production-preview browser contract.
 
 ## Next checkpoint
 

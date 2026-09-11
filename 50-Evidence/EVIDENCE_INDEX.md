@@ -39,6 +39,8 @@
   runtime and use synthetic/local data only.
 - Stage 5 focused receipt: `20260911T144647Z-56ac7768` passed
   `content.web-systems-readiness-contract`.
+- Stage 5 cumulative smoke receipt: `20260911T144840Z-8dd6a4db` passed all 21
+  enabled smoke gates, including the production-preview browser contract.
 
 ## Authoring memory and Luna handoff — 2026-09-11
 
