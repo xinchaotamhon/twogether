@@ -100,6 +100,21 @@
       "evidence": "50-Evidence/web-systems-readiness-matrix-2026-09-11.md"
     },
     {
+      "id": "content.ai-agent-research-contract",
+      "description": "AI-agent research uses five official sources, candidate-only adoption and an acyclic review graph with plan-only labs",
+      "tier": "smoke",
+      "command": ["{python}", "tools/check_ai_agent_stage6.py"],
+      "cwd": ".",
+      "timeout_seconds": 20,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "luna-content-completion-stage-6",
+      "invariant": "AI-agent mechanisms are source-traceable and reviewable without publishing cards, adopting a vendor runtime, or weakening the credential/data boundary",
+      "owner": "hiep",
+      "evidence": "50-Evidence/ai-agent-source-comparison-2026-09-11.md"
+    },
+    {
       "id": "foundation.resource-records",
       "description": "Adopted resources and candidates have valid schemas",
       "tier": "smoke",

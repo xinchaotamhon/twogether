@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "artifact_id": "ai-agent-resource-adoption-review-2026-09-11",
+  "created_at": "2026-09-11",
+  "status": "review",
+  "decision": "candidate_only_no_runtime_authority",
+  "owner_decision_required": true,
+  "publication_boundary": {
+    "runtime_cards_changed": false,
+    "ai_agent_cards_published": false,
+    "runtime_dependencies_added": false,
+    "learner_data_touched": false,
+    "cloud_or_deploy_changed": false,
+    "raw_source_packets_mutated": false,
+    "approval_manifests_mutated": false,
+    "lexeme_queue_changed": false
+  },
+  "process": {
+    "candidate_registry": "40-State/RESOURCE_CANDIDATES.json",
+    "adoption_registry": "10-Resources/RESOURCE_ADOPTIONS.json",
+    "required_before_adoption": [
+      "exact identity or pinned version/commit",
+      "license or reuse boundary",
+      "scoped value and non-goals",
+      "focused task gate",
+      "recoverable rollback",
+      "evidence after the gate"
+    ],
+    "existing_adoptions_preserved": [
+      "method.ts-fsrs",
+      "ui.xyflow-react-map-viewport"
+    ],
+    "new_adoptions_in_this_checkpoint": 0,
+    "reason_for_candidate_only": "The official sources have been compared, but no source has passed a project-specific task gate, owner adoption decision or implementation review. Product credentials, live services and copied source material are outside this checkpoint."
+  },
+  "decisions": [
+    {
+      "candidate_id": "course.microsoft-ai-agents-for-beginners",
+      "source_identity": "microsoft/ai-agents-for-beginners@main 25b7985f3b2dc37a84f4a7387ccd3c9f0e5b159",
+      "source_url": "https://github.com/microsoft/ai-agents-for-beginners",
+      "official": true,
+      "license_or_reuse_status": "MIT observed in the official repository; course text/assets are not copied",
+      "scope": "Course sequencing and local lab design",
+      "adoption_decision": "do_not_adopt_as_runtime_authority_yet",
+      "allowed_now": ["source comparison", "provenance link", "review-stage lab inspiration"],
+      "not_allowed_now": ["install a framework", "require Azure credentials", "publish copied lesson content", "treat Microsoft APIs as the trunk"],
+      "task_gate": "Compare one course sequence against the mechanism graph and complete a credential-free local baseline/tool/eval lab.",
+      "rollback": "Remove the candidate pointer and any future isolated lab artifact; preserve project-owned cards, learner state and source provenance.",
+      "unknowns": ["provider/framework coupling", "Azure account and cost boundary", "lesson maintenance versus stable trunk"],
+      "owner_review": {"approved_by_hiep": null, "approved_at": null}
+    },
+    {
+      "candidate_id": "guide.anthropic-agent-mechanisms-and-evals",
+      "source_identity": "Anthropic engineering articles and current Claude tool-use docs accessed 2026-09-11",
+      "source_url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "official": true,
+      "license_or_reuse_status": "Official web content; no article or documentation text/code/assets copied; terms require verification before reuse",
+      "scope": "Workflow/agent choice, tool contracts, bounded autonomy and eval vocabulary",
+      "adoption_decision": "do_not_adopt_as_runtime_authority_yet",
+      "allowed_now": ["durable conceptual comparison", "provenance link", "review-stage lab outcomes"],
+      "not_allowed_now": ["copy article prose", "make Claude API semantics the trunk", "assume 2024 product guidance is current"],
+      "task_gate": "Retain only durable mechanism statements after current-doc comparison, one bounded tool loop and a transcript/evaluation review.",
+      "rollback": "Delete only the review packet or future derivative; do not rewrite existing runtime content or learner history.",
+      "unknowns": ["dated article/tooling notice", "provider-specific API leaves", "learner evidence"],
+      "owner_review": {"approved_by_hiep": null, "approved_at": null}
+    },
+    {
+      "candidate_id": "guide.openai-agents-responses-evals",
+      "source_identity": "Official OpenAI public guides accessed 2026-09-11; no stable commit exposed",
+      "source_url": "https://developers.openai.com/api/docs/guides/agents",
+      "official": true,
+      "license_or_reuse_status": "Official OpenAI documentation; no documentation text/code/assets copied; applicable terms govern reuse",
+      "scope": "Product leaf for tools, traces, evals and bounded multi-agent coordination",
+      "adoption_decision": "do_not_adopt_as_runtime_authority_yet",
+      "allowed_now": ["official-source observations", "trace/eval vocabulary comparison", "no-credential local mock design"],
+      "not_allowed_now": ["API calls", "credentials or paid usage", "beta assumptions in the trunk", "treat hosted traces as learner evidence"],
+      "task_gate": "Run an isolated no-credential trace-shaped harness and compare a single-agent baseline with a bounded regression set before considering any provider leaf.",
+      "rollback": "Remove provider-specific review or lab files; no runtime dependency or cloud state exists to undo.",
+      "unknowns": ["API and beta availability", "cost/access/data retention", "provider terminology drift"],
+      "owner_review": {"approved_by_hiep": null, "approved_at": null}
+    },
+    {
+      "candidate_id": "spec.model-context-protocol",
+      "source_identity": "MCP specification 2026-07-28 (latest resolved version at access date)",
+      "source_url": "https://modelcontextprotocol.io/specification/latest",
+      "official": true,
+      "license_or_reuse_status": "Official specification terms; no specification text/code copied; verify exact reuse terms before adoption",
+      "scope": "Optional host/client/server interoperability leaf",
+      "adoption_decision": "do_not_adopt_as_runtime_authority_yet",
+      "allowed_now": ["protocol concept comparison", "local mock contract planning", "security-boundary evidence"],
+      "not_allowed_now": ["live server or arbitrary code execution", "assume protocol reachability grants authorization", "pin an unreviewed latest version in runtime"],
+      "task_gate": "Pin the reviewed version and pass a local mock capability, validation, cancellation, error and consent/authz contract.",
+      "rollback": "Remove the optional protocol leaf and mock harness; retain the mechanism trunk and application authorization boundary.",
+      "unknowns": ["versioned capabilities/extensions", "implementation/auth boundary", "exact reuse terms"],
+      "owner_review": {"approved_by_hiep": null, "approved_at": null}
+    },
+    {
+      "candidate_id": "security.owasp-genai-llm-top10-2026",
+      "source_identity": "OWASP GenAI LLM Top 10 2026, canonical release path 2026/final; risk pages accessed 2026-09-11",
+      "source_url": "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/",
+      "official": true,
+      "license_or_reuse_status": "CC BY-SA 4.0 observed on official project pages; attribution/share-alike obligations apply to any adapted material",
+      "scope": "Security taxonomy and negative-case lab design",
+      "adoption_decision": "do_not_adopt_as_runtime_authority_yet",
+      "allowed_now": ["threat vocabulary", "project-owned negative cases", "dated security evidence"],
+      "not_allowed_now": ["claim taxonomy mapping proves security", "copy risk text without attribution", "use real secrets or learner/private data"],
+      "task_gate": "Map applicable risks to a project-owned threat model, then pass synthetic prompt-injection, disclosure, permission and resource-budget tests with human review.",
+      "rollback": "Remove the risk mapping or lab packet and keep the application boundary unchanged; no security control is weakened by removal.",
+      "unknowns": ["taxonomy/release changes", "project-specific threat coverage", "control evidence"],
+      "owner_review": {"approved_by_hiep": null, "approved_at": null}
+    }
+  ],
+  "result": {
+    "candidate_count": 5,
+    "candidate_ids": [
+      "course.microsoft-ai-agents-for-beginners",
+      "guide.anthropic-agent-mechanisms-and-evals",
+      "guide.openai-agents-responses-evals",
+      "spec.model-context-protocol",
+      "security.owasp-genai-llm-top10-2026"
+    ],
+    "resource_adoptions_file_changed": false,
+    "runtime_content_changed": false,
+    "owner_action_needed": "Review each candidate item-by-item before any source is promoted or any AI-agent card is published."
+  }
+}

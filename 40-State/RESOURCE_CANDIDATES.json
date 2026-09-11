@@ -80,6 +80,56 @@
       "value_hypothesis": "Unknown until an accessible repository identity is supplied.",
       "unknowns": ["repository identity", "license", "code and behavior"],
       "next_gate": "Revisit only with a working exact URL or archived source"
+    },
+    {
+      "id": "course.microsoft-ai-agents-for-beginners",
+      "source": "https://github.com/microsoft/ai-agents-for-beginners",
+      "license": "MIT observed in the official repository LICENSE",
+      "scope": "Candidate course and local-lab reference for agent mechanisms, evaluation and safety",
+      "status": "candidate_not_adopted",
+      "value_hypothesis": "A maintained beginner course can supply an ordered lab progression and smoke-test habits for an AI-agent branch.",
+      "unknowns": ["course examples are provider/framework-specific", "current lessons can require Azure or external accounts", "the repository's release cadence may outpace a stable Twogether trunk"],
+      "next_gate": "Compare mechanism outcomes against the review graph, then run a credential-free local lab before any adoption"
+    },
+    {
+      "id": "guide.anthropic-agent-mechanisms-and-evals",
+      "source": "https://www.anthropic.com/engineering/building-effective-agents",
+      "license": "official web content; no lesson text or assets copied; applicable terms require verification before reuse",
+      "scope": "Conceptual workflow/agent distinction, tool design, bounded autonomy and agent evaluation",
+      "status": "candidate_not_adopted",
+      "value_hypothesis": "Anthropic's mechanism-first patterns can anchor reusable choices about when to use a workflow, an agent or neither.",
+      "unknowns": ["the Building effective agents article is dated 2024-12-19 and flags changing tooling", "current Claude API details are product leaves", "no project-specific learner evidence yet"],
+      "next_gate": "Retain durable concepts only after comparison with current tool-use/evaluation guidance and a review-stage graph"
+    },
+    {
+      "id": "guide.openai-agents-responses-evals",
+      "source": "https://developers.openai.com/api/docs/guides/agents",
+      "license": "official OpenAI documentation; no documentation text or code copied; applicable terms govern reuse",
+      "scope": "Candidate reference for Agents/Responses, tools, tracing, evaluation and multi-agent product leaves",
+      "status": "candidate_not_adopted",
+      "value_hypothesis": "Current OpenAI documentation can provide concrete trace/eval terminology and a clearly marked product-specific leaf.",
+      "unknowns": ["API and beta feature availability can change", "provider access, cost and credentials are outside this checkpoint", "product terminology must not become the curriculum trunk"],
+      "next_gate": "Use only official-source observations in an isolated no-credential lab and keep all product details out of the initial runtime core"
+    },
+    {
+      "id": "spec.model-context-protocol",
+      "source": "https://modelcontextprotocol.io/specification/latest",
+      "license": "official specification terms; no specification text or code copied; license/reuse boundary must be verified before adoption",
+      "scope": "Candidate interoperability boundary for host/client/server capabilities, resources, prompts, tools and consent",
+      "status": "candidate_not_adopted",
+      "value_hypothesis": "The MCP specification can clarify an interoperability boundary without being mistaken for model intelligence or application authorization.",
+      "unknowns": ["latest specification is version-sensitive", "application consent/authz remains an implementor responsibility", "a local mock protocol contract has not been tested"],
+      "next_gate": "Pin a reviewed specification version and pass a local mock protocol/security contract before any implementation adoption"
+    },
+    {
+      "id": "security.owasp-genai-llm-top10-2026",
+      "source": "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/",
+      "license": "CC BY-SA 4.0 observed on official OWASP project pages",
+      "scope": "Candidate security taxonomy for prompt injection, sensitive information disclosure, excessive agency and unbounded consumption",
+      "status": "candidate_not_adopted",
+      "value_hypothesis": "A current OWASP taxonomy can keep threat modeling and containment visible while runtime authority remains project-owned.",
+      "unknowns": ["taxonomy and release pages can change", "taxonomy labels do not prove a complete threat model for Twogether", "security controls need an explicit local test and decision record"],
+      "next_gate": "Map only the applicable risks to a project-owned security review and bounded adversarial lab before implementation"
     }
   ]
 }

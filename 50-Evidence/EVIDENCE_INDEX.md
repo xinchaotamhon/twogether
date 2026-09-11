@@ -42,6 +42,21 @@
 - Stage 5 cumulative smoke receipt: `20260911T144840Z-8dd6a4db` passed all 21
   enabled smoke gates, including the production-preview browser contract.
 
+- Stage 6 outputs: `50-Evidence/ai-agent-source-comparison-2026-09-11.json`
+  and its adoption summary, `content/reviews/ai-agent-resource-adoption-review-2026-09-11.json`
+  and Markdown surface, the review-only graph
+  `content/reviews/ai-agent-curriculum-graph-v1-2026-09-11.json` and Markdown
+  surface, plus the ten-lab plan
+  `50-Evidence/ai-agent-lab-plan-2026-09-11.json` and Markdown surface.
+  The five sources are official Microsoft, Anthropic, OpenAI, Model Context
+  Protocol and OWASP references. All five remain candidate-only; the graph
+  has 12 mechanism nodes, 22 edges and six collections, and every lab is
+  local, synthetic, credential-free and plan-only.
+- Stage 6 focused receipt: `20260911T150641Z-5c8ade6c` passed
+  `content.ai-agent-research-contract`; no AI-agent card or runtime authority
+  changed. The cumulative smoke receipt after the state/evidence/handoff
+  update is the next checkpoint.
+
 ## Authoring memory and Luna handoff — 2026-09-11
 
 - `50-Evidence/authoring-memory-and-luna-handoff-2026-09-11.md` records the one-question invariant, stable/volatile cleanup, cold-start AI rubric, checkpointed Luna programme and unchanged runtime boundary.

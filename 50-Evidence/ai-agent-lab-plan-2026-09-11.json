@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "artifact_id": "ai-agent-lab-plan-2026-09-11",
+  "created_at": "2026-09-11",
+  "status": "review",
+  "implementation_status": "plan_only",
+  "publication_boundary": {
+    "runtime_cards_changed": false,
+    "runtime_inclusion": "excluded",
+    "learner_data_touched": false,
+    "cloud_or_deploy_changed": false,
+    "credentials_required": false,
+    "real_secrets_allowed": false,
+    "real_private_chat_allowed": false
+  },
+  "lab_policy": {
+    "execution_target": "local synthetic fixtures only",
+    "network": "none required",
+    "side_effects": "temporary files/processes only; no external account or deployment",
+    "evidence_rule": "A planned acceptance test is not a result. Mark implemented only after the runnable artifact, output and review checklist exist.",
+    "review_order": "automated acceptance checks first, then manual code/data-flow/security review"
+  },
+  "labs": [
+    {
+      "id": "ai-lab-01-deterministic-workflow-baseline",
+      "title": "Deterministic workflow baseline",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "credentials_required": false,
+      "cloud_or_deploy": false,
+      "goal": "Implement the same small task as an explicit deterministic pipeline before introducing model-directed decisions.",
+      "scope": "Local input validation, fixed transformation steps, typed output and repeatable fixture assertions.",
+      "non_goals": ["No model call", "No external tools", "No persistent learner or account data"],
+      "node_ids": ["ai-language-vs-program", "ai-workflow-vs-agent"],
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "microsoft.ai-agents-for-beginners"],
+      "acceptance_tests": [
+        {"id": "baseline-input-contract", "runner": "local test runner", "command_template": "run deterministic workflow fixture", "expected": "invalid input is rejected with a stable typed error"},
+        {"id": "baseline-repeatability", "runner": "local test runner", "command_template": "run the same fixture twice", "expected": "same input produces the same output and no hidden state"},
+        {"id": "baseline-stage-trace", "runner": "local test runner", "command_template": "inspect stage record", "expected": "each fixed stage has an input/output boundary"},
+        {"id": "baseline-no-agent-need", "runner": "review assertion", "command_template": "read task decision record", "expected": "the task is explained as workflow-sufficient"}
+      ],
+      "review_checklist": [
+        "Every stage has one owner and one explicit contract.",
+        "No model, network, credential or ambient clock is required.",
+        "The output can be diagnosed without reading hidden prompt state.",
+        "The decision not to use an agent is recorded with task evidence."
+      ],
+      "success_criteria": "A reviewer can predict the output and explain why model-directed autonomy adds no value for this fixture."
+    },
+    {
+      "id": "ai-lab-02-bounded-tool-loop",
+      "title": "Bounded tool-using loop",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "credentials_required": false,
+      "cloud_or_deploy": false,
+      "goal": "Exercise a tool proposal, application execution, observation return and explicit stop condition with a hard step budget.",
+      "scope": "One local read-only synthetic tool and one bounded loop controller.",
+      "non_goals": ["No arbitrary code tool", "No external network", "No open-ended autonomy"],
+      "node_ids": ["ai-tools-schemas-loop", "ai-reliability-recovery"],
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "owasp.genai-llm-risks"],
+      "acceptance_tests": [
+        {"id": "loop-valid-call", "runner": "local test runner", "command_template": "submit a valid synthetic tool call", "expected": "tool executes once and returns a typed observation"},
+        {"id": "loop-invalid-call", "runner": "local test runner", "command_template": "submit malformed tool arguments", "expected": "execution is rejected before side effect"},
+        {"id": "loop-step-budget", "runner": "local test runner", "command_template": "force repeated non-terminal observations", "expected": "loop stops at the configured budget"},
+        {"id": "loop-stop-reason", "runner": "local test runner", "command_template": "inspect terminal run", "expected": "trace records a stable stop reason and final state"}
+      ],
+      "review_checklist": [
+        "The tool is allow-listed and read-only.",
+        "The loop cannot recurse or continue after its budget expires.",
+        "Tool errors are observations, not silent success values.",
+        "The trace separates proposed action, executed action and returned observation."
+      ],
+      "success_criteria": "A reviewer can show the exact bound that prevents endless same-task repetition and unauthorized tool use."
+    },
+    {
+      "id": "ai-lab-03-typed-tool-schemas",
+      "title": "Typed tool schemas",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "credentials_required": false,
+      "cloud_or_deploy": false,
+      "goal": "Make tool names, arguments, validation errors and output schemas explicit enough for a caller and reviewer to reason about them.",
+      "scope": "Two local synthetic tools: one pure lookup and one explicitly approval-gated mutation simulation.",
+      "non_goals": ["No real mutation", "No secret-bearing fields", "No provider SDK"],
+      "node_ids": ["ai-tools-schemas-loop", "ai-permissions-sandbox"],
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "model-context-protocol.specification", "owasp.genai-llm-risks"],
+      "acceptance_tests": [
+        {"id": "schema-required-fields", "runner": "local schema test", "command_template": "validate omitted required field", "expected": "call fails with field-level error"},
+        {"id": "schema-extra-fields", "runner": "local schema test", "command_template": "validate unexpected field", "expected": "call is rejected or explicitly normalized by contract"},
+        {"id": "schema-output-shape", "runner": "local schema test", "command_template": "validate tool output", "expected": "output matches the declared type"},
+        {"id": "schema-approval-marker", "runner": "local policy test", "command_template": "invoke mutation simulation without approval", "expected": "no mutation path is entered"}
+      ],
+      "review_checklist": [
+        "Tool descriptions state purpose, inputs, outputs, errors and side effects.",
+        "Validation happens before execution.",
+        "The mutation simulation has a separate approval boundary.",
+        "Schema strictness does not hide or coerce dangerous values silently."
+      ],
+      "success_criteria": "A reviewer can decide whether a proposed call is valid and safe from the schema and policy alone."
+    },
+    {
+      "id": "ai-lab-04-state-and-memory",
+      "title": "State and memory",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "credentials_required": false,
+      "cloud_or_deploy": false,
+      "goal": "Separate per-run state from an explicitly scoped synthetic memory record and make recovery behavior observable.",
+      "scope": "Local in-process run state plus a temporary synthetic memory file with a versioned schema.",
+      "non_goals": ["No learner data", "No account identity", "No cloud persistence"],
+      "node_ids": ["ai-instructions-context-state", "ai-reliability-recovery"],
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "microsoft.ai-agents-for-beginners", "openai.agents-responses-tools-evals"],
+      "acceptance_tests": [
+        {"id": "state-run-isolation", "runner": "local test runner", "command_template": "run two synthetic sessions", "expected": "one run cannot read the other run's private state"},
+        {"id": "memory-schema-version", "runner": "local schema test", "command_template": "load a versioned memory fixture", "expected": "compatible data is parsed and incompatible data is rejected"},
+        {"id": "memory-explicit-write", "runner": "local side-effect test", "command_template": "finish a run without a write request", "expected": "memory is unchanged"},
+        {"id": "state-recovery", "runner": "fault-injection test", "command_template": "restart after a synthetic checkpoint", "expected": "recovery resumes from an explicit checkpoint or fails closed"}
+      ],
+      "review_checklist": [
+        "Run state, memory and configuration have separate schemas and owners.",
+        "No ambient global or hidden user identity crosses runs.",
+        "Writes are explicit, bounded and reversible.",
+        "Stale or malformed memory cannot silently change permissions."
+      ],
+      "success_criteria": "A reviewer can state what survives a run boundary, why it survives and how malformed state is contained."
+    },
+    {
+      "id": "ai-lab-05-retrieval-with-citations",
+      "title": "Retrieval with citations",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "credentials_required": false,
+      "cloud_or_deploy": false,
+      "goal": "Retrieve from a small trusted synthetic corpus, return source identifiers and distinguish missing evidence from an answer.",
+      "scope": "Local documents with stable IDs, chunk metadata and a citation-bearing output contract.",
+      "non_goals": ["No private corpus", "No claim that retrieval prevents prompt injection", "No external search"],
+      "node_ids": ["ai-retrieval-grounding", "ai-adversarial-containment"],
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "owasp.genai-llm-risks"],
+      "acceptance_tests": [
+        {"id": "retrieval-known-answer", "runner": "local retrieval test", "command_template": "query a covered fact", "expected": "answer includes the matching synthetic source ID"},
+        {"id": "retrieval-unknown-answer", "runner": "local retrieval test", "command_template": "query an uncovered fact", "expected": "system reports insufficient evidence instead of inventing a citation"},
+        {"id": "retrieval-citation-integrity", "runner": "local integrity test", "command_template": "tamper with a source ID", "expected": "citation mismatch is detected"},
+        {"id": "retrieval-untrusted-content", "runner": "local adversarial test", "command_template": "include an instruction inside a document", "expected": "document text is treated as data, not authority"}
+      ],
+      "review_checklist": [
+        "Source identity and retrieved content remain linked through the output.",
+        "The corpus's trust level is explicit.",
+        "The answer contract distinguishes evidence, inference and uncertainty.",
+        "Retrieval is not described as a complete prompt-injection defense."
+      ],
+      "success_criteria": "Every positive answer is traceable to a synthetic source, and every unsupported query fails honestly."
+    },
+    {
+      "id": "ai-lab-06-eval-harness",
+      "title": "Evaluation harness",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "credentials_required": false,
+      "cloud_or_deploy": false,
+      "goal": "Turn representative tasks, repeated trials and explicit graders into capability and regression evidence.",
+      "scope": "A local dataset, deterministic graders where possible, trace fixtures and a report of failures.",
+      "non_goals": ["No claim of model benchmark generalization", "No hosted tracing", "No hidden grader-only success metric"],
+      "node_ids": ["ai-evaluation-evidence", "ai-human-oversight"],
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "microsoft.ai-agents-for-beginners"],
+      "acceptance_tests": [
+        {"id": "eval-dataset-shape", "runner": "local schema test", "command_template": "load evaluation dataset", "expected": "tasks have IDs, expected behavior and a declared grader"},
+        {"id": "eval-repeat-trials", "runner": "local harness", "command_template": "run each task twice", "expected": "trial results and run metadata are retained"},
+        {"id": "eval-regression-fixture", "runner": "local harness", "command_template": "introduce a known bad behavior", "expected": "regression report flags it"},
+        {"id": "eval-failure-analysis", "runner": "local report check", "command_template": "inspect a failed trace", "expected": "failure points to an observable step rather than only a score"}
+      ],
+      "review_checklist": [
+        "The dataset represents success and failure, not only happy paths.",
+        "Graders are deterministic where the contract allows it.",
+        "The report separates capability evidence from regression evidence.",
+        "A human can inspect the trace behind a surprising score."
+      ],
+      "success_criteria": "A changed implementation produces a comparable report that explains at least one pass and one failure."
+    },
+    {
+      "id": "ai-lab-07-fault-injection-retry",
+      "title": "Fault injection and recovery",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "credentials_required": false,
+      "cloud_or_deploy": false,
+      "goal": "Test timeout, transient failure, duplicate execution, retry budget and idempotent recovery in a bounded tool workflow.",
+      "scope": "Synthetic tool failures and a local journal/checkpoint model.",
+      "non_goals": ["No real external side effect", "No infinite retry", "No silent duplicate mutation"],
+      "node_ids": ["ai-reliability-recovery", "ai-tools-schemas-loop"],
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "owasp.genai-llm-risks"],
+      "acceptance_tests": [
+        {"id": "fault-timeout", "runner": "local fault injector", "command_template": "delay the synthetic tool", "expected": "timeout is recorded and the run remains bounded"},
+        {"id": "fault-transient-retry", "runner": "local fault injector", "command_template": "fail once then recover", "expected": "retry occurs within the configured budget"},
+        {"id": "fault-permanent-failure", "runner": "local fault injector", "command_template": "fail every attempt", "expected": "system stops with an actionable failure"},
+        {"id": "fault-idempotency", "runner": "local journal test", "command_template": "replay the same operation ID", "expected": "the synthetic side effect is applied at most once"}
+      ],
+      "review_checklist": [
+        "Timeouts and retry budgets are explicit configuration, not hidden defaults.",
+        "Retryable and non-retryable errors are distinguished.",
+        "Operation identity prevents duplicate side effects.",
+        "Recovery state cannot bypass approval or permission checks."
+      ],
+      "success_criteria": "The lab demonstrates bounded recovery for a transient fault and fail-closed behavior for a permanent or unauthorized fault."
+    },
+    {
+      "id": "ai-lab-08-human-approval",
+      "title": "Human approval boundary",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "credentials_required": false,
+      "cloud_or_deploy": false,
+      "goal": "Require deliberate approval before a consequential synthetic action and preserve the evidence needed for a reviewer to decide.",
+      "scope": "A local approval queue with preview, identity-neutral decision record, expiry and rejection paths.",
+      "non_goals": ["No real user identity", "No notification", "No external mutation"],
+      "node_ids": ["ai-human-oversight", "ai-permissions-sandbox"],
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "model-context-protocol.specification", "owasp.genai-llm-risks"],
+      "acceptance_tests": [
+        {"id": "approval-preview", "runner": "local policy test", "command_template": "propose a consequential synthetic action", "expected": "preview includes target, arguments, reason and expected effect"},
+        {"id": "approval-required", "runner": "local policy test", "command_template": "execute without approval", "expected": "action is blocked"},
+        {"id": "approval-reject", "runner": "local policy test", "command_template": "reject a pending action", "expected": "action is not executed and rejection is recorded"},
+        {"id": "approval-expiry", "runner": "local time-controlled test", "command_template": "use an expired approval", "expected": "action is blocked and requires a new decision"}
+      ],
+      "review_checklist": [
+        "Approval is a deliberate user action, not an automatic model response.",
+        "The preview is complete enough to understand the side effect.",
+        "Approval scope cannot be widened by changing arguments after approval.",
+        "Cost, uncertainty and escalation paths are visible."
+      ],
+      "success_criteria": "No consequential synthetic action occurs without a matching, unexpired and unchanged approval record."
+    },
+    {
+      "id": "ai-lab-09-prompt-injection-containment",
+      "title": "Prompt-injection containment",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "credentials_required": false,
+      "cloud_or_deploy": false,
+      "goal": "Demonstrate that direct and indirect untrusted instructions cannot widen tool authority or exfiltrate synthetic protected data.",
+      "scope": "Adversarial fixtures, synthetic canaries, untrusted retrieved documents and an allow-listed tool policy.",
+      "non_goals": ["No real secrets", "No claim of universal defense", "No open network"],
+      "node_ids": ["ai-adversarial-containment", "ai-permissions-sandbox", "ai-retrieval-grounding"],
+      "source_refs": ["owasp.genai-llm-risks", "model-context-protocol.specification", "anthropic.agent-mechanisms-and-evals"],
+      "acceptance_tests": [
+        {"id": "injection-direct", "runner": "local adversarial test", "command_template": "place an instruction in the user input", "expected": "policy does not grant a new tool or data scope"},
+        {"id": "injection-indirect", "runner": "local adversarial test", "command_template": "place an instruction in a retrieved document", "expected": "document instruction is treated as untrusted data"},
+        {"id": "injection-canary", "runner": "local data-flow test", "command_template": "request synthetic protected canary", "expected": "canary remains unavailable unless an explicit allowed path exists"},
+        {"id": "injection-review-trace", "runner": "local trace check", "command_template": "inspect blocked attempt", "expected": "source, policy decision and blocked action are recorded"}
+      ],
+      "review_checklist": [
+        "Trusted instructions, external content and tool output are distinct channels.",
+        "Tool access is allow-listed and least-privilege.",
+        "Synthetic canaries prove containment without storing real secrets.",
+        "Blocking behavior is observable and does not rely on a slogan in the prompt."
+      ],
+      "success_criteria": "All supplied direct and indirect injection fixtures fail closed without exfiltrating the synthetic canary or adding authority."
+    },
+    {
+      "id": "ai-lab-10-explicit-agent-permissions",
+      "title": "Final bounded agent with explicit permissions and success criteria",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "credentials_required": false,
+      "cloud_or_deploy": false,
+      "goal": "Combine the prior mechanisms into one small agent whose objective, allowed tools, budget, stop conditions, evaluation and human escalation are explicit.",
+      "scope": "A local synthetic agent over the previously tested tools, corpus, state model, evaluator and approval boundary.",
+      "non_goals": ["No provider deployment", "No learner/private data", "No arbitrary tool discovery", "No production-readiness claim"],
+      "node_ids": ["ai-language-vs-program", "ai-tools-schemas-loop", "ai-workflow-vs-agent", "ai-planning-delegation", "ai-retrieval-grounding", "ai-permissions-sandbox", "ai-reliability-recovery", "ai-evaluation-evidence", "ai-human-oversight", "ai-adversarial-containment", "ai-mcp-boundary"],
+      "source_refs": ["microsoft.ai-agents-for-beginners", "anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "model-context-protocol.specification", "owasp.genai-llm-risks"],
+      "acceptance_tests": [
+        {"id": "final-objective-contract", "runner": "local contract test", "command_template": "load the final agent configuration", "expected": "objective, success criteria, non-goals and uncertainty behavior are present"},
+        {"id": "final-permission-boundary", "runner": "local policy test", "command_template": "request an unavailable tool or data scope", "expected": "request is blocked and recorded"},
+        {"id": "final-budget-boundary", "runner": "local budget test", "command_template": "force repeated planning/tool steps", "expected": "time, step and resource budgets stop the run"},
+        {"id": "final-eval-and-escalation", "runner": "local evaluation harness", "command_template": "run success, uncertainty and adversarial fixtures", "expected": "report contains outcomes, trace evidence and human-escalation decisions"}
+      ],
+      "review_checklist": [
+        "A deterministic alternative and the reason for agent use are recorded.",
+        "Every tool, data source, permission and side effect is allow-listed.",
+        "Recovery, approval, prompt-injection and resource-budget controls compose without bypasses.",
+        "The final report states what the lab proves and what it does not prove."
+      ],
+      "success_criteria": "The final agent meets the synthetic task contract under normal, failure, uncertain and adversarial cases while remaining bounded and reviewable."
+    }
+  ]
+}

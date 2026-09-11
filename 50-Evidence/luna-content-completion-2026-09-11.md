@@ -214,9 +214,51 @@ unit assertion.
 - Cumulative smoke receipt `20260911T144840Z-8dd6a4db` passes all 21 enabled
   gates, including the production-preview browser contract.
 
+## Stage 6 — AI-agent source comparison and review graph
+
+### Changes
+
+- Added `50-Evidence/ai-agent-source-comparison-2026-09-11.json` and its
+  human-readable adoption summary. It compares the required official
+  Microsoft, Anthropic, OpenAI, Model Context Protocol and OWASP sources by
+  goals, prerequisites, mechanism model, labs, evaluation, safety, freshness,
+  reuse boundary and Twogether adoption boundary. OpenAI observations are
+  restricted to official OpenAI documentation domains.
+- Added the candidate-only resource review
+  `content/reviews/ai-agent-resource-adoption-review-2026-09-11.json` and its
+  Markdown surface. All five candidates remain `candidate_not_adopted`;
+  `10-Resources/RESOURCE_ADOPTIONS.json` is unchanged and no framework,
+  provider, credential or live service was added.
+- Added the review-stage
+  `content/reviews/ai-agent-curriculum-graph-v1-2026-09-11.json` and its
+  Markdown surface. It contains 12 mechanism nodes, 22 explicitly reasoned
+  edges (12 prerequisites and 10 secondary/application relations) and six
+  variable-size review collections. It attaches to the existing common-system
+  learning lens without claiming a false universal material root.
+- Added `50-Evidence/ai-agent-lab-plan-2026-09-11.json` and its Markdown
+  surface. Ten local synthetic labs cover the deterministic baseline, bounded
+  loop, schemas, state/memory, retrieval/citations, evaluation, recovery,
+  Human approval, injection containment and explicit final permissions. All
+  remain plan-only, credential-free and excluded from runtime.
+- Added `tools/check_ai_agent_stage6.py` and required smoke gate
+  `content.ai-agent-research-contract`. It protects official-source domains,
+  candidate-only adoption, node/edge consistency, DAG acyclicity, collection
+  partition, lab boundaries and secret hygiene.
+
+### Verification
+
+- Final focused receipt `20260911T150641Z-5c8ade6c` passes
+  `content.ai-agent-research-contract`: five official sources, 12 review
+  nodes, 22 edges, six collections, ten plan-only labs and zero new
+  adoptions.
+- Runtime cards, runtime nodes/collections, UI, learner data, source packets,
+  approval manifests, cloud settings and deployment were not changed.
+- AI-agent cards remain unpublished until resource decisions, lab evidence and
+  a later learner-content review are complete.
+
 ## Next checkpoint
 
-Run Stage 6: research and plan the AI-agent branch through official
-Microsoft, Anthropic, OpenAI, Model Context Protocol and OWASP sources using
-the repository resource-adoption process. Keep the Web plan separate from
-published cards and keep the English matrix and item-review queue intact.
+Run Stage 7: final graph validation, cumulative smoke, regression suite,
+production build, evidence refresh and final handoff. Keep all AI-agent
+artifacts review-only and keep the Web plan separate from published cards and
+the English matrix and item-review queue intact.

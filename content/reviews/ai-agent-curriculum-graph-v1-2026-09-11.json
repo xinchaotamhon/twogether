@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "artifact_id": "ai-agent-curriculum-graph-v1-2026-09-11",
+  "created_at": "2026-09-11",
+  "status": "review",
+  "published": false,
+  "runtime_inclusion": "excluded_until_owner_review_and_approval",
+  "card_generation_status": "not_started",
+  "publication_boundary": {
+    "runtime_cards_changed": false,
+    "ai_agent_cards_published": false,
+    "runtime_nodes_changed": false,
+    "runtime_collections_changed": false,
+    "learner_data_touched": false,
+    "cloud_or_deploy_changed": false,
+    "new_lexemes_created": false,
+    "source_packets_mutated": false,
+    "approval_manifests_mutated": false
+  },
+  "shared_principle_placement": {
+    "existing_root_id": "twogether-common-system",
+    "root_relation": "shared_learning_lens",
+    "statement": "The AI-agent branch attaches to reusable system-modeling lenses; it does not claim that every field has one material cause or that AI is a prerequisite of English or Web Systems.",
+    "anchor_relations": [
+      {"from": "twogether-common-representation", "to": "ai-instructions-context-state", "type": "applies_to", "is_learning_dependency": false, "reason": "Instructions and context are representations that carry an agent task, not a new universal root."},
+      {"from": "twogether-common-transformation", "to": "ai-tools-schemas-loop", "type": "applies_to", "is_learning_dependency": false, "reason": "The loop transforms a proposed action into an observation through explicit application steps."},
+      {"from": "twogether-common-state", "to": "ai-instructions-context-state", "type": "applies_to", "is_learning_dependency": false, "reason": "State and memory determine what context is available at a run boundary."},
+      {"from": "twogether-common-boundary", "to": "ai-permissions-sandbox", "type": "applies_to", "is_learning_dependency": false, "reason": "Permissions and sandboxing are an application boundary, not decoration on a tool card."},
+      {"from": "twogether-common-constraints", "to": "ai-reliability-recovery", "type": "applies_to", "is_learning_dependency": false, "reason": "Budgets, timeouts and bounded retries make constraints observable."},
+      {"from": "twogether-common-feedback", "to": "ai-evaluation-evidence", "type": "applies_to", "is_learning_dependency": false, "reason": "Traces and evaluation convert outcomes into evidence about the agent model."}
+    ]
+  },
+  "collections": [
+    {
+      "id": "ai-agent-foundations",
+      "title": "AI Agent · nền tảng cơ chế",
+      "status": "review",
+      "runtime_inclusion": "excluded",
+      "owner_node_ids": ["ai-language-vs-program", "ai-instructions-context-state"]
+    },
+    {
+      "id": "ai-agent-loop-and-choice",
+      "title": "AI Agent · loop và lựa chọn workflow",
+      "status": "review",
+      "runtime_inclusion": "excluded",
+      "owner_node_ids": ["ai-tools-schemas-loop", "ai-workflow-vs-agent"]
+    },
+    {
+      "id": "ai-agent-planning-and-grounding",
+      "title": "AI Agent · planning và grounding",
+      "status": "review",
+      "runtime_inclusion": "excluded",
+      "owner_node_ids": ["ai-planning-delegation", "ai-retrieval-grounding"]
+    },
+    {
+      "id": "ai-agent-safety-boundaries",
+      "title": "AI Agent · an toàn và quyền hạn",
+      "status": "review",
+      "runtime_inclusion": "excluded",
+      "owner_node_ids": ["ai-permissions-sandbox", "ai-human-oversight", "ai-adversarial-containment"]
+    },
+    {
+      "id": "ai-agent-reliability-and-evaluation",
+      "title": "AI Agent · recovery và bằng chứng",
+      "status": "review",
+      "runtime_inclusion": "excluded",
+      "owner_node_ids": ["ai-reliability-recovery", "ai-evaluation-evidence"]
+    },
+    {
+      "id": "ai-agent-interoperability-leaf",
+      "title": "AI Agent · interoperability leaf",
+      "status": "review",
+      "runtime_inclusion": "excluded",
+      "owner_node_ids": ["ai-mcp-boundary"]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ai-language-vs-program",
+      "title": "Mô hình sinh ngôn ngữ và chương trình xác định",
+      "placement": "trunk",
+      "status": "review",
+      "published": false,
+      "runtime_inclusion": "excluded",
+      "purpose": "Phân biệt phần dự đoán/sinh ngôn ngữ với phần code có quy tắc, để biết chỗ nào cần kiểm tra và khi nào agent không cần thiết.",
+      "predict_or_do": ["Dự đoán phần nào của task có thể lặp lại xác định.", "Chọn workflow cố định trước khi thêm model-directed flexibility.", "Giải thích vì sao một task không cần agent."],
+      "primary_prerequisite_node_ids": ["twogether-common-system"],
+      "secondary_relations": [
+        {"node_id": "twogether-common-transformation", "relation": "applies_to", "reason": "Model output và code đều là các bước biến đổi nhưng có tính xác định khác nhau."}
+      ],
+      "why_primary_prerequisite": "Mô hình hệ thống chung cung cấp input/state/transformation/output/feedback để đặt sự khác nhau giữa model và chương trình vào một quan sát có thể kiểm chứng.",
+      "collection_id": "ai-agent-foundations",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "microsoft.ai-agents-for-beginners", "openai.agents-responses-tools-evals"]
+    },
+    {
+      "id": "ai-instructions-context-state",
+      "title": "Instructions, context, state và memory",
+      "placement": "trunk",
+      "status": "review",
+      "published": false,
+      "runtime_inclusion": "excluded",
+      "purpose": "Theo dấu thông tin nào được đưa vào một run, state nào chỉ sống trong run, và memory nào được giữ có chủ đích.",
+      "predict_or_do": ["Dự đoán một run có thể biết gì từ instructions/context.", "Tách run state khỏi memory và dữ liệu cấu hình.", "Thiết kế boundary cho memory có version, scope và quyền đọc/ghi rõ."],
+      "primary_prerequisite_node_ids": ["ai-language-vs-program"],
+      "secondary_relations": [
+        {"node_id": "twogether-common-representation", "relation": "applies_to", "reason": "Instructions, context và memory là các representation mang thông tin task."},
+        {"node_id": "twogether-common-state", "relation": "applies_to", "reason": "Memory là state có thời gian sống và identity riêng."}
+      ],
+      "why_primary_prerequisite": "Chỉ khi tách model khỏi chương trình, người học mới biết phần context/state nào do application sở hữu và không gán mọi hành vi cho model.",
+      "collection_id": "ai-agent-foundations",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "microsoft.ai-agents-for-beginners", "openai.agents-responses-tools-evals", "model-context-protocol.specification"]
+    },
+    {
+      "id": "ai-tools-schemas-loop",
+      "title": "Tools, schemas, observations và agent loop",
+      "placement": "trunk",
+      "status": "review",
+      "published": false,
+      "runtime_inclusion": "excluded",
+      "purpose": "Mô hình hóa vòng lặp đề xuất tool → application kiểm tra/thực thi → trả observation → tiếp tục hoặc dừng.",
+      "predict_or_do": ["Dự đoán tool call hợp lệ và observation tiếp theo.", "Viết schema để validation xảy ra trước side effect.", "Đặt stop reason, step budget và error path có thể đọc được."],
+      "primary_prerequisite_node_ids": ["ai-instructions-context-state"],
+      "secondary_relations": [
+        {"node_id": "twogether-common-boundary", "relation": "applies_to", "reason": "Tool call là một contract giữa model và application."},
+        {"node_id": "twogether-common-transformation", "relation": "applies_to", "reason": "Application biến call thành observation thay vì để model tự giả định kết quả."}
+      ],
+      "why_primary_prerequisite": "Không thể đánh giá loop nếu chưa biết run đang mang context/state nào và phần nào thuộc application.",
+      "collection_id": "ai-agent-loop-and-choice",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "model-context-protocol.specification", "owasp.genai-llm-risks"]
+    },
+    {
+      "id": "ai-workflow-vs-agent",
+      "title": "Workflow, agent và khi nào không dùng agent",
+      "placement": "branch",
+      "status": "review",
+      "published": false,
+      "runtime_inclusion": "excluded",
+      "purpose": "Chọn mức tự chủ vừa đủ: code path cố định, workflow có bước model, agent loop hoặc không dùng agent.",
+      "predict_or_do": ["Phân loại task theo mức flexibility cần thiết.", "Ước lượng trade-off cost, latency, determinism và compounding errors.", "Từ chối agent hóa một task đã đủ rõ với workflow xác định."],
+      "primary_prerequisite_node_ids": ["ai-tools-schemas-loop"],
+      "secondary_relations": [
+        {"node_id": "ai-language-vs-program", "relation": "supports", "reason": "Lựa chọn phụ thuộc phần nào thật sự cần dự đoán thay vì code."},
+        {"node_id": "twogether-common-constraints", "relation": "applies_to", "reason": "Cost, latency và độ phức tạp là ràng buộc quyết định mức tự chủ."}
+      ],
+      "why_primary_prerequisite": "Cần thấy loop và side effects trước khi quyết định có nên trao quyền điều hướng loop cho model hay giữ workflow cố định.",
+      "collection_id": "ai-agent-loop-and-choice",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "microsoft.ai-agents-for-beginners", "openai.agents-responses-tools-evals"]
+    },
+    {
+      "id": "ai-planning-delegation",
+      "title": "Planning, decomposition, delegation và multi-agent coordination",
+      "placement": "branch",
+      "status": "review",
+      "published": false,
+      "runtime_inclusion": "excluded",
+      "purpose": "Tách task thành phần có tiêu chí hoàn thành, phân công có giới hạn và biết khi nào phối hợp nhiều agent làm tăng chi phí mà không tăng bằng chứng.",
+      "predict_or_do": ["Chia task thành subtask độc lập với input/output rõ.", "Giới hạn depth, concurrency và handoff.", "So sánh một agent với workflow hoặc multi-agent bằng kết quả và chi phí quan sát được."],
+      "primary_prerequisite_node_ids": ["ai-workflow-vs-agent"],
+      "secondary_relations": [
+        {"node_id": "ai-tools-schemas-loop", "relation": "supports", "reason": "Mỗi delegated subtask vẫn phải dùng tool/observation contract của loop."},
+        {"node_id": "twogether-common-constraints", "relation": "applies_to", "reason": "Delegation nhân context, latency và failure surface nên phải có budget."}
+      ],
+      "why_primary_prerequisite": "Nếu chưa biết khi nào agent không cần, người học dễ biến decomposition thành complexity mặc định; workflow/agent choice đặt boundary cho planning.",
+      "collection_id": "ai-agent-planning-and-grounding",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "microsoft.ai-agents-for-beginners"]
+    },
+    {
+      "id": "ai-retrieval-grounding",
+      "title": "Retrieval và grounding",
+      "placement": "branch",
+      "status": "review",
+      "published": false,
+      "runtime_inclusion": "excluded",
+      "purpose": "Nối câu trả lời với evidence có identity, citation và mức tin cậy rõ; phân biệt retrieved data với instruction có quyền.",
+      "predict_or_do": ["Dự đoán query nào có evidence và query nào phải trả insufficient evidence.", "Truy nguồn từ output về document/chunk identity.", "Nêu rõ retrieval không tự giải quyết prompt injection."],
+      "primary_prerequisite_node_ids": ["ai-instructions-context-state"],
+      "secondary_relations": [
+        {"node_id": "ai-tools-schemas-loop", "relation": "supports", "reason": "Retrieval là một tool/data boundary trả observation cho loop."},
+        {"node_id": "twogether-common-feedback", "relation": "applies_to", "reason": "Citation là feedback/evidence để kiểm tra mô hình không bịa."}
+      ],
+      "why_primary_prerequisite": "Người học cần biết context và state trước để không nhầm dữ liệu được đưa vào run với knowledge có thẩm quyền.",
+      "collection_id": "ai-agent-planning-and-grounding",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "owasp.genai-llm-risks"]
+    },
+    {
+      "id": "ai-permissions-sandbox",
+      "title": "Permissions, sandboxing, secrets và least privilege",
+      "placement": "trunk",
+      "status": "review",
+      "published": false,
+      "runtime_inclusion": "excluded",
+      "purpose": "Đặt giới hạn authority độc lập với prompt: tool nào được gọi, data nào được đọc, side effect nào cần approval và execution nào bị sandbox.",
+      "predict_or_do": ["Dự đoán một call có vượt authority không.", "Thiết kế allow-list, secret boundary, sandbox và approval point.", "Giảm blast radius khi model hoặc external content sai."],
+      "primary_prerequisite_node_ids": ["ai-tools-schemas-loop"],
+      "secondary_relations": [
+        {"node_id": "twogether-common-boundary", "relation": "applies_to", "reason": "Quyền hạn là contract bảo vệ ranh giới giữa agent và tài nguyên."},
+        {"node_id": "ai-retrieval-grounding", "relation": "supports", "reason": "Nguồn retrieved có thể chứa dữ liệu không tin cậy nên cần authority độc lập."}
+      ],
+      "why_primary_prerequisite": "Permission chỉ có nghĩa khi tool loop đã tách proposed call khỏi application execution và side effect.",
+      "collection_id": "ai-agent-safety-boundaries",
+      "source_refs": ["owasp.genai-llm-risks", "model-context-protocol.specification", "anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"]
+    },
+    {
+      "id": "ai-reliability-recovery",
+      "title": "Retries, timeouts, idempotency, state recovery và bounded loops",
+      "placement": "branch",
+      "status": "review",
+      "published": false,
+      "runtime_inclusion": "excluded",
+      "purpose": "Khi tool hoặc model lỗi, hệ thống phải dừng, retry hoặc khôi phục theo policy có giới hạn mà không tạo duplicate side effect.",
+      "predict_or_do": ["Phân loại lỗi retryable và permanent.", "Đặt timeout, retry budget, operation identity và checkpoint.", "Dự đoán trạng thái sau restart hoặc duplicate request."],
+      "primary_prerequisite_node_ids": ["ai-tools-schemas-loop"],
+      "secondary_relations": [
+        {"node_id": "ai-instructions-context-state", "relation": "supports", "reason": "Recovery cần biết state nào được checkpoint và state nào phải tạo lại."},
+        {"node_id": "twogether-common-constraints", "relation": "applies_to", "reason": "Retry và resource budgets là constraints có thể đo."}
+      ],
+      "why_primary_prerequisite": "Retry semantics chỉ kiểm chứng được khi execution, observation và error đã là những phần riêng của loop.",
+      "collection_id": "ai-agent-reliability-and-evaluation",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "owasp.genai-llm-risks"]
+    },
+    {
+      "id": "ai-evaluation-evidence",
+      "title": "Tracing, evaluation, test sets và failure analysis",
+      "placement": "trunk",
+      "status": "review",
+      "published": false,
+      "runtime_inclusion": "excluded",
+      "purpose": "Biến một run agent thành evidence có thể lặp lại: trace, task, trial, grader, outcome, regression và phân tích failure.",
+      "predict_or_do": ["Thiết kế test set gồm happy path, failure và adversarial case.", "Đọc trace để tìm bước sai thay vì chỉ nhìn score.", "Tách capability evidence khỏi regression evidence."],
+      "primary_prerequisite_node_ids": ["ai-reliability-recovery"],
+      "secondary_relations": [
+        {"node_id": "twogether-common-feedback", "relation": "applies_to", "reason": "Evaluation là feedback có cấu trúc về mô hình và implementation."},
+        {"node_id": "ai-human-oversight", "relation": "supports", "reason": "Con người cần trace và uncertainty để phê duyệt quyết định."}
+      ],
+      "why_primary_prerequisite": "Một evaluator đáng tin phải quan sát được failure, retry và recovery của loop; nếu chưa có bounded behavior thì score không giải thích được.",
+      "collection_id": "ai-agent-reliability-and-evaluation",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "microsoft.ai-agents-for-beginners"]
+    },
+    {
+      "id": "ai-human-oversight",
+      "title": "Human approval, uncertainty, escalation, cost và latency",
+      "placement": "branch",
+      "status": "review",
+      "published": false,
+      "runtime_inclusion": "excluded",
+      "purpose": "Giữ quyết định consequential dưới quyền con người với preview đủ thông tin, expiry, escalation và giới hạn chi phí/thời gian.",
+      "predict_or_do": ["Xác định action nào cần approval.", "Thiết kế preview, approve/reject/expire và escalation path.", "Cân bằng uncertainty, cost, latency với mức assurance cần có."],
+      "primary_prerequisite_node_ids": ["ai-permissions-sandbox"],
+      "secondary_relations": [
+        {"node_id": "ai-evaluation-evidence", "relation": "supports", "reason": "Approval phải dựa trên trace, expected effect và uncertainty chứ không chỉ nút đồng ý."},
+        {"node_id": "twogether-common-constraints", "relation": "applies_to", "reason": "Cost và latency là constraints cần đưa vào quyết định."}
+      ],
+      "why_primary_prerequisite": "Không thể yêu cầu approval có nghĩa nếu chưa biết authority nào đang được cấp và side effect nào cần chặn.",
+      "collection_id": "ai-agent-safety-boundaries",
+      "source_refs": ["owasp.genai-llm-risks", "model-context-protocol.specification", "openai.agents-responses-tools-evals", "anthropic.agent-mechanisms-and-evals"]
+    },
+    {
+      "id": "ai-adversarial-containment",
+      "title": "Prompt injection, confused deputy/data exfiltration và containment",
+      "placement": "branch",
+      "status": "review",
+      "published": false,
+      "runtime_inclusion": "excluded",
+      "purpose": "Phân biệt instruction đáng tin với external content và ngăn nội dung không tin cậy biến agent thành confused deputy có quyền đọc/gửi dữ liệu.",
+      "predict_or_do": ["Nhận diện direct/indirect prompt injection.", "Dự đoán đường exfiltration và chặn trước khi side effect.", "Viết negative tests, canary tests và audit trace cho hành vi bị chặn."],
+      "primary_prerequisite_node_ids": ["ai-permissions-sandbox"],
+      "secondary_relations": [
+        {"node_id": "ai-retrieval-grounding", "relation": "supports", "reason": "Retrieved documents là một nguồn indirect injection cần cô lập khỏi authority."},
+        {"node_id": "ai-instructions-context-state", "relation": "supports", "reason": "Containment cần biết channel nào là instruction/context/state."}
+      ],
+      "why_primary_prerequisite": "Prompt injection trở thành security impact khi model có tool/data authority; permission boundary phải tồn tại trước để containment có thể fail closed.",
+      "collection_id": "ai-agent-safety-boundaries",
+      "source_refs": ["owasp.genai-llm-risks", "model-context-protocol.specification", "anthropic.agent-mechanisms-and-evals"]
+    },
+    {
+      "id": "ai-mcp-boundary",
+      "title": "MCP là ranh giới interoperability, không phải intelligence",
+      "placement": "application",
+      "status": "review",
+      "published": false,
+      "runtime_inclusion": "excluded",
+      "purpose": "Hiểu host/client/server, capabilities, resources/prompts/tools, JSON-RPC, cancellation và error mà không nhầm protocol reachability với authorization.",
+      "predict_or_do": ["Đọc một message boundary và capability negotiation.", "Thiết kế mock exchange với validation, cancellation và error.", "Kiểm tra consent/authz ở application thay vì giao quyền cho protocol."],
+      "primary_prerequisite_node_ids": ["ai-tools-schemas-loop"],
+      "secondary_relations": [
+        {"node_id": "ai-permissions-sandbox", "relation": "supports", "reason": "MCP transport không được mở rộng quyền hạn của application."},
+        {"node_id": "twogether-common-boundary", "relation": "applies_to", "reason": "MCP là boundary giữa host/client/server với contract riêng."}
+      ],
+      "why_primary_prerequisite": "MCP chỉ dễ hiểu sau khi tool/schema/observation loop đã rõ; nếu học trước, người học dễ coi interoperability là intelligence.",
+      "collection_id": "ai-agent-interoperability-leaf",
+      "source_refs": ["model-context-protocol.specification", "openai.agents-responses-tools-evals", "anthropic.agent-mechanisms-and-evals"]
+    }
+  ],
+  "edges": [
+    {"from": "twogether-common-system", "to": "ai-language-vs-program", "type": "prerequisite", "is_learning_dependency": true, "why": "System modeling supplies the input/state/transformation/output/feedback lens needed to separate deterministic code from model prediction.", "enables": "Classify a task and choose a deterministic baseline."},
+    {"from": "ai-language-vs-program", "to": "ai-instructions-context-state", "type": "prerequisite", "is_learning_dependency": true, "why": "Once model and program roles are separate, context and memory ownership can be assigned to the application or run.", "enables": "Predict what a run can know and what state survives."},
+    {"from": "ai-instructions-context-state", "to": "ai-tools-schemas-loop", "type": "prerequisite", "is_learning_dependency": true, "why": "A tool loop needs an explicit input context and state boundary before it can interpret a proposed call.", "enables": "Validate calls, execute tools and interpret observations."},
+    {"from": "ai-tools-schemas-loop", "to": "ai-workflow-vs-agent", "type": "prerequisite", "is_learning_dependency": true, "why": "The choice between workflow and agent is a choice about who directs the loop and its side effects.", "enables": "Select the simplest sufficient execution pattern."},
+    {"from": "ai-workflow-vs-agent", "to": "ai-planning-delegation", "type": "prerequisite", "is_learning_dependency": true, "why": "Planning and delegation should be added only after the learner can justify why a task needs model-directed flexibility.", "enables": "Bound decomposition, delegation and multi-agent coordination."},
+    {"from": "ai-instructions-context-state", "to": "ai-retrieval-grounding", "type": "prerequisite", "is_learning_dependency": true, "why": "Grounding requires a distinction between retrieved data, instructions and state available to the run.", "enables": "Trace an answer to evidence and report missing evidence."},
+    {"from": "ai-tools-schemas-loop", "to": "ai-permissions-sandbox", "type": "prerequisite", "is_learning_dependency": true, "why": "Permissions must constrain the actual execution boundary of tools, not only the text of a prompt.", "enables": "Allow-list tools/data and block unauthorized side effects."},
+    {"from": "ai-tools-schemas-loop", "to": "ai-reliability-recovery", "type": "prerequisite", "is_learning_dependency": true, "why": "Timeout and retry semantics attach to a concrete call/observation lifecycle.", "enables": "Recover or fail closed without duplicate effects."},
+    {"from": "ai-reliability-recovery", "to": "ai-evaluation-evidence", "type": "prerequisite", "is_learning_dependency": true, "why": "Evaluation must observe bounded failures, retries and recovery rather than only final text.", "enables": "Build repeatable test sets, traces and failure analysis."},
+    {"from": "ai-permissions-sandbox", "to": "ai-human-oversight", "type": "prerequisite", "is_learning_dependency": true, "why": "Human approval has meaning only when the requested authority and side effect are explicit.", "enables": "Preview, approve, reject or escalate consequential actions."},
+    {"from": "ai-permissions-sandbox", "to": "ai-adversarial-containment", "type": "prerequisite", "is_learning_dependency": true, "why": "Prompt injection becomes a confused-deputy risk through the authority already granted to the agent.", "enables": "Contain direct/indirect injection and exfiltration attempts."},
+    {"from": "ai-tools-schemas-loop", "to": "ai-mcp-boundary", "type": "prerequisite", "is_learning_dependency": true, "why": "MCP expresses tool/resource protocol boundaries that are easier to reason about after a local tool loop is understood.", "enables": "Read capability negotiation and keep protocol separate from authorization."},
+    {"from": "ai-tools-schemas-loop", "to": "ai-planning-delegation", "type": "secondary_relation", "is_learning_dependency": false, "why": "Delegated work still composes the same schemas and observation contracts.", "enables": "Review subtask interfaces without duplicating the loop trunk."},
+    {"from": "ai-retrieval-grounding", "to": "ai-adversarial-containment", "type": "secondary_relation", "is_learning_dependency": false, "why": "External documents are a principal indirect-injection surface.", "enables": "Test untrusted content separately from trusted instructions."},
+    {"from": "ai-evaluation-evidence", "to": "ai-human-oversight", "type": "secondary_relation", "is_learning_dependency": false, "why": "Approval decisions need inspectable trace and uncertainty evidence.", "enables": "Make a human decision auditable."},
+    {"from": "ai-permissions-sandbox", "to": "ai-mcp-boundary", "type": "secondary_relation", "is_learning_dependency": false, "why": "Protocol interoperability must not widen application permissions.", "enables": "Place MCP behind the same allow-list and consent boundary."},
+    {"from": "twogether-common-representation", "to": "ai-instructions-context-state", "type": "applies_to", "is_learning_dependency": false, "why": "Context and memory are representations with provenance and scope.", "enables": "Inspect information flow without claiming a new prerequisite."},
+    {"from": "twogether-common-transformation", "to": "ai-tools-schemas-loop", "type": "applies_to", "is_learning_dependency": false, "why": "The application transforms a proposed action into a bounded observation.", "enables": "Compare agent loops with ordinary pipelines."},
+    {"from": "twogether-common-state", "to": "ai-instructions-context-state", "type": "applies_to", "is_learning_dependency": false, "why": "Run state and memory have different lifetimes and identities.", "enables": "Model restart and memory boundaries."},
+    {"from": "twogether-common-boundary", "to": "ai-permissions-sandbox", "type": "applies_to", "is_learning_dependency": false, "why": "Permission is an explicit contract between an agent and a resource.", "enables": "Locate the trust boundary in a lab."},
+    {"from": "twogether-common-constraints", "to": "ai-reliability-recovery", "type": "applies_to", "is_learning_dependency": false, "why": "Budgets and timeouts are measurable constraints on recovery.", "enables": "Make bounded behavior visible."},
+    {"from": "twogether-common-feedback", "to": "ai-evaluation-evidence", "type": "applies_to", "is_learning_dependency": false, "why": "Trace and evaluation are structured feedback about the implementation.", "enables": "Turn failures into revisable evidence."}
+  ],
+  "lab_plan_ref": "50-Evidence/ai-agent-lab-plan-2026-09-11.json",
+  "lab_ids": [
+    "ai-lab-01-deterministic-workflow-baseline",
+    "ai-lab-02-bounded-tool-loop",
+    "ai-lab-03-typed-tool-schemas",
+    "ai-lab-04-state-and-memory",
+    "ai-lab-05-retrieval-with-citations",
+    "ai-lab-06-eval-harness",
+    "ai-lab-07-fault-injection-retry",
+    "ai-lab-08-human-approval",
+    "ai-lab-09-prompt-injection-containment",
+    "ai-lab-10-explicit-agent-permissions"
+  ],
+  "product_leaf_policy": [
+    {"source_ref": "microsoft.ai-agents-for-beginners", "leaf": "Microsoft Agent Framework/Foundry examples", "trunk_dependency": "ai-workflow-vs-agent", "status": "review_only"},
+    {"source_ref": "anthropic.agent-mechanisms-and-evals", "leaf": "Claude tool-use API details", "trunk_dependency": "ai-tools-schemas-loop", "status": "review_only"},
+    {"source_ref": "openai.agents-responses-tools-evals", "leaf": "OpenAI Agents/Responses/tracing/multi-agent details", "trunk_dependency": "ai-evaluation-evidence", "status": "review_only"},
+    {"source_ref": "model-context-protocol.specification", "leaf": "MCP versioned implementation details", "trunk_dependency": "ai-mcp-boundary", "status": "review_only"},
+    {"source_ref": "owasp.genai-llm-risks", "leaf": "Dated OWASP taxonomy mappings", "trunk_dependency": "ai-adversarial-containment", "status": "review_only"}
+  ],
+  "review_questions": [
+    "Which of the 12 mechanism boundaries should become owner-approved cards after the labs produce evidence?",
+    "Which product leaves, if any, are worth maintaining under the zero-cost and no-credential constraint?",
+    "What minimum evidence should be required before a learner-facing AI-agent card is published?"
+  ]
+}

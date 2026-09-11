@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "artifact_id": "ai-agent-source-comparison-2026-09-11",
+  "created_at": "2026-09-11",
+  "status": "research_complete_review_required",
+  "authority_boundary": {
+    "primary_only": true,
+    "required_official_organizations": [
+      "Microsoft",
+      "Anthropic",
+      "OpenAI",
+      "Model Context Protocol",
+      "OWASP"
+    ],
+    "runtime_cards_changed": false,
+    "ai_agent_cards_published": false,
+    "learner_data_touched": false,
+    "cloud_or_deploy_changed": false,
+    "raw_source_packets_mutated": false,
+    "approval_manifests_mutated": false,
+    "new_lexemes_published": false
+  },
+  "method": {
+    "resource_adoption_process": "Each source is recorded as a candidate pointer first. No source is treated as installed, trusted runtime authority or copied curriculum until exact identity, reuse boundary, scoped value, task gate, rollback and evidence are reviewed.",
+    "comparison_dimensions": [
+      "learning_goals",
+      "prerequisites",
+      "conceptual_model",
+      "labs",
+      "evaluation",
+      "safety",
+      "maintenance_freshness",
+      "license_or_reuse_boundary",
+      "Twogether adoption boundary"
+    ],
+    "product_leaf_policy": "Vendor APIs, framework names and version-sensitive features may inform leaf branches only. The proposed trunk is organized by observable mechanisms, contracts, evidence and safety boundaries.",
+    "research_date": "2026-09-11",
+    "source_selection_note": "OpenAI observations were limited to official OpenAI documentation domains under the OpenAI Docs source rule."
+  },
+  "sources": [
+    {
+      "id": "microsoft.ai-agents-for-beginners",
+      "organization": "Microsoft",
+      "title": "AI Agents for Beginners",
+      "source_urls": [
+        "https://github.com/microsoft/ai-agents-for-beginners",
+        "https://github.com/microsoft/ai-agents-for-beginners/blob/main/01-intro-to-ai-agents/README.md",
+        "https://github.com/microsoft/ai-agents-for-beginners/blob/main/CHANGELOG.md",
+        "https://github.com/microsoft/ai-agents-for-beginners/blob/main/LICENSE"
+      ],
+      "official_domain_boundary": ["github.com/microsoft"],
+      "accessed_at": "2026-09-11",
+      "version_or_commit": "main@25b7985f3b2dc37a84f4a7387ccd3c9f0e5b159",
+      "authority": "Official Microsoft course repository and lesson material",
+      "license_or_reuse_boundary": "The repository LICENSE is MIT. This checkpoint records concepts and provenance only; it does not copy lesson text, code or assets into runtime content.",
+      "learning_goals": [
+        "Distinguish an AI agent from ordinary model use and identify when an agent is or is not appropriate.",
+        "Understand the core blocks of an agent and progress through an ordered beginner curriculum.",
+        "Practice agent construction with Microsoft Agent Framework and Microsoft Foundry Agent Service examples."
+      ],
+      "prerequisites": [
+        "Basic programming and Python or TypeScript familiarity.",
+        "Willingness to run local examples; some lessons may require an Azure account or provider setup.",
+        "A security and evaluation boundary before connecting tools or external services."
+      ],
+      "conceptual_model": "A course progression from agent foundations to tools, workflows, memory, multi-agent patterns, protocols, evaluation and safety, with framework examples as demonstrations rather than the stable conceptual trunk.",
+      "labs": [
+        "Lesson-linked code samples and optional smoke-test catalogs.",
+        "Local and Microsoft-hosted agent examples, including current Agent Framework and Foundry surfaces."
+      ],
+      "evaluation": "The current repository includes smoke-test catalogs and lesson-level evaluation/tracing material in its maintained course path; those checks are useful patterns but are not evidence that a Twogether learner has completed the work.",
+      "safety": "The course surface includes responsible-agent and evaluation concerns, but provider examples still need Twogether-specific least-privilege, secret, approval and containment gates.",
+      "maintenance_freshness": "The current snapshot reports 18 lessons and active 2026 changes in its changelog. This is a positive maintenance signal, while Microsoft framework and Azure account requirements make the source a fast-moving product/course leaf.",
+      "strengths": [
+        "Beginner-friendly ordered progression.",
+        "Concrete exercises and explicit smoke-test habits.",
+        "Current Microsoft ecosystem coverage that can inform a future optional leaf."
+      ],
+      "limitations": [
+        "Provider and framework coupling can obscure mechanism-level transfer.",
+        "Azure or external account requirements do not fit a zero-cost, credential-free discovery checkpoint.",
+        "Course completion and smoke tests are not the same as independent code-review competence."
+      ],
+      "twogether_should_adopt": [
+        "An ordered progression from deterministic baseline to bounded agent loop, evaluation and safety.",
+        "Small local labs with explicit acceptance tests and review checklists.",
+        "A product-specific Microsoft leaf only after the mechanism trunk is approved."
+      ],
+      "twogether_should_not_adopt": [
+        "Microsoft Agent Framework or Foundry as the definition of an agent.",
+        "Azure credentials, hosted services or paid/provider setup in the source-discovery pass.",
+        "Lesson wording or code as runtime cards without separate provenance and owner review."
+      ],
+      "resource_candidate_id": "course.microsoft-ai-agents-for-beginners",
+      "evidence_notes": [
+        "The official intro lesson defines learning goals around agent distinction, use/non-use and core blocks.",
+        "The official README and changelog were used for the current lesson-count and maintenance observations.",
+        "The official LICENSE was checked for the repository reuse boundary."
+      ]
+    },
+    {
+      "id": "anthropic.agent-mechanisms-and-evals",
+      "organization": "Anthropic",
+      "title": "Building effective agents, current tool use and evaluation guidance",
+      "source_urls": [
+        "https://www.anthropic.com/engineering/building-effective-agents",
+        "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
+      ],
+      "official_domain_boundary": ["anthropic.com", "platform.claude.com"],
+      "accessed_at": "2026-09-11",
+      "version_or_commit": "Building effective agents published 2024-12-19; Demystifying evals for AI agents published 2026-01-09; tool-use docs current at access date",
+      "authority": "Official Anthropic engineering articles and Claude documentation",
+      "license_or_reuse_boundary": "Official web content is used as source evidence only. No article wording, documentation text, code or assets are copied; applicable site terms and any later reuse review still govern.",
+      "learning_goals": [
+        "Separate predefined workflows from agents that dynamically direct tool use.",
+        "Choose the simplest pattern that satisfies the task and understand cost, latency and compounding-error trade-offs.",
+        "Design tool interfaces with clear names, descriptions, schemas, examples and edge-case behavior.",
+        "Build evaluation around tasks, trials, graders, transcripts, outcomes and a harness."
+      ],
+      "prerequisites": [
+        "A deterministic program/workflow baseline and a clear task objective.",
+        "Basic understanding of model input/output and tool-call boundaries.",
+        "A test environment where tool effects can be bounded and inspected."
+      ],
+      "conceptual_model": "An augmented language model sits inside a workflow or agent loop with retrieval, tools and memory. Complexity should be added only when the task requires model-directed flexibility; tool use is a contract in which the model proposes a structured call and the application executes and returns an observation.",
+      "labs": [
+        "Prompt chaining, routing, parallelization, orchestrator-workers and evaluator-optimizer as distinct workflow exercises.",
+        "A client tool-use loop with structured inputs, execution results and an explicit stop condition.",
+        "Evaluation trials with code, model or human graders and regression/capability splits."
+      ],
+      "evaluation": "The evaluation guidance defines task, trial, grader, transcript, outcome and harness, then compares code/model/human graders and capability versus regression evals. It emphasizes deterministic graders where possible and transcript quality for agent behavior.",
+      "safety": "The material calls out autonomy cost, compounding errors, sandboxing, guardrails, stopping conditions and least-error-prone tool interfaces. It is a design guide, not a substitute for Twogether's threat model or authorization tests.",
+      "maintenance_freshness": "The 2024 article explicitly warns that tooling changes and points readers toward current Managed Agents material. The 2026 evaluation article and current tool-use docs refresh the operational guidance; durable concepts and product leaves must be separated.",
+      "strengths": [
+        "Mechanism-first distinction between workflows and agents.",
+        "Clear tool-interface and bounded-autonomy design advice.",
+        "Practical evaluation vocabulary that maps well to observable lab evidence."
+      ],
+      "limitations": [
+        "The foundational article is not a current product/version contract.",
+        "Claude API details are provider-specific leaves.",
+        "The source does not by itself define Twogether's learner-facing retrieval questions or approval authority."
+      ],
+      "twogether_should_adopt": [
+        "The simplest-sufficient workflow-versus-agent decision rule.",
+        "Tool schema quality, explicit stop conditions and a bounded feedback loop.",
+        "The task/trial/grader/transcript/outcome/harness evaluation vocabulary."
+      ],
+      "twogether_should_not_adopt": [
+        "A Claude-specific API surface as the generative-core definition.",
+        "Open-ended autonomy without permissions, stopping conditions and human escalation.",
+        "The 2024 article as if its product guidance were unchanged."
+      ],
+      "resource_candidate_id": "guide.anthropic-agent-mechanisms-and-evals",
+      "evidence_notes": [
+        "The official article distinguishes workflows from agents and recommends starting with the simplest approach.",
+        "The official current tool-use docs describe the structured call/execution/result loop.",
+        "The official 2026 eval guidance supplies the evaluation dimensions used by the proposed labs."
+      ]
+    },
+    {
+      "id": "openai.agents-responses-tools-evals",
+      "organization": "OpenAI",
+      "title": "Agents, Responses, tools, tracing, evaluation and multi-agent guidance",
+      "source_urls": [
+        "https://developers.openai.com/api/docs/guides/agents",
+        "https://developers.openai.com/api/docs/guides/tools",
+        "https://developers.openai.com/api/docs/guides/agent-evals",
+        "https://developers.openai.com/api/docs/guides/agents-api/tracing",
+        "https://developers.openai.com/api/docs/guides/responses-multi-agent"
+      ],
+      "official_domain_boundary": ["developers.openai.com"],
+      "accessed_at": "2026-09-11",
+      "version_or_commit": "Current public OpenAI documentation at access date; no source commit or stable release pin is exposed by these pages",
+      "authority": "Official OpenAI API documentation",
+      "license_or_reuse_boundary": "Official OpenAI documentation is used as source evidence only. No documentation text, code or assets are copied; applicable OpenAI terms govern reuse and product access.",
+      "learning_goals": [
+        "Understand the Agents/Responses surface, tool selection and the trace/evaluation boundary.",
+        "Inspect model responses, tool calls, guardrails and handoffs as evidence of an agent run.",
+        "Use datasets, graders and eval runs to compare behavior and catch regressions.",
+        "Recognize multi-agent coordination as a bounded product capability with cost, context and determinism trade-offs."
+      ],
+      "prerequisites": [
+        "The mechanism-level loop, schemas, state and safety boundaries.",
+        "A local test set and an observable run representation.",
+        "An explicit decision that a product-specific provider leaf is needed; no credential is assumed here."
+      ],
+      "conceptual_model": "An agent run coordinates model responses with custom, built-in or MCP tools; traces expose turns, tool calls, guardrails and handoffs; graders and eval runs turn repeated tasks into evidence. Multi-agent coordination is an optional orchestration leaf, not a prerequisite for understanding the loop.",
+      "labs": [
+        "A local trace-shaped run record for model/tool/guardrail events.",
+        "A dataset and grader harness for capability and regression cases.",
+        "A bounded multi-agent code-review comparison only after the single-agent baseline is understood."
+      ],
+      "evaluation": "The official eval guidance centers traces, graders, datasets and eval runs; trace grading can inspect tool choice, handoffs, safety and regressions. The multi-agent guidance recommends independent bounded tasks and makes concurrency/tree limits explicit.",
+      "safety": "The official surfaces expose tools, guardrails, handoffs and traces, but application owners still control permissions, secrets, approvals, data retention and external side effects. Product documentation cannot replace local security gates.",
+      "maintenance_freshness": "The pages are current public API documentation and include product-sensitive/beta surfaces. API names, model availability, pricing, limits and access requirements can change; all such details belong in a dated leaf with a fresh gate.",
+      "strengths": [
+        "Concrete terminology for traces and agent evaluation.",
+        "Direct mapping between tool calls/guardrails/handoffs and inspectable evidence.",
+        "Official practical guidance for when bounded multi-agent coordination may help."
+      ],
+      "limitations": [
+        "Provider API and beta details are not durable foundations.",
+        "Credential, cost and data-retention implications are outside this zero-cost discovery pass.",
+        "Hosted traces or API runs are not learner evidence unless a project-owned harness controls the boundary."
+      ],
+      "twogether_should_adopt": [
+        "Trace/event vocabulary and a local evidence record for model/tool/guardrail decisions.",
+        "Dataset, grader and regression-harness patterns.",
+        "A clearly labeled optional OpenAI product leaf after the mechanism core."
+      ],
+      "twogether_should_not_adopt": [
+        "Agents/Responses API names as the definition of an agent.",
+        "Credentials, hosted calls, paid usage or beta assumptions in the discovery graph.",
+        "Multi-agent complexity before a single-agent baseline and evaluation gate."
+      ],
+      "resource_candidate_id": "guide.openai-agents-responses-evals",
+      "evidence_notes": [
+        "OpenAI source selection was restricted to official OpenAI documentation domains.",
+        "The official pages were used for the Agents/Responses, tools, tracing, evaluation and multi-agent observations.",
+        "No OpenAI runtime dependency or API call was introduced."
+      ]
+    },
+    {
+      "id": "model-context-protocol.specification",
+      "organization": "Model Context Protocol",
+      "title": "Model Context Protocol specification",
+      "source_urls": [
+        "https://modelcontextprotocol.io/specification/latest",
+        "https://modelcontextprotocol.io/specification/2026-07-28"
+      ],
+      "official_domain_boundary": ["modelcontextprotocol.io"],
+      "accessed_at": "2026-09-11",
+      "version_or_commit": "Specification 2026-07-28 (latest resolved version at access date)",
+      "authority": "Official MCP specification",
+      "license_or_reuse_boundary": "The specification is treated as an interoperability authority, not as a blanket license to copy text or implementation. No specification text or code is copied; verify applicable terms before adoption.",
+      "learning_goals": [
+        "Distinguish MCP hosts, clients and servers and their negotiated capabilities.",
+        "Understand Resources, Prompts and Tools as separate protocol surfaces.",
+        "Observe JSON-RPC message boundaries, progress, cancellation and errors.",
+        "Keep protocol interoperability separate from application consent, authorization and tool safety."
+      ],
+      "prerequisites": [
+        "The tool/schema/observation loop and request/response boundary.",
+        "Basic JSON and protocol error handling.",
+        "An explicit local security boundary for consent and access control."
+      ],
+      "conceptual_model": "MCP standardizes an integration layer between hosts, clients and servers using a JSON-RPC-based protocol and negotiated capabilities. Resources, Prompts and Tools are protocol primitives; optional extensions are negotiated. Security and consent remain implementor responsibilities.",
+      "labs": [
+        "A local mock host/client/server exchange with no external network or credentials.",
+        "Capability negotiation, typed message validation, cancellation and error cases.",
+        "A consent/authz test proving that protocol reachability does not grant application permission."
+      ],
+      "evaluation": "The specification provides protocol behavior and error/cancellation surfaces rather than a learner-evaluation framework. Twogether must add contract tests, negative cases, trace evidence and human review.",
+      "safety": "The specification emphasizes consent/control, privacy, tool safety, access control and arbitrary-code-execution concerns, and warns that tool descriptions/annotations are untrusted. It cannot enforce an application's authorization policy by itself.",
+      "maintenance_freshness": "The latest page resolves to a dated 2026-07-28 specification. Version pinning is essential because protocol capabilities and extensions are version-sensitive.",
+      "strengths": [
+        "Clear interoperability roles and capability boundary.",
+        "Useful protocol-level cancellation/error concepts.",
+        "Explicit separation of consent and application security from protocol mechanics."
+      ],
+      "limitations": [
+        "A protocol specification does not teach general agent reasoning or evaluation.",
+        "Implementation libraries and extension support can vary by version.",
+        "Transport access must never be mistaken for user authorization."
+      ],
+      "twogether_should_adopt": [
+        "MCP as an optional interoperability leaf and mock-contract lab.",
+        "Host/client/server, capability, resource/prompt/tool and cancellation distinctions.",
+        "The explicit consent/authz warning in the safety branch."
+      ],
+      "twogether_should_not_adopt": [
+        "MCP as a source of intelligence or a replacement for application policy.",
+        "A live server, arbitrary code execution or external credential path in the discovery pass.",
+        "An unpinned latest protocol assumption in durable runtime content."
+      ],
+      "resource_candidate_id": "spec.model-context-protocol",
+      "evidence_notes": [
+        "The official latest page was checked and resolved to specification version 2026-07-28.",
+        "The protocol roles, capabilities and security boundary inform the review graph and mock lab only.",
+        "No MCP server, client or runtime dependency was installed."
+      ]
+    },
+    {
+      "id": "owasp.genai-llm-risks",
+      "organization": "OWASP",
+      "title": "OWASP GenAI/LLM risk guidance",
+      "source_urls": [
+        "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/",
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+        "https://owasp.org/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency.html",
+        "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+      ],
+      "official_domain_boundary": ["genai.owasp.org", "owasp.org"],
+      "accessed_at": "2026-09-11",
+      "version_or_commit": "OWASP GenAI LLM Top 10 2026 release published 2026-08-04; canonical release path 2026/final; individual risk pages accessed 2026-09-11",
+      "authority": "Official OWASP GenAI Security Project and OWASP risk pages",
+      "license_or_reuse_boundary": "Official project pages state CC BY-SA 4.0 unless otherwise specified. This checkpoint records risk concepts and links only; any copied or adapted material must preserve attribution/share-alike obligations.",
+      "learning_goals": [
+        "Recognize direct and indirect prompt injection and why RAG alone does not solve it.",
+        "Identify sensitive-information disclosure and exfiltration paths.",
+        "Limit excessive agency through least privilege, minimal tools, granular extensions, approval and monitoring.",
+        "Bound unbounded consumption with validation, rate limits, cost controls and resource budgets."
+      ],
+      "prerequisites": [
+        "A tool loop with explicit identity, permissions and side effects.",
+        "A data-flow view of trusted instructions versus external content.",
+        "A local adversarial test harness and a human review point for consequential actions."
+      ],
+      "conceptual_model": "Security failure occurs when untrusted content or model-directed action crosses a trust boundary with too much authority, data access or resource consumption. Controls must constrain behavior, validate inputs/outputs, isolate content, minimize permissions and keep human approval available.",
+      "labs": [
+        "Direct and indirect prompt-injection fixtures with expected safe behavior.",
+        "A data-exfiltration/secret-canary test using synthetic non-secret values.",
+        "A permission, approval, rate-limit and resource-budget matrix with failure evidence."
+      ],
+      "evaluation": "OWASP supplies threat categories and mitigation ideas, not a complete test harness. Twogether should turn each applicable risk into deterministic negative cases, trace review and a bounded human judgment checklist.",
+      "safety": "Prompt injection, sensitive information disclosure, excessive agency and unbounded consumption are directly relevant to an agent branch. Least privilege, input/output validation, isolation, human approval, monitoring and adversarial testing are required controls, not optional card decoration.",
+      "maintenance_freshness": "The current GenAI project page points to the 2026 release and notes the current project location; the older LLM06 page remains useful historical guidance but is not the sole current taxonomy authority. Risk names and mappings should be dated and rechecked.",
+      "strengths": [
+        "Security-first risk vocabulary and negative-case orientation.",
+        "Direct relevance to agent tools, retrieval and data boundaries.",
+        "Mitigation themes that can become observable lab acceptance criteria."
+      ],
+      "limitations": [
+        "A taxonomy is not a project-specific threat model or proof of security.",
+        "OWASP risk labels do not define provider APIs or learner progression.",
+        "Historical and current pages must not be conflated without date/version notes."
+      ],
+      "twogether_should_adopt": [
+        "Prompt-injection, data-disclosure, excessive-agency and resource-budget checks in the safety branch.",
+        "Least privilege, explicit approval, isolation and adversarial testing as lab gates.",
+        "Dated threat-model references with project-owned acceptance tests."
+      ],
+      "twogether_should_not_adopt": [
+        "A claim that a green card or taxonomy mapping proves production security.",
+        "Open-ended tool permissions, raw secrets or real learner/private data in labs.",
+        "The historical 2.0 page as a substitute for the current GenAI project release."
+      ],
+      "resource_candidate_id": "security.owasp-genai-llm-top10-2026",
+      "evidence_notes": [
+        "The current OWASP GenAI initiative page identifies the 2026 release and canonical project location.",
+        "The prompt-injection, sensitive-disclosure, excessive-agency and unbounded-consumption pages supplied the security observations.",
+        "OWASP's stated CC BY-SA boundary is preserved as a reuse constraint."
+      ]
+    }
+  ],
+  "cross_source_findings": {
+    "durable_trunk": [
+      "Start with a deterministic program/workflow and add model-directed flexibility only when the task needs it.",
+      "Treat instructions, context, state, memory, tools, schemas, observations and stopping conditions as inspectable boundaries.",
+      "Use traces, test sets, graders, negative cases and human review as evidence rather than assuming a successful response proves correctness.",
+      "Minimize permissions and isolate untrusted content before considering richer orchestration."
+    ],
+    "product_specific_leaves": [
+      "Microsoft Agent Framework/Foundry",
+      "Claude tool-use API",
+      "OpenAI Agents/Responses and multi-agent surfaces",
+      "MCP versioned protocol implementation",
+      "OWASP release-specific taxonomy labels"
+    ],
+    "adoption_result": "The five sources are useful official evidence and candidate references, but none is adopted as runtime authority in this checkpoint. The review-stage graph and labs are the bounded next step; Human adoption and any card publication remain pending."
+  }
+}
