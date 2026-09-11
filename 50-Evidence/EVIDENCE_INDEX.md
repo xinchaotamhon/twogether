@@ -25,6 +25,10 @@
   hash; the lexeme queue is excluded from runtime.
 - Stage 3/4 focused receipt: `20260911T143114Z-3d1ce6c8` passed
   `content.english-stage3-contract`.
+- Stage 3/4 cumulative smoke receipt: `20260911T143150Z-6f2227d9` passed all
+  20 enabled smoke gates, including the browser contract.
+- Stage 3/4 regression checks: `npm test` passed 54/54 tests across 19 files;
+  `npm run build` passed with the unchanged Vite chunk-size advisory.
 
 ## Authoring memory and Luna handoff — 2026-09-11
 

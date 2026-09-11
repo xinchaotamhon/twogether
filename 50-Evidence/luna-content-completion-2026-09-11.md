@@ -169,6 +169,11 @@ unit assertion.
 ### Verification
 
 - Stage 3/4 focused receipt: `20260911T143114Z-3d1ce6c8`, pass.
+- Stage 3/4 cumulative smoke receipt: `20260911T143150Z-6f2227d9`, all 20
+  enabled smoke gates pass, including the browser contract.
+- Regression unit suite: `npm test`, 54/54 tests pass across 19 files.
+- Production build: `npm run build`, pass. The existing large-chunk advisory
+  remains unchanged and is not a Stage 3 content failure.
 - No runtime card, node, collection, learner state, UI, source packet or
   approval manifest changed in this checkpoint.
 - The remaining English work is deliberately not “all English”: equality and
