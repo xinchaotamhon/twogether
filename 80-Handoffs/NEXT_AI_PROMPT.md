@@ -27,16 +27,18 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
 
 ## Next bounded work
 
-1. Continue the bounded Luna programme at Stage 3 in
-   `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md`: build the English coverage
-   matrix and speaking-production correction packet before adding study cards.
-   Read the Stage 2 machine report/review packet and update current state and
-   evidence after the next valid checkpoint.
+1. Continue the bounded Luna programme at Stage 5 in
+   `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md`: build the Web Systems
+   breadth/readiness matrix and six-lab plan from official current sources.
+   Read the Stage 3 English matrix, speaking-production packet, and
+   item-review queue before adding anything; update current state and evidence
+   after the next valid checkpoint.
 2. Let Hiệp study the current published content; for the contest, use the
    learning order recorded in `40-State/CURRENT_STATE.md` rather than treating
    card count as coding readiness.
-3. Put only future true word/phrase lexeme records into advance item review;
-   source-linked non-lexeme knowledge follows the standing policy and gates.
+3. Keep the 15 dated true-lexeme records in advance item review until Hiệp
+   decides each item; source-linked non-lexeme knowledge follows the recorded
+   standing policy and its gates.
 4. Design six runnable practical labs only when requested; flashcard checks do
    not prove timed coding ability. Reactivate durable progress only after a
    new explicit Hiệp request and the documented migration/security gates.

@@ -16,6 +16,16 @@
 - Stage 2 outputs: `50-Evidence/effective-card-quality-report-2026-09-11.json`
   and `50-Evidence/effective-card-quality-review-2026-09-11.md`.
 
+- Stage 3/4 outputs: `50-Evidence/english-coverage-matrix-2026-09-11.json` and
+  its human-readable review, the derived review-only
+  `content/reviews/speaking-production-corrections-v1.json`, and the
+  item-level queue `content/reviews/common-vocabulary-item-review-2026-09-11.json`
+  with its approval surface. The matrix records 25 required topics without a
+  full-English claim; the speaking packet preserves only the Human attachment
+  hash; the lexeme queue is excluded from runtime.
+- Stage 3/4 focused receipt: `20260911T143114Z-3d1ce6c8` passed
+  `content.english-stage3-contract`.
+
 ## Authoring memory and Luna handoff — 2026-09-11
 
 - `50-Evidence/authoring-memory-and-luna-handoff-2026-09-11.md` records the one-question invariant, stable/volatile cleanup, cold-start AI rubric, checkpointed Luna programme and unchanged runtime boundary.

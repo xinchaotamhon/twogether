@@ -140,8 +140,43 @@ unit assertion.
 - Human review packet:
   `50-Evidence/effective-card-quality-review-2026-09-11.md`.
 
+## Stage 3/4 — English coverage, speaking corrections and vocabulary queue
+
+### Changes
+
+- Added `50-Evidence/english-coverage-matrix-2026-09-11.json` plus its
+  human-readable review. It audits 25 required topics against the effective
+  English Core/Empower evidence and classifies them as trunk, major branch,
+  course-exam layer, or later branch. The honest result is 14 covered, 10
+  partial, and 1 not covered; reported speech remains later work. The matrix
+  uses only the Empower packet's page/scope map for the copy-restricted
+  176-page PDF and does not reproduce the book.
+- Added the derived, review-only
+  `content/reviews/speaking-production-corrections-v1.json`. It has 21
+  original teaching records covering 28 issue labels across country, jobs and
+  personality. It stores the Human attachment hash and no raw private text;
+  4 records remain linked to true-lexeme review.
+- Added the compact, ordered
+  `content/reviews/common-vocabulary-item-review-2026-09-11.json` and its
+  item-by-item Markdown surface. It contains 15 true lexemes with IPA/source
+  metadata, examples, patterns, proposed DAG placement and `review` status.
+  Every item remains `approved_by_hiep: null` and `published: false`; the
+  queue is not imported by runtime code.
+- Added `tools/check_english_stage3.py` and required smoke gate
+  `content.english-stage3-contract` for topic completeness, page/card evidence,
+  one-question records, DAG nodes, source hashes and the publication boundary.
+
+### Verification
+
+- Stage 3/4 focused receipt: `20260911T143114Z-3d1ce6c8`, pass.
+- No runtime card, node, collection, learner state, UI, source packet or
+  approval manifest changed in this checkpoint.
+- The remaining English work is deliberately not “all English”: equality and
+  broader verb-pattern coverage are partial, pronunciation/production need
+  live feedback, and reported speech is not covered.
+
 ## Next checkpoint
 
-Run Stage 3: build the evidence-backed English coverage matrix and derive the
-speaking-production correction packet before adding any new study cards. Keep
-true lexemes in item-level review and preserve the Stage 2 warning packet.
+Run Stage 5: build the Web Systems breadth/readiness matrix and six-lab plan
+from the current effective cards and official version boundaries. Keep the
+English matrix and item-review queue intact while doing so.

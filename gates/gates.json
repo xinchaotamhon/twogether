@@ -70,6 +70,21 @@
       "evidence": "50-Evidence/effective-card-quality-review-2026-09-11.md"
     },
     {
+      "id": "content.english-stage3-contract",
+      "description": "English coverage, speaking corrections and lexeme review boundaries are evidence-linked and review-safe",
+      "tier": "smoke",
+      "command": ["{python}", "tools/check_english_stage3.py"],
+      "cwd": ".",
+      "timeout_seconds": 20,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "luna-content-completion-stage-3",
+      "invariant": "English breadth is classified honestly, Human speaking corrections retain provenance, and unapproved lexemes cannot enter the study tree",
+      "owner": "hiep",
+      "evidence": "50-Evidence/english-coverage-matrix-2026-09-11.md"
+    },
+    {
       "id": "foundation.resource-records",
       "description": "Adopted resources and candidates have valid schemas",
       "tier": "smoke",

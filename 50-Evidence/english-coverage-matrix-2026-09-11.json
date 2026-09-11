@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "matrix_id": "english-coverage-matrix-2026-09-11",
+  "created_at": "2026-09-11",
+  "status": "audit_complete_next_cards_evidence_bound",
+  "purpose": "Separate the current English generative backbone, the course-evidenced A2 exam layer, spoken-production limits, and later branches before any breadth expansion.",
+  "claims_boundary": "This is a coverage audit, not a claim to contain all English, prove fluency, or prove pronunciation and speaking mastery.",
+  "effective_runtime_snapshot": {
+    "verified_at": "2026-09-11",
+    "card_count": 270,
+    "node_count": 31,
+    "edge_count": 39,
+    "collection_count": 27,
+    "source_report": "50-Evidence/effective-card-quality-report-2026-09-11.json"
+  },
+  "coursebook_source_map": {
+    "local_path": "D:/book/English/CourseBook/D_Empower_2nd_A2_Students_Book.pdf",
+    "sha256": "a2c3fb113bdd9368bc6b9687e2b4cad61b64226dc773a6fdf4fa60f0f24d3d93",
+    "pdf_pages": 176,
+    "copy_restricted": true,
+    "source_packet": "content/drafts/empower-a2-coursebook-final-review-v1.json",
+    "lawful_use": "Use only the packet's paraphrased card scope and page references; do not reproduce textbook pages, exercises, answer keys, or long passages.",
+    "inspection_record": "50-Evidence/empower-a2-coursebook-review-2026-09-01.md"
+  },
+  "source_sets": {
+    "english_core_packet": "content/drafts/english-core-beginner-revision-v2.json",
+    "english_core_graph": "content/drafts/core-curriculum-drafts-v2.json",
+    "empower_packet": "content/drafts/empower-a2-coursebook-final-review-v1.json",
+    "english_sources": "content/sources/english-generative-core-sources-v1.md",
+    "roadmap": "docs/CURRICULUM_EXPANSION_ROADMAP.md"
+  },
+  "rows": [
+    {
+      "id": "clause-roles-word-order",
+      "topic": "Clause roles and word order",
+      "classification": "trunk",
+      "status": "covered",
+      "priority": "P0",
+      "capability": "Build and inspect a basic clause by tracking subject, verb, object, complement, and adjunct rather than translating isolated words.",
+      "effective_card_ids": ["core-en-01", "core-en-03", "core-en-05", "core-en-06", "core-en-07", "core-en-08"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c01", "pdf_pages": [12, 13, 14], "scope": "Welcome grammar and information exchange"}
+      ],
+      "boundary": "The backbone covers clause assembly and common order, not every valency pattern or marked word order.",
+      "next_action": "Keep as the entry trunk; use real production errors to decide whether a separate clause-pattern branch is justified."
+    },
+    {
+      "id": "be-have-do",
+      "topic": "be, have, and do",
+      "classification": "major_branch",
+      "status": "covered",
+      "priority": "P0",
+      "capability": "Distinguish lexical meaning from the support work of be, have, and do across statements, questions, negation, progressive, perfect, and possession.",
+      "effective_card_ids": ["core-en-09", "core-en-10", "core-en-12", "core-en-14", "core-en-16"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c04", "pdf_pages": [17], "scope": "be positive and negative"},
+        {"card_id": "coursebook-empower-a2-p01-c08", "pdf_pages": [26, 27], "scope": "present simple and do-support"},
+        {"card_id": "coursebook-empower-a2-p01-c14", "pdf_pages": [38, 39], "scope": "have got and possession"}
+      ],
+      "boundary": "Have got and lexical have are represented; the matrix does not claim a complete dialect/register survey.",
+      "next_action": "No new card until observed confusion shows a missing contrast."
+    },
+    {
+      "id": "lexical-auxiliary",
+      "topic": "Lexical versus auxiliary verbs",
+      "classification": "trunk",
+      "status": "covered",
+      "priority": "P0",
+      "capability": "Find the finite carrier and the content-bearing verb in a verb chain, then use that structure to predict form changes.",
+      "effective_card_ids": ["core-en-09", "core-en-10", "core-en-11", "core-en-12", "core-en-19"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c08", "pdf_pages": [26, 27], "scope": "lexical verb agreement and do-support"}
+      ],
+      "boundary": "The distinction is teachable in the current packet; advanced auxiliary diagnostics remain outside the A2 layer.",
+      "next_action": "Retain exact terms finite, auxiliary, and lexical for later diagnostics."
+    },
+    {
+      "id": "finite-nonfinite",
+      "topic": "Finite and non-finite forms",
+      "classification": "trunk",
+      "status": "covered",
+      "priority": "P0",
+      "capability": "Locate the form carrying tense/agreement or modal support and distinguish it from a following base, -ing, or participle form.",
+      "effective_card_ids": ["core-en-09", "core-en-11", "core-en-22", "core-en-25"],
+      "course_evidence": [
+        {"card_id": "coursebook-a2-course-12-04", "pdf_pages": [128, 167], "scope": "modal plus base verb"}
+      ],
+      "boundary": "The current backbone explains the mechanism; a full inventory of non-finite constructions is a later branch.",
+      "next_action": "Use the gerund/infinitive gap row before adding more terminology."
+    },
+    {
+      "id": "agreement",
+      "topic": "Subject-verb agreement",
+      "classification": "major_branch",
+      "status": "covered",
+      "priority": "P0",
+      "capability": "Predict when a present-tense lexical verb or be/have form must agree with the subject and when an auxiliary carries the marking.",
+      "effective_card_ids": ["core-en-13", "core-en-14", "core-en-17"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c08", "pdf_pages": [26, 27], "scope": "present simple agreement"},
+        {"card_id": "coursebook-a2-focus-02", "pdf_pages": [147], "scope": "present simple and do-support"}
+      ],
+      "boundary": "Agreement is covered for the high-frequency A2 forms; agreement inside every complex subject is not claimed.",
+      "next_action": "Observe whether Hoang's errors involve agreement attraction before expanding."
+    },
+    {
+      "id": "negation-questions",
+      "topic": "Negation and questions",
+      "classification": "major_branch",
+      "status": "covered",
+      "priority": "P0",
+      "capability": "Choose inversion, do-support, or direct placement after an existing auxiliary for questions and negation.",
+      "effective_card_ids": ["core-en-14", "core-en-17", "core-en-18", "core-en-20", "core-en-21", "core-en-22", "core-en-24"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c09", "pdf_pages": [28, 29], "scope": "present simple question order"},
+        {"card_id": "coursebook-a2-course-07-02", "pdf_pages": [77], "scope": "past simple questions"},
+        {"card_id": "coursebook-a2-course-11-02", "pdf_pages": [117], "scope": "present perfect questions and negatives"}
+      ],
+      "boundary": "The effective cards cover the productive common systems; embedded questions and advanced question design remain open.",
+      "next_action": "Keep as P0 exam backbone; repair only from observed production."
+    },
+    {
+      "id": "present-past-future-meaning",
+      "topic": "Present, past, and future meaning",
+      "classification": "major_branch",
+      "status": "covered",
+      "priority": "P0",
+      "capability": "Choose a time construction from intended reference time and situation, not from a memorized label alone.",
+      "effective_card_ids": ["core-en-26", "core-en-28", "core-en-31"],
+      "course_evidence": [
+        {"card_id": "coursebook-a2-course-06-03", "pdf_pages": [69, 74], "scope": "regular and irregular past verbs"},
+        {"card_id": "coursebook-a2-course-12-01", "pdf_pages": [127, 134, 167], "scope": "be going to for plans"}
+      ],
+      "boundary": "Common A2 time choices are represented; futurity, remoteness, and discourse time are not exhaustive.",
+      "next_action": "Do not add a twelve-tense deck; test meaning contrasts in production first."
+    },
+    {
+      "id": "simple-progressive-perfect",
+      "topic": "Simple, progressive, and perfect aspect",
+      "classification": "major_branch",
+      "status": "covered",
+      "priority": "P0",
+      "capability": "Contrast an event as a whole, in progress, or connected to a reference point, then track the finite carrier in the chain.",
+      "effective_card_ids": ["core-en-27", "core-en-29", "core-en-30", "core-en-31"],
+      "course_evidence": [
+        {"card_id": "coursebook-a2-course-09-01", "pdf_pages": [97], "scope": "present continuous form and meaning"},
+        {"card_id": "coursebook-a2-course-11-01", "pdf_pages": [116, 117], "scope": "present perfect positive"},
+        {"card_id": "coursebook-a2-course-11-03", "pdf_pages": [119], "scope": "present perfect or past simple"}
+      ],
+      "boundary": "The backbone teaches aspect as viewpoint; tense/aspect combinations outside the observed course layer remain future work.",
+      "next_action": "Use the existing duration-versus-experience boundary; avoid mechanical tense labels."
+    },
+    {
+      "id": "modality",
+      "topic": "Modality",
+      "classification": "major_branch",
+      "status": "covered",
+      "priority": "P0",
+      "capability": "Separate possibility, ability, advice, and necessity from the time/aspect layers and preserve the base form after a modal.",
+      "effective_card_ids": ["core-en-25", "core-en-30", "core-en-32"],
+      "course_evidence": [
+        {"card_id": "coursebook-a2-course-08-01", "pdf_pages": [86], "scope": "can/could for ability"},
+        {"card_id": "coursebook-a2-course-08-02", "pdf_pages": [88], "scope": "have to and do not have to"},
+        {"card_id": "coursebook-a2-course-12-03", "pdf_pages": [128, 134, 167], "scope": "should and should not"}
+      ],
+      "boundary": "A2 modal meanings are covered; evidentiality, obligation register, and the full modal system are not claimed.",
+      "next_action": "Keep modality connected to the time/aspect cards rather than adding isolated modal lists."
+    },
+    {
+      "id": "nouns-pronouns",
+      "topic": "Nouns and pronouns",
+      "classification": "major_branch",
+      "status": "covered",
+      "priority": "P0",
+      "capability": "Track reference through noun phrases and pronouns without creating ambiguity or treating every noun phrase as the same type.",
+      "effective_card_ids": ["core-en-33", "core-en-35", "core-en-36", "core-en-37", "core-en-40", "core-en-56"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c24", "pdf_pages": [58, 59], "scope": "possessive pronouns and possessive apostrophe"},
+        {"card_id": "coursebook-a2-focus-07", "pdf_pages": [153], "scope": "possessive determiners and pronouns"}
+      ],
+      "boundary": "Reference tracking and common pronoun forms are covered; gender, discourse deixis, and all noun phrase types are not.",
+      "next_action": "Use the speaking packet's pronoun and possessive corrections as production evidence, not as a new vocabulary deck."
+    },
+    {
+      "id": "articles-determiners",
+      "topic": "Articles and determiners",
+      "classification": "major_branch",
+      "status": "covered",
+      "priority": "P0",
+      "capability": "Choose a/an, the, possessive, demonstrative, or zero article from countability and the listener's reference state.",
+      "effective_card_ids": ["core-en-33", "core-en-34", "core-en-36", "core-en-37", "core-en-39"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c02", "pdf_pages": [13, 14], "scope": "articles and plural forms"},
+        {"card_id": "coursebook-a2-focus-04", "pdf_pages": [151], "scope": "countable and uncountable nouns"}
+      ],
+      "boundary": "The effective branch covers high-frequency reference choices; article use across registers and generic reference needs later evidence.",
+      "next_action": "Retain the sound-based a/an distinction and the known-versus-new contrast."
+    },
+    {
+      "id": "countability-quantifiers",
+      "topic": "Countability and quantifiers",
+      "classification": "exam_layer",
+      "status": "covered",
+      "priority": "P0",
+      "capability": "Decide whether a noun is being packaged as a countable unit or substance before choosing quantifiers and container expressions.",
+      "effective_card_ids": ["core-en-35", "core-en-38", "core-en-39"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c17", "pdf_pages": [46, 47], "scope": "countable and uncountable nouns with a/an/some/any"},
+        {"card_id": "coursebook-empower-a2-p01-c18", "pdf_pages": [48, 49], "scope": "much, many, and cooking quantities"},
+        {"card_id": "coursebook-a2-focus-05", "pdf_pages": [151], "scope": "much, many, and a lot of"},
+        {"card_id": "coursebook-a2-vocab-07", "pdf_pages": [170, 172], "scope": "food containers"}
+      ],
+      "boundary": "The A2 food and everyday quantity layer is strong; lexical countability variation needs later item-level observations.",
+      "next_action": "Keep new food words out of publication until individually reviewed."
+    },
+    {
+      "id": "adjectives-adverbs",
+      "topic": "Adjectives and adverbs",
+      "classification": "major_branch",
+      "status": "partial",
+      "priority": "P1",
+      "capability": "Use adjectives to describe or complete a noun/clause and place common adverbs according to the verb architecture.",
+      "effective_card_ids": ["core-en-34", "core-en-40"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c05", "pdf_pages": [18, 19], "scope": "adjectives and be questions"},
+        {"card_id": "coursebook-empower-a2-p01-c12", "pdf_pages": [36, 37, 44], "scope": "frequency adverbs"},
+        {"card_id": "coursebook-a2-course-08-04", "pdf_pages": [92, 93], "scope": "however and adverbs of manner"}
+      ],
+      "boundary": "Common position and modifier roles are present, but adverb formation, scope, and register are thin.",
+      "next_action": "Prioritize only a production-backed position or scope confusion; do not add an adjective synonym list."
+    },
+    {
+      "id": "comparison",
+      "topic": "Comparative, superlative, and equality",
+      "classification": "exam_layer",
+      "status": "partial",
+      "priority": "P0",
+      "capability": "Choose two-item comparison versus group extreme before selecting the form and comparison set.",
+      "effective_card_ids": [],
+      "course_evidence": [
+        {"card_id": "coursebook-a2-course-10-01", "pdf_pages": [106, 107], "scope": "comparative meaning"},
+        {"card_id": "coursebook-a2-course-10-02", "pdf_pages": [107], "scope": "comparative formation"},
+        {"card_id": "coursebook-a2-course-10-04", "pdf_pages": [108, 109], "scope": "superlative meaning"},
+        {"card_id": "coursebook-a2-focus-09", "pdf_pages": [157], "scope": "comparative and superlative review"}
+      ],
+      "boundary": "Comparative and superlative are course-evidenced; equality/inequality and changing degree are not yet evidenced in the effective cards.",
+      "next_action": "Add an equality contrast only after a precise source-linked mechanism is authored; no form-only padding."
+    },
+    {
+      "id": "prepositions",
+      "topic": "Prepositions",
+      "classification": "exam_layer",
+      "status": "partial",
+      "priority": "P1",
+      "capability": "Treat a preposition as part of a spatial, temporal, or verb pattern and use the surrounding relation to choose it.",
+      "effective_card_ids": ["core-en-08", "core-en-41", "core-en-70"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c13", "pdf_pages": [37, 44], "scope": "time expressions and at/in/on"},
+        {"card_id": "coursebook-a2-course-05-01", "pdf_pages": [61, 64], "scope": "direction and place language"},
+        {"card_id": "coursebook-a2-vocab-02", "pdf_pages": [171], "scope": "dates and prepositions"}
+      ],
+      "boundary": "High-frequency time/place contrasts are present; preposition choice across collocations is not complete.",
+      "next_action": "Use observed errors to select one relation at a time; keep ordinary new chunks in lexeme review."
+    },
+    {
+      "id": "coordination-subordination",
+      "topic": "Coordination and subordination",
+      "classification": "major_branch",
+      "status": "partial",
+      "priority": "P1",
+      "capability": "Distinguish putting clauses side by side from encoding a reason, time, or content dependency.",
+      "effective_card_ids": ["core-en-43", "core-en-44", "core-en-47", "core-en-48"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c19", "pdf_pages": [49, 52, 53], "scope": "procedural writing and word groups"},
+        {"card_id": "coursebook-a2-course-12-08", "pdf_pages": [132, 133], "scope": "paragraph order and linking words"}
+      ],
+      "boundary": "And, because, time, and content clauses have an entry point; the full subordination inventory and punctuation are later work.",
+      "next_action": "The speaking packet adds sentence-boundary and parallel-structure corrections without publishing a linker list."
+    },
+    {
+      "id": "relative-clauses",
+      "topic": "Relative clauses",
+      "classification": "major_branch",
+      "status": "partial",
+      "priority": "P1",
+      "capability": "Use a relative clause as a modifier and distinguish identifying from supplementary information through reference and punctuation.",
+      "effective_card_ids": ["core-en-45", "core-en-46", "core-en-47", "core-en-48"],
+      "course_evidence": [],
+      "boundary": "The Core has a real mechanism and transfer pair, but no coursebook evidence or broad production sample supports expanding it now.",
+      "next_action": "Keep as a partial branch; wait for a real writing need before adding relative-pronoun variants."
+    },
+    {
+      "id": "conditionals",
+      "topic": "Conditionals",
+      "classification": "later_branch",
+      "status": "partial",
+      "priority": "P2",
+      "capability": "Recognize that a past form can mark remoteness in a present hypothetical rather than automatically naming a past event.",
+      "effective_card_ids": ["core-en-26"],
+      "course_evidence": [],
+      "boundary": "One remoteness example exists; zero/first/third and mixed conditional systems are not current foundation requirements.",
+      "next_action": "Do not add a conditional table until a course or production requirement supplies a genuine use case."
+    },
+    {
+      "id": "passive",
+      "topic": "Passive voice",
+      "classification": "major_branch",
+      "status": "covered",
+      "priority": "P1",
+      "capability": "Repackage the same event from agent-first or patient-first perspective and track what the passive does not tell the listener.",
+      "effective_card_ids": ["core-en-05", "core-en-51", "core-en-74", "core-en-78"],
+      "course_evidence": [],
+      "boundary": "Active/passive perspective and one modal-perfect combination are covered; all tense and register variants are not.",
+      "next_action": "Keep as a mechanism branch and test production before expanding forms."
+    },
+    {
+      "id": "reported-speech",
+      "topic": "Reported speech",
+      "classification": "later_branch",
+      "status": "not_covered",
+      "priority": "P2",
+      "capability": "Not yet represented as a teachable, source-backed mechanism in the effective runtime.",
+      "effective_card_ids": [],
+      "course_evidence": [],
+      "boundary": "No card or coursebook page in the current evidence set justifies publication.",
+      "next_action": "Leave out of the current foundation; add only with a source-backed use and a real communication need."
+    },
+    {
+      "id": "gerund-infinitive",
+      "topic": "Gerund and infinitive patterns",
+      "classification": "exam_layer",
+      "status": "partial",
+      "priority": "P1",
+      "capability": "Notice that a verb pattern selects a following -ing or base/to form and that the choice is tied to meaning and construction.",
+      "effective_card_ids": [],
+      "course_evidence": [
+        {"card_id": "coursebook-a2-course-07-03", "pdf_pages": [79], "scope": "preference verbs plus -ing"},
+        {"card_id": "coursebook-a2-course-12-04", "pdf_pages": [128, 167], "scope": "modal plus base verb"},
+        {"card_id": "coursebook-a2-course-12-02", "pdf_pages": [127, 167], "scope": "be going to plus base verb"}
+      ],
+      "boundary": "The course gives isolated high-value patterns; a general gerund/infinitive system is not present.",
+      "next_action": "Keep the pattern tied to the specific construction; do not publish a synonym-like verb-pattern catalogue."
+    },
+    {
+      "id": "information-structure",
+      "topic": "Information structure",
+      "classification": "major_branch",
+      "status": "covered",
+      "priority": "P1",
+      "capability": "Choose pronoun, active/passive, focus, and end position to keep the listener's current discourse anchor clear.",
+      "effective_card_ids": ["core-en-49", "core-en-50", "core-en-51", "core-en-52", "core-en-53", "core-en-54", "core-en-55", "core-en-56"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c06", "pdf_pages": [20, 21], "scope": "checking understanding"},
+        {"card_id": "coursebook-a2-course-11-06", "pdf_pages": [121, 122, 124], "scope": "review structure and responding to an opinion"}
+      ],
+      "boundary": "The mechanism is covered, but natural discourse still needs live listening and speaking feedback.",
+      "next_action": "Use the speaking packet's linker, reference, and unsupported-superlative corrections as bounded production material."
+    },
+    {
+      "id": "pronunciation-listening",
+      "topic": "Pronunciation and listening",
+      "classification": "major_branch",
+      "status": "partial",
+      "priority": "P0",
+      "capability": "Predict segmentation, prominence, weak forms, linking, and intonation as evidence for meaning while listening and producing.",
+      "effective_card_ids": ["core-en-57", "core-en-58", "core-en-59", "core-en-60", "core-en-61", "core-en-62", "core-en-63", "core-en-64"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c06", "pdf_pages": [20, 21], "scope": "consonant clusters and checking understanding"},
+        {"card_id": "coursebook-a2-course-06-04", "pdf_pages": [69], "scope": "past -ed pronunciation"},
+        {"card_id": "coursebook-a2-course-08-01", "pdf_pages": [86], "scope": "ability forms and stress"}
+      ],
+      "boundary": "There is no licensed audio asset or external pronunciation feedback in this repository; cards cannot prove intelligibility.",
+      "next_action": "Keep the listening mechanism cards, then obtain real audio/feedback evidence before adding sound-specific breadth."
+    },
+    {
+      "id": "spoken-written-production",
+      "topic": "Production",
+      "classification": "major_branch",
+      "status": "partial",
+      "priority": "P0",
+      "capability": "Assemble and revise a short spoken or written answer by checking roles, time, information focus, and audience.",
+      "effective_card_ids": ["core-en-07", "core-en-46", "core-en-55", "core-en-63", "core-en-79", "core-en-80"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c19", "pdf_pages": [49, 52, 53], "scope": "procedural writing"},
+        {"card_id": "coursebook-a2-course-12-08", "pdf_pages": [132, 133], "scope": "travel-advice email and paragraph order"},
+        {"card_id": "coursebook-a2-course-11-06", "pdf_pages": [121, 122, 124], "scope": "review production"}
+      ],
+      "boundary": "The runtime gives self-checkable production prompts, not an assessor, audio channel, timed exam, or evidence of speaking competence.",
+      "next_action": "Review the derived speaking packet and collect one real correction sample before adding another production bundle."
+    },
+    {
+      "id": "discourse-linkers-repair",
+      "topic": "Discourse linkers and repair",
+      "classification": "exam_layer",
+      "status": "partial",
+      "priority": "P0",
+      "capability": "Choose a connector or repair move from its discourse relation rather than inserting a decorative starter phrase.",
+      "effective_card_ids": ["core-en-44", "core-en-47", "core-en-55"],
+      "course_evidence": [
+        {"card_id": "coursebook-empower-a2-p01-c06", "pdf_pages": [20, 21], "scope": "checking understanding"},
+        {"card_id": "coursebook-a2-course-08-04", "pdf_pages": [92, 93], "scope": "however and adverbs of manner"},
+        {"card_id": "coursebook-a2-course-12-08", "pdf_pages": [132, 133], "scope": "paragraph order and linking words"}
+      ],
+      "boundary": "The existing mechanism distinguishes addition, contrast, and reason; the observed speaking errors need a bounded correction packet, not a connector dump.",
+      "next_action": "Use `content/reviews/speaking-production-corrections-v1.json` and keep new linker lexemes in the item queue."
+    }
+  ]
+}
