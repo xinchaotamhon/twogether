@@ -42,4 +42,11 @@ Routine continuation is self-contained here; the Vault is only needed to discove
 
 ## When adding a flashcard
 
+- Read `docs/CONTENT_AUTHORING.md` and `docs/CONTENT_STYLE_HIEP_HOANG.md` before writing or revising content.
+- One card has exactly one simple, direct and clear retrieval question, one matching compact answer, and optional on-demand glossary annotations. Split multiple tasks into separate cards.
+- Preserve exact technical keywords when they carry the mechanism; annotate them instead of deleting or replacing them with a long paraphrase.
+- Put stable authoring rules in the two content documents. Put counts, active versions, approval totals, runtime mode and current blockers only in `40-State/CURRENT_STATE.md`.
+- Do not rewrite an immutable source packet. Keep provenance and apply approved corrections through versioned revisions.
+- Before giving a new AI permission to author or promote content, evaluate it with `docs/AI_AUTHORING_ACCEPTANCE_TEST.md`.
+
 Read `docs/CONTENT_AUTHORING.md`, `docs/CONTENT_STYLE_HIEP_HOANG.md` and `docs/CURRICULUM_EXPANSION_ROADMAP.md`. Immutable source/review packets live under `content/drafts/`; exact Human approvals live under `content/reviews/`; `src/approvedCurriculum.ts` derives published runtime without mutating either. Consult `40-State/CURRENT_STATE.md` for the currently active approval rather than recording a changing version here. Place every new card at one or more legitimate DAG prerequisites with model answer, misconception, matching transfer prompt/answer, provenance, and Human-review status; then run focused content/support checks plus all cumulative gates. AI generation, fresh-agent critique and in-app visibility are never publication.

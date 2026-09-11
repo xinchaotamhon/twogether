@@ -4,7 +4,11 @@ The audience-specific wording and feedback rules are owned by `docs/CONTENT_STYL
 
 ## One card, one retrieval target
 
-Write a prompt that demands an answer, not recognition. Avoid “Which of these…?”, yes/no prompts without explanation, and prompts whose answer is copied verbatim from the question. Keep one main idea per card; split a large explanation into a bundle.
+Write a prompt that demands an answer, not recognition. Every `prompt` must contain exactly one complete retrieval question that is simple, direct and clear. It must ask for one primary cognitive operation only: name, explain, distinguish, diagnose, apply, predict or produce. “One target” means one question, not merely one topic.
+
+Do not join independent tasks with “and”, ask for a cause plus a boundary plus an example at once, use multiple question marks, or hide a second request in “Explain your answer.” If an honest answer needs two questions, split them into two cards in the same bundle. Avoid “Which of these…?”, unsupported yes/no prompts and prompts whose answer is copied verbatim from the question.
+
+The same rule applies to `transfer_prompt`: exactly one question about a genuinely different but structurally related situation. `transfer_answer` must answer that exact question. A scaffold may clarify what operation the learner should perform, but it must not add another retrieval target or reveal the main answer.
 
 ## Compact answer, deep explanation
 
@@ -21,11 +25,11 @@ Write a prompt that demands an answer, not recognition. Avoid “Which of these�
   "id": "stable-card-id",
   "node_id": "concept-node-id",
   "card_type": "mechanism",
-  "prompt": "Why does ...? Explain in your own words.",
+  "prompt": "Why does ... happen?",
   "model_answer": "A concise answer that exposes the mechanism.",
   "explanation": "Why the answer works.",
   "misconception": "The most likely wrong-but-plausible idea.",
-  "transfer_prompt": "Apply the idea to a new situation.",
+  "transfer_prompt": "How would the same mechanism apply in this new situation?",
   "transfer_answer": "A concise worked answer to that exact new situation.",
   "scaffold_prompt": "Optional question that clarifies what the main prompt asks.",
   "scaffold_answer": "Optional explanation of the requested operation, not the main answer.",
@@ -43,6 +47,18 @@ Write a prompt that demands an answer, not recognition. Avoid “Which of these�
 `scaffold_prompt` and `scaffold_answer` are optional but must appear together. They help the learner understand the task without revealing `model_answer`; opening them never counts as an attempt and never changes FSRS. `glossary_refs` contains stable IDs from the structured glossary, not prose copied into every card. New glossary entries need a Vietnamese meaning, explanation, example, why-it-matters note, provenance, and review status.
 
 ## Authoring checklist
+
+- Does `prompt` contain exactly one complete, answerable question and one retrieval target?
+- Can the learner tell what operation is required without guessing an unstated rubric?
+- Does `model_answer` answer only that question as a compact memory seed?
+- Is causal depth in `explanation` rather than packed into the memory seed?
+- Does `transfer_prompt` contain exactly one question in a genuinely new situation, with a matching `transfer_answer`?
+- Are precise domain keywords preserved wherever the mechanism needs them and linked through `glossary_refs` instead of being removed or expanded into clutter?
+- Does every glossary annotation have a stable ID, concise Vietnamese help, provenance and the correct review status?
+- If the item introduces a true new word or phrase, is it still waiting for Hiệp's item-level approval rather than being silently published?
+- Are source packets and approval manifests unchanged, with corrections applied through an additive revision or override?
+
+Automated checks may flag multiple `?` characters, common task-joining patterns and long answers, but they are only triage. A Human or reviewing agent must still verify semantic alignment: one visible question, one matching answer and one matching transfer pair.
 
 - Can the learner attempt without seeing choices?
 - Is the expected answer bounded enough for honest self-grading?
@@ -65,13 +81,11 @@ Four cards is a shape, not a quota. There is no fixed eight-card collection rule
 
 Capture the source separately, hash it, and write a transformation note. Do not paste an entire external conversation into `START_HERE.md` or project Markdown. Owner-pasted captures for English and React are summarized under `content/sources/`; their derived cards remain in `content/drafts/` until Human review. See `CLAUDE_SOURCE_STATUS.md`.
 
-## Active English publication
+## Content authority routing
 
-`content/drafts/english-core-beginner-revision-v2.json` is the immutable beginner-first source/review packet. Hiệp approved its exact 89 English IDs on 2026-09-01 in `content/reviews/english-generative-core-v2-owner-approval-2026-09-01.json`; `src/approvedCurriculum.ts` derives the ten published variable-size collections with reviewer `hiep`. The earlier 80-card packet and approval remain historical provenance, not runtime authority. The ten React cards remain draft history.
+Current packet identities, approval status, runtime totals and active collection counts belong only in `40-State/CURRENT_STATE.md`. Source status and capture limitations belong in `docs/CLAUDE_SOURCE_STATUS.md`; exact approval evidence belongs beside the immutable review manifests. Do not duplicate those volatile facts in this authoring contract.
 
-The immutable Empower A2 packet remains `review` provenance. Hiệp's 2026-09-04 scope manifest publishes 74 IDs; his later exact-ID manifest publishes the remaining seven `coursebook-a2-vocab-*` cards. Runtime therefore derives 81 published Empower cards without rewriting any source record. Future true lexeme packets use their own review queue and exact approval.
-
-`content/drafts/web-systems-generative-core-v1.json` is the immutable 100-card Web Systems review packet. Its exact SHA-256 approval/standing-policy manifest derives nine published runtime collections; `content/sources/web-systems-official-sources-v1.json` owns versioned official provenance and `content/revisions/web-systems-glossary-v1.json` owns clickable technical support. Never rewrite the packet to simulate publication.
+The stable rule is independent of the active curriculum: keep every imported review packet immutable, bind publication to recorded Human or standing-policy authority, compose corrections through additive revisions, and retain historical packets as provenance rather than runtime authority. Future true lexeme packets always use their own item-review queue and exact approval.
 
 ## Historical lens for a field
 
@@ -79,6 +93,6 @@ History cards are welcome when history explains the field rather than testing tr
 
 Editing an approved runtime card must create a new local draft revision. Do not rewrite the source packet, delete its published version, reset FSRS state, or erase review events. Future pronunciation, vocabulary, comparison, React, or other-subject branches follow `docs/CURRICULUM_EXPANSION_ROADMAP.md`. True lexemes require bounded Human approval; source-linked non-lexeme knowledge may use Hiệp's standing publication policy after the recorded content and regression gates.
 
-The published 89-card packet includes matching worked transfer answers and glossary references. Older support packets remain provenance; do not restore a duplicate preview layer or treat visibility as Human approval for future changes.
+Every published packet must include matching worked transfer answers and glossary references where required. Older support packets remain provenance; do not restore a duplicate preview layer or treat visibility as Human approval for future changes.
 
-Preserve precise keywords and attach glossary IDs instead of erasing them. A transfer prompt must vary the concrete situation while testing the same mechanism; its answer must respond to that new prompt. Keep `misconception` in authored data, but the current study surface intentionally does not render a `Dễ nhầm` section.
+Preserve precise keywords and attach glossary IDs instead of erasing them. A transfer prompt must vary the concrete situation while testing the same mechanism; its answer must respond to that new prompt. Keep `misconception` in authored data; whether the active study surface renders it is volatile product state owned by `40-State/CURRENT_STATE.md`.

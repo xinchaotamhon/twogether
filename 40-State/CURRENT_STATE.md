@@ -1,6 +1,6 @@
 ---
-last_verified: 2026-09-08
-verified_by: Codex Web Systems Core and shared-principle tree integration
+last_verified: 2026-09-11
+verified_by: Codex authoring-memory guardrails and Luna execution handoff
 status: active — session-only study; durable cloud path dormant
 ---
 
@@ -17,6 +17,9 @@ status: active — session-only study; durable cloud path dormant
 - `Thẻ` is one compact catalogue for all 270 built-in cards plus local cards. Search, collection/status filters and pagination make a card findable; only the question/metadata render in a row. Full content and publish/archive actions render only after `Sửa`.
 
 ## Content authority
+
+- Stable authoring memory now defines one card as exactly one simple, direct and clear retrieval question, with one matching compact answer and one genuinely new single-question transfer pair. Technical keywords remain intact and use on-demand glossary annotations.
+- `docs/AI_AUTHORING_ACCEPTANCE_TEST.md` provides a cold-start rubric before a new AI is trusted to author/promote content. The checkpointed remaining programme is `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md`; it delegates full-card audit, English/speaking/vocabulary, Web/Cursor readiness and official-source AI-agent research without changing the active study mode.
 
 - English Core v2 remains exactly 89 owner-approved cards in ten variable-size collections. Eighty stable IDs preserve old FSRS state for later durable-mode use; nine bridge IDs remain fresh.
 - Empower A2 retains its immutable 81-card, 176-page source packet. Hiệp's fingerprinted 2026-09-04 manifest publishes 74 by scope; the exact-ID 2026-09-05 manifest records his later approval of all seven `coursebook-a2-vocab-*` cards. Runtime derives all 81 as published without changing the packet.

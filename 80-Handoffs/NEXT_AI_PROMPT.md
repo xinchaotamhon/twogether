@@ -2,6 +2,8 @@
 
 Continue from the repository, not chat memory. Read `START_HERE.md` and its full order first. Hiệp owns the project; Hoàng is the second learner.
 
+For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md`. It contains the ordered, checkpointed work for the one-question audit, relevant CLOVER adoption, English grammar/speaking/vocabulary, Web/Cursor readiness and future AI-agent research. Recompute all volatile facts from `40-State/CURRENT_STATE.md`; do not copy old counts from either handoff.
+
 ## Current baseline
 
 - ADR-0023 is active and retains ADR-0021/0022's session-mode and compact-study boundaries. The default `VITE_STUDY_MODE=session` must not initialize Supabase, call FSRS, write durable reviews/runs or calculate/show streak. Only wrong-card IDs live in learner/deck-scoped `sessionStorage`; refresh in one tab survives and closing the tab clears them.

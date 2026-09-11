@@ -10,7 +10,7 @@ The answer face has two compact pages: main answer plus mechanism, and a genuine
 
 Hiệp and Hoàng should build durable understanding from first principles across English, Web Systems and later domains. A successful slice lets either learner answer a fresh prompt in their own words, explain why, identify a boundary or counterexample, and apply the idea to a new situation more reliably after a week—not merely finish a lesson or recognize a choice.
 
-The owner-pasted Claude captures supply two source layers: English foundations and React principles. Their direct share URLs remain inaccessible to this runtime, so the app uses the hashed owner captures. English Core v2 now has an exact Human approval manifest; React and every future revision remain `draft`/`review` until their own approval. See `docs/CLAUDE_SOURCE_STATUS.md`.
+The owner-pasted Claude captures supply two historical source layers: English foundations and React principles. Their direct share URLs remain inaccessible to this runtime, so the app uses the hashed owner captures. English Core v2 has an exact Human approval manifest; the Claude-derived React drafts retain their own `draft`/`review` status. Independently sourced Web Systems content follows its separate approval authority, whose current facts are owned by `40-State/CURRENT_STATE.md`. See `docs/CLAUDE_SOURCE_STATUS.md`.
 
 ## MVP scope
 

@@ -12,8 +12,8 @@ This document owns the durable content preferences for Twogether. Every AI must 
 
 1. Start in simple Vietnamese and with a concrete English example. Introduce the technical label only after its job is understandable.
 2. A model answer is a **compact recall seed**: answer the prompt directly in one short statement, then add one essential example or contrast only when honest self-grading needs it. Keep precise technical labels; put the longer teaching path in `explanation` instead of repeating it in `model_answer`.
-3. One card has one bounded retrieval target. Split a card when a beginner must learn several new mechanisms before answering it.
-4. Every essential technical term must have a clickable glossary entry. A glossary may support comprehension; it must not silently replace the teaching sequence.
+3. One card has exactly one complete retrieval question that is simple, direct and clear, not merely one broad topic. It asks for one cognitive operation only. Split any prompt that asks the learner to explain a cause and also name a boundary, supply another example or perform another independent task.
+4. Every essential technical term must remain in the content and have a clickable glossary annotation. The annotation supports comprehension without becoming another retrieval target, silently replacing the teaching sequence or forcing a long paraphrase into the card.
 5. Use natural, everyday English. An intentionally unusual sentence must be marked as a counterexample or diagnostic, not presented as the normal model.
 6. A model answer demonstrates an answer the learner can imitate. It is normally one or two compact sentences or a few exact keywords, not a paragraph and not a grading rubric. Length is a review signal, not a mechanical quota.
 7. The learner's wording need not match the model. The model is one sound route, not the only accepted sentence.
@@ -27,6 +27,7 @@ This document owns the durable content preferences for Twogether. Every AI must 
 ## Main answer and transfer answer are separate
 
 - `model_answer` answers the main `prompt`.
+- Both `prompt` and `transfer_prompt` contain exactly one retrieval question.
 - `transfer_prompt` is always displayed before `transfer_answer`.
 - `transfer_answer` must answer that exact transfer prompt and explain why the example works.
 - A transfer task must be structurally comparable but genuinely different from the main task: change the people, objects, wording or situation while preserving the principle being transferred. Repeating or lightly paraphrasing the main prompt is not transfer.

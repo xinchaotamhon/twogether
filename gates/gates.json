@@ -241,7 +241,7 @@
       "required": true,
       "enabled": true,
       "introduced_by": "browser-p0-contract",
-      "invariant": "Existing browsers gain all 170 approved cards without losing history; the tree, edit-on-demand library and critical learner path remain accessible",
+      "invariant": "Existing browsers gain all currently approved built-in cards without losing history; the tree, edit-on-demand library and critical learner path remain accessible",
       "owner": "hiep",
       "evidence": "50-Evidence/concise-library-botanical-tree-2026-09-06.md"
     }

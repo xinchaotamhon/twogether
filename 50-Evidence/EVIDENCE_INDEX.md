@@ -1,5 +1,10 @@
 # Evidence Index
 
+## Authoring memory and Luna handoff — 2026-09-11
+
+- `50-Evidence/authoring-memory-and-luna-handoff-2026-09-11.md` records the one-question invariant, stable/volatile cleanup, cold-start AI rubric, checkpointed Luna programme and unchanged runtime boundary.
+- Cumulative smoke receipt `20260911T132447Z-c234995a` passed 17/17 gates, including the real Chrome contract.
+
 ## Inception evidence — 2026-08-18
 
 - `docs/CLAUDE_SOURCE_STATUS.md` records the two supplied URLs and the observed Cloudflare access failure.
