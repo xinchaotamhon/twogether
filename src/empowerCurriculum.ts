@@ -2,6 +2,7 @@ import packetJson from "../content/drafts/empower-a2-coursebook-final-review-v1.
 import approvalJson from "../content/reviews/empower-a2-knowledge-owner-approval-2026-09-04.json";
 import vocabularyApprovalJson from "../content/reviews/empower-a2-vocabulary-focus-owner-approval-2026-09-05.json";
 import transferCorrectionsJson from "../content/revisions/empower-a2-transfer-corrections-v1.json";
+import graphBoundaryRevisionJson from "../content/revisions/empower-a2-graph-boundary-v1.json";
 import { glossaryIdForLabel } from "./glossary";
 import { CONCISE_MODEL_ANSWER_OVERRIDES } from "./conciseAnswers";
 import type { CardCollection } from "./featureTypes";
@@ -48,6 +49,16 @@ const vocabularyPrefix = approval.retained_for_vocabulary_review.id_prefix;
 const transferCorrections = new Map(
   transferCorrectionsJson.overrides.map((record) => [record.card_id, record.transfer_answer]),
 );
+const graphBoundaryCardIds = new Set(graphBoundaryRevisionJson.card_ids);
+if (
+  graphBoundaryRevisionJson.schema_version !== 1 ||
+  graphBoundaryRevisionJson.operation !== "remove_owned_node_from_prerequisite_node_ids" ||
+  graphBoundaryRevisionJson.card_ids.length !== 81 ||
+  graphBoundaryCardIds.size !== 81 ||
+  packet.cards.some((card) => !graphBoundaryCardIds.has(card.id))
+) {
+  throw new Error("Empower A2 graph boundary revision không khớp 81 card nguồn.");
+}
 const knowledgeSourceCards = packet.cards.filter((card) => !card.id.startsWith(vocabularyPrefix));
 const vocabularySourceCards = packet.cards.filter((card) => card.id.startsWith(vocabularyPrefix));
 const approvedVocabularyIds = new Set(vocabularyApproval.card_ids);
@@ -91,6 +102,9 @@ function toRuntimeCard(source: CoursebookCard, status: Card["status"]): Card {
   });
   return {
     ...card,
+    prerequisite_node_ids: graphBoundaryCardIds.has(source.id)
+      ? source.prerequisite_node_ids.filter((nodeId) => nodeId !== source.node_id)
+      : [...source.prerequisite_node_ids],
     ...(transferCorrections.has(source.id)
       ? { transfer_answer: transferCorrections.get(source.id) }
       : {}),

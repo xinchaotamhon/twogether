@@ -4,9 +4,17 @@
 
 - `50-Evidence/luna-content-completion-2026-09-11.md` records the owner-input
   boundary, CLOVER project-foundation consultation, Stage 1 memory delta,
+  Stage 2 effective-runtime audit, additive Empower graph-boundary correction,
   deterministic cold-start limit and the next checkpoint.
 - Stage 1 focused receipt: `20260911T133949Z-dca8132a` passed the authoring
   route, one-question, volatile-owner and cold-start repository contract.
+- Stage 2 focused receipts: `20260911T140347Z-ef6d3b1d` and final artifact
+  `20260911T140858Z-e3831a4b` passed the effective card-quality contract with 0
+  blockers and 0 unresolved corrections.
+- Stage 2 final cumulative smoke receipt: `20260911T140907Z-8dfbb17d` passed
+  all 19 enabled smoke gates, including the browser contract.
+- Stage 2 outputs: `50-Evidence/effective-card-quality-report-2026-09-11.json`
+  and `50-Evidence/effective-card-quality-review-2026-09-11.md`.
 
 ## Authoring memory and Luna handoff — 2026-09-11
 

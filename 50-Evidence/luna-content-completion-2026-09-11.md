@@ -81,9 +81,67 @@ model comparison still requires a separately authorized isolated evaluation.
   `20260911T134231Z-cbf55133` and final cumulative smoke receipt
   `20260911T134231Z-be0cca38` pass all 18 gates on the same artifact.
 
+## Stage 2 — effective runtime-card audit
+
+### Composition boundary
+
+The audit composes the cards after the exact owner approvals and the existing
+runtime revisions, then mirrors the built-in node/edge/collection boundary. It
+does not read browser-local learner/workspace edits, alter learner state, or
+mutate raw packets and approval manifests. The machine report records the
+runtime mirror files and current packet fingerprints.
+
+### Observed issue and additive correction
+
+The immutable Empower packet listed each card's owning node as one of its own
+prerequisites. That violates the project rule that a card must not list its
+own node as a prerequisite and would make the relation semantically circular.
+The packet remains byte-identical. The additive revision
+`content/revisions/empower-a2-graph-boundary-v1.json` targets the exact stable
+81-card Empower scope and removes only the owning node from each effective
+runtime prerequisite list; genuine cross-node references remain. The runtime
+boundary applies that revision in `src/empowerCurriculum.ts`, with a focused
+unit assertion.
+
+### Final deterministic result
+
+- Effective built-in runtime: 270 cards, 31 nodes, 39 edges and 27
+  collections; 379 glossary IDs resolve.
+- Blockers: 0. Corrections/unresolved pair findings: 0. The explicit graph
+  prerequisite subgraph is acyclic, collections partition every card exactly
+  once, approval fingerprints for Empower and Web Systems match, and the Web
+  no-true-lexeme boundary remains explicit.
+- Review-only warnings: 198. They are retained with rationales in the machine
+  report: 74 bilingual token-overlap signals, 40 compact-answer length signals,
+  16 unquoted multi-question-mark signals, 67 joined-task heuristic signals,
+  and one historical English approval whose manifest predates a byte-SHA field.
+  No automatic shortening or mass prompt rewrite was performed. Quoted example
+  punctuation and URL query delimiters are excluded from the question-mark
+  heuristic.
+
+### Stage 2 verification
+
+- Focused gate `content.effective-card-quality-contract`: receipts
+  `20260911T140347Z-ef6d3b1d` and final artifact receipt
+  `20260911T140858Z-e3831a4b`, pass.
+- Focused runtime unit tests: `npm test -- --run
+  src/empowerCurriculum.test.ts --reporter=verbose`, 4/4 pass; glossary
+  contract: `npm test -- --run src/glossary.test.ts --reporter=verbose`, 3/3
+  pass.
+- Production build: `npm run build`, pass. The existing chunk-size advisory is
+  unchanged and is not a Stage 2 content failure.
+- Cumulative smoke after the final Stage 2 audit-packet change: receipt
+  `20260911T140907Z-8dfbb17d`, all 19 enabled smoke gates pass, including the
+  production-preview browser contract. The earlier same-checkpoint smoke
+  receipt `20260911T140625Z-e8847378` also passed before the final packet-only
+  rendering refinement.
+- Machine-readable findings:
+  `50-Evidence/effective-card-quality-report-2026-09-11.json`.
+- Human review packet:
+  `50-Evidence/effective-card-quality-review-2026-09-11.md`.
+
 ## Next checkpoint
 
-Run the effective-card composition audit before adding or publishing any
-content. It must report machine-readable findings and a concise semantic
-review packet, while preserving stable IDs and immutable source/approval
-bytes.
+Run Stage 3: build the evidence-backed English coverage matrix and derive the
+speaking-production correction packet before adding any new study cards. Keep
+true lexemes in item-level review and preserve the Stage 2 warning packet.

@@ -34,4 +34,12 @@ describe("Empower A2 runtime curriculum", () => {
     expect(card?.transfer_answer).toContain("library");
     expect(card?.transfer_answer).not.toContain("bank");
   });
+
+  it("does not treat the owning node as its own prerequisite", () => {
+    expect(
+      EMPOWER_ALL_CARDS.every(
+        (card) => !card.prerequisite_node_ids.includes(card.node_id),
+      ),
+    ).toBe(true);
+  });
 });

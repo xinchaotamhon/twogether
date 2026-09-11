@@ -6,7 +6,7 @@ status: active
 
 # Next Actions
 
-1. **Run Stage 2 of the checkpointed Luna programme** — audit effective composed runtime cards with machine-readable findings and semantic review before any new content is published. Continue from `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md` and the latest dated evidence packet.
+1. **Run Stage 3 of the checkpointed Luna programme** — build the evidence-backed English coverage matrix and speaking-production correction packet before adding any new study cards. Start from `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md` and the latest dated evidence packet; keep Stage 2 warnings visible and do not claim full-English coverage.
 2. **Deploy and learn now in parallel when useful** — use the current shared-principle tree and centered session flip cards. For the contest, begin with Web contracts → JavaScript → CSS/Bootstrap → React → Node/Express → MongoDB → full-stack integration. `Quên` remains a temporary same-tab list.
 3. **Correct from real learning** — find a card through search/collection/status filters, press `Sửa`, and create a versioned local correction for unclear prompts, answers, explanations or transfer.
 4. **Review only true lexemes** — keep future actual words/phrases in item review; do not send ordinary knowledge cards to review merely because a source section says “Vocabulary”.

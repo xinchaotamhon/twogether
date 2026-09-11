@@ -27,9 +27,11 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
 
 ## Next bounded work
 
-1. Continue the bounded Luna programme from `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md`
-   at the first unchecked stage; update current state and evidence after each
-   valid checkpoint.
+1. Continue the bounded Luna programme at Stage 3 in
+   `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md`: build the English coverage
+   matrix and speaking-production correction packet before adding study cards.
+   Read the Stage 2 machine report/review packet and update current state and
+   evidence after the next valid checkpoint.
 2. Let Hiệp study the current published content; for the contest, use the
    learning order recorded in `40-State/CURRENT_STATE.md` rather than treating
    card count as coding readiness.

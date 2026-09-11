@@ -55,6 +55,21 @@
       "invariant": "Standard adoption is traceable but not a runtime dependency"
     },
     {
+      "id": "content.effective-card-quality-contract",
+      "description": "The composed built-in runtime has resolved, approved, provenance-linked cards and an acyclic knowledge graph",
+      "tier": "smoke",
+      "command": ["{python}", "tools/audit_effective_cards.py"],
+      "cwd": ".",
+      "timeout_seconds": 30,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "luna-content-completion-stage-2",
+      "invariant": "Effective cards are checked after packet, approval and additive revision composition; blockers and unresolved pair corrections cannot enter the built-in study artifact",
+      "owner": "hiep",
+      "evidence": "50-Evidence/effective-card-quality-review-2026-09-11.md"
+    },
+    {
       "id": "foundation.resource-records",
       "description": "Adopted resources and candidates have valid schemas",
       "tier": "smoke",
