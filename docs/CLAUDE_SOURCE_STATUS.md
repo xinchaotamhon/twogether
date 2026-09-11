@@ -9,11 +9,12 @@
 
 The direct share URLs remain unverified by the unauthenticated runtime; no document claims the URLs themselves were opened. The owner supplied the two 2026-08-18 pasted-text captures and a fuller English `claude.md` capture on 2026-08-25. All three were read and hashed locally. Therefore the relevant source content is captured by owner paste/download, while the immutable raw files remain outside this repository.
 
-The immutable raw attachments remain outside this repository. Only hashes and derived, non-verbatim summaries are stored under `content/sources/`. Therefore:
+The immutable raw attachments remain outside this repository. Only hashes and
+derived, non-verbatim summaries are stored under `content/sources/`. Therefore:
 
 - the fuller English capture resolves the earlier fifth pillar as high-frequency vocabulary/chunks; `content/sources/claude-english-owner-capture-2026-08-25.md` records the non-verbatim transformation and qualifications;
 - the React capture contains a principle ladder from state snapshots to reconciliation, purity, and Hook constraints;
-- `content/drafts/core-curriculum-drafts-v2.json` remains historical source provenance; the active English runtime is derived from the 89-card beginner packet plus Hiệp's exact 2026-09-01 approval manifest. The ten React cards remain draft history.
+- `content/drafts/core-curriculum-drafts-v2.json` remains historical source provenance; current runtime composition and approval totals are owned by `40-State/CURRENT_STATE.md` and the exact manifests.
 
 The direct-link status is not evidence that the links are invalid or that content is absent. The owner captures remove the source-content blocker for draft authoring while preserving provenance and avoiding raw private chat in Git.
 

@@ -1,8 +1,11 @@
 # Learning Algorithm Decision
 
-## Temporary session override — 2026-09-04
+## Runtime boundary
 
-`VITE_STUDY_MODE=session` is currently the default. It does not call the FSRS scheduler, persist review/run events, calculate streak or initialize Supabase. `Quên` adds the current card ID to `twogether.session.forgotten.<learner>.<collection>` and `Nhớ` removes it; this list survives refresh in the same tab only. After one pass, `Ôn lại … câu Quên` creates a finite pass over only that list; remembered cards leave the next repair pass. Free navigation and shuffle are exploration controls and never manufacture completion. The FSRS design below is retained intact for explicit later reactivation with `VITE_STUDY_MODE=fsrs`.
+The active scheduler and persistence mode are volatile facts owned by
+`40-State/CURRENT_STATE.md`. The FSRS design below remains the durable target;
+any temporary session-only adapter is a reversible implementation state and
+must preserve the history and rollback boundary described here.
 
 ## Decision
 

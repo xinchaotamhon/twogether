@@ -85,7 +85,7 @@ Capture the source separately, hash it, and write a transformation note. Do not 
 
 Current packet identities, approval status, runtime totals and active collection counts belong only in `40-State/CURRENT_STATE.md`. Source status and capture limitations belong in `docs/CLAUDE_SOURCE_STATUS.md`; exact approval evidence belongs beside the immutable review manifests. Do not duplicate those volatile facts in this authoring contract.
 
-The stable rule is independent of the active curriculum: keep every imported review packet immutable, bind publication to recorded Human or standing-policy authority, compose corrections through additive revisions, and retain historical packets as provenance rather than runtime authority. Future true lexeme packets always use their own item-review queue and exact approval.
+The stable rule is independent of the active curriculum: keep every imported review packet immutable, bind publication to recorded Human or standing-policy authority, compose corrections through additive, versioned revisions, and retain historical packets as provenance rather than runtime authority. Future true lexeme packets always use their own item-review queue and exact approval.
 
 ## Historical lens for a field
 

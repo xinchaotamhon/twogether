@@ -1,10 +1,11 @@
 # Product Contract
 
-## Temporary active study override — 2026-09-04
+## Runtime boundary
 
-The current default build is intentionally simpler than the durable target below. A deck opens as one centered, non-scrolling flip-card frame over a dimmed tree. Learners can go backward/forward, drag or swipe, jump to any position and shuffle. `Nhớ`/`Quên` update only a per-learner, per-deck wrong-card list in `sessionStorage`; Supabase, FSRS, streak, durable runs and the Progress page are inactive. Existing history and implementation remain preserved behind `VITE_STUDY_MODE=fsrs`.
-
-The answer face has two compact pages: main answer plus mechanism, and a genuinely new but structurally related transfer situation plus its worked answer. Known technical words remain in the text and are clickable in every section. The misconception field remains in data but `Dễ nhầm` is not displayed.
+The active runtime mode, published totals and temporary presentation deviations
+are volatile facts owned by `40-State/CURRENT_STATE.md`. This contract defines
+the intended learning loop and the durable product boundaries; it does not
+turn a current build snapshot into product doctrine.
 
 ## Intended outcome
 

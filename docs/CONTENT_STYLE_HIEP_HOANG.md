@@ -62,7 +62,11 @@ When Hiệp says content is unsuitable:
 5. For a substantial, uncertain or high-impact batch, use independent fresh-beginner and skeptical-content review stances. Do not call extra agents mechanically when the change is small and deterministic; never trade content quality for quota savings.
 6. Follow the review boundary below: true lexemes require Hiệp's item approval; source-linked non-lexeme knowledge may publish under his standing policy only after the recorded gates. AI review and passing tests never expand that policy or count as approval of a new lexeme.
 
-An explicit Human scope decision may approve a mechanically identifiable class of cards rather than every ID. The approval record must fingerprint the immutable packet and state exact inclusion rules/counts. Hiệp first approved 74 Empower A2 cards by scope, then explicitly approved the remaining seven `coursebook-a2-vocab-*` IDs. Both manifests remain beside the unchanged source packet.
+An explicit Human scope decision may approve a mechanically identifiable class
+of cards rather than every ID. The approval record must fingerprint the
+immutable packet and state exact inclusion rules/counts. Approval totals and
+the exact manifests remain beside the unchanged source packet and are owned as
+current state by `40-State/CURRENT_STATE.md`, not by this style guide.
 
 ## What “only review new words” means
 

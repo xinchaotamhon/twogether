@@ -1,5 +1,13 @@
 # Evidence Index
 
+## Luna content-completion programme — 2026-09-11
+
+- `50-Evidence/luna-content-completion-2026-09-11.md` records the owner-input
+  boundary, CLOVER project-foundation consultation, Stage 1 memory delta,
+  deterministic cold-start limit and the next checkpoint.
+- Stage 1 focused receipt: `20260911T133949Z-dca8132a` passed the authoring
+  route, one-question, volatile-owner and cold-start repository contract.
+
 ## Authoring memory and Luna handoff — 2026-09-11
 
 - `50-Evidence/authoring-memory-and-luna-handoff-2026-09-11.md` records the one-question invariant, stable/volatile cleanup, cold-start AI rubric, checkpointed Luna programme and unchanged runtime boundary.

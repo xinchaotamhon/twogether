@@ -1,8 +1,14 @@
 # Architecture and Data Boundaries
 
-## Active runtime switch — 2026-09-04
+## Runtime activation boundary
 
-The shipped default is temporarily `VITE_STUDY_MODE=session`. In this mode the app does not construct the Supabase client and does not read or write FSRS, review events, runs or streak. It keeps only wrong-card IDs in tab-scoped `sessionStorage`. This is an owner-requested reversible presentation/content phase, not a replacement backend decision. `VITE_STUDY_MODE=fsrs` restores the durable adapter path; cloud additionally requires an additive migration for the 81 Empower and 100 Web Systems cards plus real security tests, because its prepared seed is still the older 89-card Core checkpoint. Do not delete old local/cloud history during either transition.
+The active runtime mode, current content totals and cloud activation status are
+volatile facts owned by `40-State/CURRENT_STATE.md`. The repository preserves a
+reversible session adapter and a dormant durable adapter path; this architecture
+document defines their boundaries without asserting which one is active. Any
+future cloud activation requires an additive migration for the then-current
+approved content and real security tests. Never delete old local/cloud history
+during a mode transition.
 
 ## Proposed MVP stack
 

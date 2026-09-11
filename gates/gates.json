@@ -29,6 +29,19 @@
       "invariant": "Routine continuation is recoverable without Vault access"
     },
     {
+      "id": "foundation.authoring-memory-contract",
+      "description": "Authoring route, one-question rubric, volatile owner and cold-start boundary are internally consistent",
+      "tier": "smoke",
+      "command": ["{python}", "tools/check_authoring_memory.py"],
+      "cwd": ".",
+      "timeout_seconds": 20,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "luna-content-completion-stage-1",
+      "invariant": "A fresh reader can route to the authoring contract and current state without inheriting volatile counts or unproven model capability"
+    },
+    {
       "id": "foundation.standard-adoption",
       "description": "Pinned standard provenance is present and routine continuation is local",
       "tier": "smoke",

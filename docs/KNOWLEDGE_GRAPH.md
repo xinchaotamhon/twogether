@@ -56,6 +56,9 @@ As of ADR-0022, the renderer chooses one deterministic incoming `part_of` or `pr
 
 Every non-selected legitimate relation remains in the data and accessible table. It is hidden from the default canvas to prevent a web of dashed/solid lines; pressing `i` on a node opens `Liên kết học thêm` and names the actual relation (`nền nên học trước`, `mọc từ`, `đối chiếu`, `áp dụng`). Adding or moving a legitimate edge may therefore reflow the presentation without changing card IDs or learner history.
 
-All 81 Empower cards are now published. Their seven Vocabulary Focus cards sit as the studyable leaf `Từ vựng trong ngữ cảnh` beneath `Lexicon as a Network`; there is no pending review branch until a future true lexeme packet is created.
+Coursebook-derived usage cards can sit as the studyable leaf `Từ vựng trong
+ngữ cảnh` beneath `Lexicon as a Network`; a source heading does not by itself
+make a card a true-lexeme review item. Current publication totals and review
+status are owned by `40-State/CURRENT_STATE.md` and the exact manifests.
 
 Web Systems is one end-to-end domain, not seven disconnected technology roots. Its graph follows browser/representation → JavaScript/state/event → HTTP boundary → Node/Express → MongoDB → response/rendered feedback. React, CSS, Bootstrap and MongoDB keep their own branches, while integration nodes depend on several of them. Physics may later connect as another application of modeling, constraints and evidence; it is not declared as a prerequisite of language or software.
