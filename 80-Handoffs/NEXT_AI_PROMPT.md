@@ -21,8 +21,8 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
   base-card boundary; true lexemes remain item-level Human review, while
   source-linked non-lexeme knowledge follows the recorded standing policy and
   its gates.
-- Keep the zero-cost personal deployment constraint absolute. Do not spend
-  money, enable paid features, request notifications, deploy, or change cloud
+- Keep the zero-cost personal deployment constraint absolute. Do not spend money,
+  enable paid features, request notifications, deploy, or change cloud
   authority without a new explicit owner decision.
 
 ## Next bounded work

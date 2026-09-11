@@ -74,8 +74,12 @@ model comparison still requires a separately authorized isolated evaluation.
 - Focused gate: `foundation.authoring-memory-contract`, receipts
   `20260911T133949Z-dca8132a` and final post-update
   `20260911T134032Z-226f1f80`, pass.
-- Expected cumulative gate after the checkpoint: all existing gates plus the
-  new authoring-memory gate must pass on the same artifact.
+- The first post-commit smoke run `20260911T134052Z-809afa29` correctly
+  caught one documentation-interface regression: a required zero-cost
+  invariant was split across a Markdown line break. The handoff was repaired
+  without weakening the gate. Deployment focused receipt
+  `20260911T134231Z-cbf55133` and final cumulative smoke receipt
+  `20260911T134231Z-be0cca38` pass all 18 gates on the same artifact.
 
 ## Next checkpoint
 
