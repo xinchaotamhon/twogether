@@ -180,8 +180,41 @@ unit assertion.
   broader verb-pattern coverage are partial, pronunciation/production need
   live feedback, and reported speech is not covered.
 
+## Stage 5 — Web Systems readiness and six-lab plan
+
+### Changes
+
+- Added `50-Evidence/web-systems-readiness-matrix-2026-09-11.json` and its
+  human-readable review. It binds the 100-card Web packet, its approval and
+  source-registry fingerprints, the Bootstrap 5.3/Express 5/current React/
+  native Mongo driver boundaries, and fresh official documentation checks.
+- The matrix covers 11 areas: one is covered at mechanism level and ten are
+  partial because executable evidence is still needed. It explicitly calls
+  out semantic forms/accessibility, async cancellation, validation/authz,
+  database safety/performance, observability and generated-diff review.
+- Added the separate plan-only
+  `50-Evidence/web-systems-lab-plan-2026-09-11.json` and Markdown surface.
+  Six local synthetic-data labs span browser, React, Express, MongoDB,
+  vertical integration and Cursor-generated diff review. Every lab has at
+  least five acceptance tests and five review checks; all have
+  `implemented: false` and are excluded from runtime.
+- No Web card, glossary item, packet, approval manifest, UI, learner data,
+  cloud setting or deployment changed in this checkpoint.
+
+### Stage 5 verification
+
+- Focused gate `content.web-systems-readiness-contract`: receipt
+  `20260911T144647Z-56ac7768`, pass.
+- The focused checker recomputes the immutable Web packet shape as 100 cards,
+  20 nodes, 25 edges and 9 collections, matches all row evidence to stable
+  card IDs and official sources, and validates the six-lab linkage.
+- Readiness result: guided labs can begin locally; confident approval of
+  Cursor-generated code is not yet supported because Lab 6 and the other
+  failure/observability evidence are not implemented.
+
 ## Next checkpoint
 
-Run Stage 5: build the Web Systems breadth/readiness matrix and six-lab plan
-from the current effective cards and official version boundaries. Keep the
-English matrix and item-review queue intact while doing so.
+Run Stage 6: research and plan the AI-agent branch through official
+Microsoft, Anthropic, OpenAI, Model Context Protocol and OWASP sources using
+the repository resource-adoption process. Keep the Web plan separate from
+published cards and keep the English matrix and item-review queue intact.

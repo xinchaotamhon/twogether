@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "artifact_id": "web-systems-readiness-matrix-2026-09-11",
+  "created_at": "2026-09-11",
+  "status": "readiness_audit_complete_lab_bound",
+  "purpose": "Audit the effective Web Systems content against the contest stack and current official documentation without treating flashcard counts as implementation proof.",
+  "publication_boundary": {
+    "runtime_cards_changed": false,
+    "runtime_inclusion": "evidence_only",
+    "lexeme_queue_changed": false,
+    "learner_data_touched": false,
+    "deploy_or_cloud_changed": false
+  },
+  "effective_snapshot": {
+    "web_packet_id": "web-systems-generative-core-v1",
+    "web_packet_sha256": "5aa895f9baf77476759e0a59acdd2c4db2b2c7647cbdff9a2b331b15fe468ca4",
+    "web_approved_card_count": 100,
+    "web_node_count": 20,
+    "web_edge_count": 25,
+    "web_collection_count": 9,
+    "built_in_card_count": 270,
+    "built_in_node_count": 31,
+    "built_in_edge_count": 39,
+    "built_in_collection_count": 27,
+    "count_boundary": "Recomputed from the current built-in composition during the checkpoint; no learner-local cards are included."
+  },
+  "source_version_boundary": {
+    "registry_path": "content/sources/web-systems-official-sources-v1.json",
+    "registry_sha256": "32649e724e81ed44c492ff2f4b4b8ae685a5b92a380d0048ab753e2084948c2b",
+    "registry_captured_at": "2026-09-08",
+    "audit_accessed_at": "2026-09-11",
+    "packet_approval_manifest": "content/reviews/web-systems-generative-core-v1-standing-approval-2026-09-08.json",
+    "packet_approval_manifest_sha256": "aa18fb9ab8106dd47c9b154ff854c47c0e9e499acafd0e91788c3f8898940eab",
+    "version_boundaries": {
+      "bootstrap": "5.3.x; the official site reported 5.3.8 when the registry was captured",
+      "express": "5.x guide and Promise-error behavior; Express 4 is not silently substituted",
+      "react": "current public React Learn contract at audit time; no router/framework assumption",
+      "mongodb": "MongoDB manual plus official Node.js driver; no Mongoose assumption",
+      "browser": "living MDN HTML/CSS/Fetch guidance; verify browser behavior in the lab"
+    },
+    "supplemental_official_sources": [
+      {
+        "id": "official-mdn-html-accessibility",
+        "title": "MDN HTML: A good basis for accessibility",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML",
+        "authority": "MDN",
+        "accessed_at": "2026-09-11",
+        "version_or_boundary": "living documentation",
+        "use": "semantic elements, keyboard affordances, labels, source order and text alternatives"
+      },
+      {
+        "id": "official-mdn-forms-structure",
+        "title": "MDN How to structure a web form",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/How_to_structure_a_web_form",
+        "authority": "MDN",
+        "accessed_at": "2026-09-11",
+        "version_or_boundary": "living documentation",
+        "use": "form, fieldset, legend and label semantics; browser and assistive-technology behavior"
+      },
+      {
+        "id": "official-bootstrap-accessibility",
+        "title": "Bootstrap 5.3 Accessibility",
+        "url": "https://getbootstrap.com/docs/5.3/getting-started/accessibility/",
+        "authority": "Bootstrap",
+        "accessed_at": "2026-09-11",
+        "version_or_boundary": "Bootstrap 5.3 documentation",
+        "use": "author markup/ARIA responsibility, component limitations, contrast and reduced motion"
+      },
+      {
+        "id": "official-react-managing-state",
+        "title": "React Managing State",
+        "url": "https://react.dev/learn/managing-state",
+        "authority": "React",
+        "accessed_at": "2026-09-11",
+        "version_or_boundary": "current public React Learn contract",
+        "use": "state ownership, derived state, reducers and context"
+      },
+      {
+        "id": "official-react-lifecycle-effects",
+        "title": "React Lifecycle of Reactive Effects",
+        "url": "https://react.dev/learn/lifecycle-of-reactive-effects",
+        "authority": "React",
+        "accessed_at": "2026-09-11",
+        "version_or_boundary": "current public React Learn contract",
+        "use": "Effects as synchronization with external systems and dependency reasoning"
+      }
+    ],
+    "source_observations": [
+      {
+        "source_id": "official-mdn-html-accessibility",
+        "kind": "source_fact",
+        "observation": "Semantic HTML supplies built-in browser and accessibility affordances; keyboard behavior and labels still need explicit verification in the page."
+      },
+      {
+        "source_id": "official-mdn-forms-structure",
+        "kind": "source_fact",
+        "observation": "Form structure, labels and field grouping are semantic contracts, not styling conveniences; nested forms are invalid."
+      },
+      {
+        "source_id": "official-bootstrap-accessibility",
+        "kind": "source_fact",
+        "observation": "Bootstrap does not make arbitrary markup accessible automatically; the author remains responsible for semantics, ARIA, contrast and motion choices."
+      },
+      {
+        "source_id": "official-react-snapshot",
+        "kind": "source_fact",
+        "observation": "Each React render gives handlers a state snapshot, so event timing and updater choice must be tested rather than guessed from mutable-variable intuition."
+      },
+      {
+        "source_id": "official-react-effects",
+        "kind": "source_fact",
+        "observation": "An Effect synchronizes with an external system and cleanup runs before re-synchronization or unmount; an interaction-specific action belongs in an event handler."
+      },
+      {
+        "source_id": "official-node-event-loop",
+        "kind": "source_fact",
+        "observation": "Long synchronous work blocks the event loop and can reduce throughput or enable denial of service; async syntax alone does not make CPU work non-blocking."
+      },
+      {
+        "source_id": "official-express-errors",
+        "kind": "source_fact",
+        "observation": "Express 5 forwards rejected Promises from returned async handlers to error handling, but security, validation and response-boundary decisions remain application responsibilities."
+      },
+      {
+        "source_id": "official-mongodb-transactions",
+        "kind": "source_fact",
+        "observation": "Single-document writes are atomic; multi-document transactions are for invariants that genuinely span documents and should not be used by reflex."
+      },
+      {
+        "source_id": "official-mongodb-pool",
+        "kind": "source_fact",
+        "observation": "A MongoClient owns connection pools, so reusing a client avoids creating a new connection path for every request."
+      },
+      {
+        "source_id": "official-mongodb-indexes",
+        "kind": "source_fact",
+        "observation": "Indexes reduce query scanning at storage and write-maintenance cost; the access pattern and measured query shape determine whether an index helps."
+      },
+      {
+        "source_id": "official-mdn-fetch",
+        "kind": "source_fact",
+        "observation": "fetch can resolve for an HTTP error response, so an API client must inspect status/ok and test error parsing explicitly."
+      }
+    ]
+  },
+  "readiness_claim": {
+    "guided_labs": {
+      "status": "supported_to_begin",
+      "basis": [
+        "The current stack has source-linked cards for the browser-to-React-to-HTTP-to-Mongo flow.",
+        "The six labs define small scopes, explicit acceptance tests and a review checklist.",
+        "The labs can be implemented locally without cloud activation, deployment or learner data."
+      ]
+    },
+    "confident_cursor_generated_code_approval": {
+      "status": "not_yet_supported",
+      "reason": "The cards contain diagnosis and acceptance principles but no observed generated-diff review, fault-injection run, test-set result or observability evidence."
+    },
+    "mastery_boundary": "No readiness status here proves timed coding skill, accessibility conformance, security correctness, long-term retention or production deployment readiness."
+  },
+  "coverage_summary": {
+    "covered": 1,
+    "partial": 10,
+    "not_covered": 0,
+    "high_risk_gaps": 6,
+    "interpretation": "Covered means the mechanism is represented in the effective cards; partial means a runnable lab is still required for the named boundary."
+  },
+  "rows": [
+    {
+      "id": "html-semantics-forms-a11y",
+      "title": "HTML semantics, forms and accessibility",
+      "classification": "trunk",
+      "priority": "P0",
+      "status": "partial",
+      "effective_card_ids": ["web-core-002", "web-core-007", "web-core-038", "web-core-091", "web-core-093"],
+      "covered_targets": ["layer responsibility", "client/server validation boundary", "semantic control and focus concerns", "representation changes across the full-stack flow"],
+      "gap_targets": ["semantic document structure", "label/fieldset/legend associations", "native browser validity and DOM event behavior", "keyboard and accessible-name verification"],
+      "source_refs": ["web-systems-official-sources-v1", "official-mdn-web", "official-mdn-fetch", "official-mdn-html-accessibility", "official-mdn-forms-structure", "official-bootstrap-accessibility"],
+      "lab_ids": ["web-lab-01-browser-form", "web-lab-05-vertical-slice"],
+      "readiness_note": "Enough to begin a browser form lab; not enough to approve accessibility from visual appearance or card recall."
+    },
+    {
+      "id": "css-system",
+      "title": "CSS cascade, layout and responsive constraints",
+      "classification": "major_branch",
+      "priority": "P1",
+      "status": "covered",
+      "effective_card_ids": ["web-core-027", "web-core-028", "web-core-029", "web-core-030", "web-core-031", "web-core-032", "web-core-033", "web-core-034", "web-core-035", "web-core-036", "web-core-037", "web-core-038", "web-core-039"],
+      "covered_targets": ["cascade and specificity", "inheritance and box model", "flow, Flexbox and Grid", "responsive constraints", "DevTools diagnosis and accessibility boundary"],
+      "gap_targets": ["broad property coverage", "cross-browser edge cases", "measured layout performance"],
+      "source_refs": ["web-systems-official-sources-v1", "official-mdn-css", "official-mdn-css-box", "official-mdn-responsive"],
+      "lab_ids": ["web-lab-01-browser-form", "web-lab-06-generated-diff-review"],
+      "readiness_note": "The mechanism set is sufficient to start layout work; a lab still supplies browser evidence for a particular design."
+    },
+    {
+      "id": "javascript-language-and-browser-async",
+      "title": "JavaScript values, identity, async work and browser network",
+      "classification": "major_branch",
+      "priority": "P0",
+      "status": "partial",
+      "effective_card_ids": ["web-core-009", "web-core-010", "web-core-011", "web-core-012", "web-core-013", "web-core-014", "web-core-015", "web-core-016", "web-core-017", "web-core-018", "web-core-019", "web-core-020", "web-core-021", "web-core-022", "web-core-023", "web-core-024", "web-core-025", "web-core-026"],
+      "covered_targets": ["values and coercion", "scope and closures", "object identity and mutation", "errors and modules", "Promises, event loop and HTTP status"],
+      "gap_targets": ["DOM tree and event propagation", "cancellation and timeout policy", "browser-side test evidence for async race behavior"],
+      "source_refs": ["web-systems-official-sources-v1", "official-mdn-js", "official-mdn-fetch"],
+      "lab_ids": ["web-lab-01-browser-form", "web-lab-02-react-crud", "web-lab-03-express-api"],
+      "readiness_note": "Enough to begin small browser and API labs; asynchronous correctness still needs observed race and cancellation tests."
+    },
+    {
+      "id": "bootstrap-5-3",
+      "title": "Bootstrap 5.3 grid, utilities, components and customization",
+      "classification": "exam_stack_layer",
+      "priority": "P1",
+      "status": "partial",
+      "effective_card_ids": ["web-core-040", "web-core-041", "web-core-042", "web-core-043", "web-core-044", "web-core-045"],
+      "covered_targets": ["container/row/column/gutter model", "mobile-first breakpoint reasoning", "utility cascade", "React versus Bootstrap JavaScript ownership"],
+      "gap_targets": ["component-specific accessibility", "customization through the Utility API", "contrast and reduced-motion verification", "component lifecycle integration in a real page"],
+      "source_refs": ["web-systems-official-sources-v1", "official-bootstrap-grid", "official-bootstrap-js", "official-bootstrap-utilities", "official-bootstrap-accessibility"],
+      "lab_ids": ["web-lab-01-browser-form", "web-lab-02-react-crud"],
+      "readiness_note": "The pinned 5.3 boundary is explicit and enough to begin; component behavior must be tested in the page that owns the state."
+    },
+    {
+      "id": "react-current-public-model",
+      "title": "React render, state, identity, Effects, forms and data flow",
+      "classification": "major_branch",
+      "priority": "P0",
+      "status": "partial",
+      "effective_card_ids": ["web-core-046", "web-core-047", "web-core-048", "web-core-049", "web-core-050", "web-core-051", "web-core-052", "web-core-053", "web-core-054", "web-core-055", "web-core-056", "web-core-057", "web-core-058", "web-core-059", "web-core-060", "web-core-061", "web-core-062", "web-core-063", "web-core-064", "web-core-065"],
+      "covered_targets": ["declarative rendering", "snapshot state and updater functions", "immutable state and ownership", "stable keys and identity", "controlled input", "event versus Effect", "cleanup, refs, reducers, context and race diagnosis"],
+      "gap_targets": ["measured performance boundaries", "component test evidence", "real network cancellation and retry behavior", "review of a generated React diff"],
+      "source_refs": ["web-systems-official-sources-v1", "official-react-ui", "official-react-state", "official-react-snapshot", "official-react-purity", "official-react-effects", "official-react-managing-state", "official-react-lifecycle-effects"],
+      "lab_ids": ["web-lab-02-react-crud", "web-lab-05-vertical-slice", "web-lab-06-generated-diff-review"],
+      "readiness_note": "The current public mental model is strong enough for a guided CRUD lab; it does not certify performance or generated-code judgment."
+    },
+    {
+      "id": "node-runtime",
+      "title": "Node.js runtime, modules, asynchronous I/O and configuration",
+      "classification": "major_branch",
+      "priority": "P0",
+      "status": "partial",
+      "effective_card_ids": ["web-core-066", "web-core-067", "web-core-068", "web-core-069", "web-core-070", "web-core-071", "web-core-072"],
+      "covered_targets": ["language versus host runtime", "browser/Node API boundary", "ESM/CommonJS boundary", "event loop and streams", "server-only environment secrets"],
+      "gap_targets": ["process-level error and shutdown handling", "configuration validation", "request timeout and cancellation policy", "observed event-loop and security evidence"],
+      "source_refs": ["web-systems-official-sources-v1", "official-node-about", "official-node-event-loop", "official-node-esm", "official-node-http"],
+      "lab_ids": ["web-lab-03-express-api", "web-lab-04-mongodb-driver", "web-lab-06-generated-diff-review"],
+      "readiness_note": "Enough to start a local API; configuration and failure behavior must be made observable before approval."
+    },
+    {
+      "id": "express-5-api-boundary",
+      "title": "Express 5 routing, middleware, validation, errors and security",
+      "classification": "exam_stack_layer",
+      "priority": "P0",
+      "status": "partial",
+      "effective_card_ids": ["web-core-073", "web-core-074", "web-core-075", "web-core-076", "web-core-077", "web-core-078", "web-core-079", "web-core-080", "web-core-093", "web-core-097"],
+      "covered_targets": ["route and middleware order", "params/query/body boundaries", "parser versus validation", "404 versus error handling", "Express 5 rejected Promise path", "CORS/authentication/authorization distinction"],
+      "gap_targets": ["concrete schema validation", "authorization tests for ownership", "secure defaults and failure redaction", "API test suite and fault injection"],
+      "source_refs": ["web-systems-official-sources-v1", "official-express-routing", "official-express-middleware", "official-express-errors", "official-express-security", "official-node-http"],
+      "lab_ids": ["web-lab-03-express-api", "web-lab-05-vertical-slice", "web-lab-06-generated-diff-review"],
+      "readiness_note": "The conceptual API pipeline is present; no confident approval should happen before invalid input, unauthorized ownership and error paths are executed."
+    },
+    {
+      "id": "mongodb-native-driver",
+      "title": "MongoDB documents, queries, indexes and atomicity with the native driver",
+      "classification": "exam_stack_layer",
+      "priority": "P0",
+      "status": "partial",
+      "effective_card_ids": ["web-core-081", "web-core-082", "web-core-083", "web-core-084", "web-core-085", "web-core-086", "web-core-087", "web-core-088", "web-core-089", "web-core-090", "web-core-093", "web-core-095", "web-core-097"],
+      "covered_targets": ["access-pattern modelling", "embed versus reference", "ObjectId boundary", "filter/projection/cursor", "$set versus replacement/upsert", "index trade-off", "aggregation", "single-document atomicity versus transactions", "client pool reuse"],
+      "gap_targets": ["unique-index behavior", "database schema validation", "operator injection defense", "explain-based performance evidence", "transaction retry and failure tests"],
+      "source_refs": ["web-systems-official-sources-v1", "official-mongodb-modeling", "official-mongodb-embedding", "official-mongodb-referencing", "official-mongodb-query", "official-mongodb-indexes", "official-mongodb-aggregation", "official-mongodb-transactions", "official-mongodb-pool"],
+      "lab_ids": ["web-lab-04-mongodb-driver", "web-lab-05-vertical-slice", "web-lab-06-generated-diff-review"],
+      "readiness_note": "The model is enough to begin a local native-driver lab; safety and performance claims require a local test database and recorded query evidence."
+    },
+    {
+      "id": "http-rest-and-trust-boundaries",
+      "title": "HTTP/REST, status codes, CORS, identity and end-to-end contracts",
+      "classification": "trunk",
+      "priority": "P0",
+      "status": "partial",
+      "effective_card_ids": ["web-core-003", "web-core-004", "web-core-005", "web-core-006", "web-core-007", "web-core-008", "web-core-091", "web-core-092", "web-core-093", "web-core-095", "web-core-097", "web-core-098", "web-core-099"],
+      "covered_targets": ["request/response representation", "statelessness and session concept", "JSON boundary", "CRUD status contract", "validation layers", "stable identity across boundaries", "CORS/auth/authz/secrets"],
+      "gap_targets": ["cookie/session lifecycle", "CSRF and same-site decisions", "contract tests across success and failure", "timeouts and retries at every boundary"],
+      "source_refs": ["web-systems-official-sources-v1", "official-mdn-web", "official-mdn-fetch", "official-express-security"],
+      "lab_ids": ["web-lab-03-express-api", "web-lab-05-vertical-slice", "web-lab-06-generated-diff-review"],
+      "readiness_note": "The full flow is traceable; the lab must make trust-boundary failures visible instead of accepting a happy-path response."
+    },
+    {
+      "id": "testing-debugging-git-ops",
+      "title": "Testing, debugging, Git review, configuration, secrets and observability",
+      "classification": "later_branch",
+      "priority": "P0",
+      "status": "partial",
+      "effective_card_ids": ["web-core-039", "web-core-072", "web-core-099", "web-core-100"],
+      "covered_targets": ["DevTools diagnosis", "secret boundary", "evidence-led performance diagnosis", "acceptance criteria for a mini-app"],
+      "gap_targets": ["automated unit/API/browser tests", "Git diff review", "structured logs and request correlation", "fault injection", "deployment configuration review without deployment"],
+      "source_refs": ["web-systems-official-sources-v1", "official-mdn-html-accessibility", "official-node-event-loop", "official-express-security", "official-mongodb-indexes"],
+      "lab_ids": ["web-lab-06-generated-diff-review"],
+      "readiness_note": "This is the largest approval gap: the cards name evidence but the repository has no observed generated-diff review or lab result yet."
+    },
+    {
+      "id": "cursor-generated-diff-judgment",
+      "title": "Reviewing Cursor-generated code for correctness and risk",
+      "classification": "later_branch",
+      "priority": "P0",
+      "status": "partial",
+      "effective_card_ids": ["web-core-039", "web-core-099", "web-core-100"],
+      "covered_targets": ["diagnose a violated contract", "require evidence before accepting a slow path", "define explicit acceptance criteria"],
+      "gap_targets": ["read a small generated diff line by line", "check authorization and injection boundaries", "check async cleanup/idempotency", "run tests and reject missing cases", "record an accept/reject decision with evidence"],
+      "source_refs": ["web-systems-official-sources-v1", "official-node-event-loop", "official-express-security", "official-mongodb-indexes", "official-bootstrap-accessibility"],
+      "lab_ids": ["web-lab-06-generated-diff-review"],
+      "readiness_note": "Partial card coverage gives a review vocabulary; only the planned diff-review lab can produce evidence for this judgment skill."
+    }
+  ],
+  "high_risk_gap_register": [
+    {
+      "id": "gap-browser-a11y-form",
+      "risk": "A visually correct form can still have broken semantics, keyboard access or native validation.",
+      "addressed_by": ["web-lab-01-browser-form"],
+      "status": "planned_not_implemented"
+    },
+    {
+      "id": "gap-async-cancellation-race",
+      "risk": "Late responses and uncancelled work can overwrite current intent or leak resources.",
+      "addressed_by": ["web-lab-02-react-crud", "web-lab-03-express-api"],
+      "status": "planned_not_implemented"
+    },
+    {
+      "id": "gap-api-validation-authorization",
+      "risk": "Client checks and route shape do not prove server-side ownership or invariant enforcement.",
+      "addressed_by": ["web-lab-03-express-api", "web-lab-05-vertical-slice"],
+      "status": "planned_not_implemented"
+    },
+    {
+      "id": "gap-database-injection-index-atomicity",
+      "risk": "A happy-path CRUD call does not prove safe operators, uniqueness, query cost or correct atomic boundary.",
+      "addressed_by": ["web-lab-04-mongodb-driver", "web-lab-05-vertical-slice"],
+      "status": "planned_not_implemented"
+    },
+    {
+      "id": "gap-generated-diff-review",
+      "risk": "Generated code may pass a happy path while weakening auth, error handling, secrets or tests.",
+      "addressed_by": ["web-lab-06-generated-diff-review"],
+      "status": "planned_not_implemented"
+    },
+    {
+      "id": "gap-observability-and-regression",
+      "risk": "Without repeatable tests and evidence, a fix can hide a regression or misplace a performance diagnosis.",
+      "addressed_by": ["web-lab-06-generated-diff-review"],
+      "status": "planned_not_implemented"
+    }
+  ],
+  "lab_plan": {
+    "path": "50-Evidence/web-systems-lab-plan-2026-09-11.json",
+    "lab_count": 6,
+    "status": "planned_separate_from_runtime_cards"
+  }
+}

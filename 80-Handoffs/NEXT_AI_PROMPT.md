@@ -27,21 +27,25 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
 
 ## Next bounded work
 
-1. Continue the bounded Luna programme at Stage 5 in
-   `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md`: build the Web Systems
-   breadth/readiness matrix and six-lab plan from official current sources.
-   Read the Stage 3 English matrix, speaking-production packet, and
-   item-review queue before adding anything; update current state and evidence
-   after the next valid checkpoint.
+1. Continue the bounded Luna programme at Stage 6 in
+   `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md`: research the AI-agent
+   branch through official Microsoft, Anthropic, OpenAI, Model Context
+   Protocol and OWASP sources. Follow the resource-adoption process and first
+   produce the source comparison, adoption/decision packet and review-stage
+   curriculum graph; do not publish AI-agent cards in that discovery pass.
+   The Web readiness matrix and six-lab plan are complete evidence/planning
+   artifacts; do not call their six labs implemented until they have real
+   results.
 2. Let Hiệp study the current published content; for the contest, use the
    learning order recorded in `40-State/CURRENT_STATE.md` rather than treating
    card count as coding readiness.
 3. Keep the 15 dated true-lexeme records in advance item review until Hiệp
    decides each item; source-linked non-lexeme knowledge follows the recorded
    standing policy and its gates.
-4. Design six runnable practical labs only when requested; flashcard checks do
-   not prove timed coding ability. Reactivate durable progress only after a
-   new explicit Hiệp request and the documented migration/security gates.
+4. Implement the six runnable practical labs only when explicitly requested;
+   the current plan is not lab evidence. Flashcard checks do not prove timed
+   coding ability. Reactivate durable progress only after a new explicit Hiệp
+   request and the documented migration/security gates.
 5. Expand pronunciation, vocabulary, comparison, causal history and future
    disciplines from observed need. Attach them to common principles without
    inventing ancestry.

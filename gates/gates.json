@@ -85,6 +85,21 @@
       "evidence": "50-Evidence/english-coverage-matrix-2026-09-11.md"
     },
     {
+      "id": "content.web-systems-readiness-contract",
+      "description": "Web Systems readiness is source/version bound, honestly classified and paired with six reviewable labs",
+      "tier": "smoke",
+      "command": ["{python}", "tools/check_web_stage5.py"],
+      "cwd": ".",
+      "timeout_seconds": 20,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "luna-content-completion-stage-5",
+      "invariant": "Web card evidence does not become a coding-readiness claim; high-risk gaps stay explicit and lab-bound",
+      "owner": "hiep",
+      "evidence": "50-Evidence/web-systems-readiness-matrix-2026-09-11.md"
+    },
+    {
       "id": "foundation.resource-records",
       "description": "Adopted resources and candidates have valid schemas",
       "tier": "smoke",

@@ -30,6 +30,16 @@
 - Stage 3/4 regression checks: `npm test` passed 54/54 tests across 19 files;
   `npm run build` passed with the unchanged Vite chunk-size advisory.
 
+- Stage 5 Web readiness outputs: `50-Evidence/web-systems-readiness-matrix-2026-09-11.json`
+  and its human-readable review, plus the separate six-lab plan
+  `50-Evidence/web-systems-lab-plan-2026-09-11.json` and Markdown surface.
+  The matrix binds the 100-card Web packet to the official version boundary,
+  classifies 11 stack areas as 1 covered and 10 partial, and records six
+  high-risk gaps as planned rather than completed. All six labs remain outside
+  runtime and use synthetic/local data only.
+- Stage 5 focused receipt: `20260911T144647Z-56ac7768` passed
+  `content.web-systems-readiness-contract`.
+
 ## Authoring memory and Luna handoff — 2026-09-11
 
 - `50-Evidence/authoring-memory-and-luna-handoff-2026-09-11.md` records the one-question invariant, stable/volatile cleanup, cold-start AI rubric, checkpointed Luna programme and unchanged runtime boundary.

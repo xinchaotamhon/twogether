@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "artifact_id": "web-systems-lab-plan-2026-09-11",
+  "created_at": "2026-09-11",
+  "status": "review",
+  "implementation_status": "plan_only",
+  "publication_boundary": {
+    "runtime_cards_changed": false,
+    "runtime_inclusion": "excluded",
+    "learner_data_touched": false,
+    "cloud_or_deployment": "not_used",
+    "credentials": "no credentials or connection strings are stored in this plan"
+  },
+  "stack_boundaries": {
+    "browser": "native HTML/CSS/DOM first; test actual keyboard and browser behavior",
+    "bootstrap": "5.3.x only when a lab needs the framework; no Mongoose, Axios, React Router or JWT assumption",
+    "react": "current public React Learn model; use the existing local React toolchain only in an isolated lab",
+    "server": "Node.js with Express 5 semantics; returned Promise rejection must reach the error path",
+    "database": "MongoDB with the official native Node.js driver; use a local or explicitly provisioned test database only",
+    "data_safety": "Use synthetic task records; never point a lab at learner data or the production database"
+  },
+  "readiness_interpretation": {
+    "can_begin": true,
+    "why": "The current cards provide the mental models and the plan makes each missing high-risk boundary observable.",
+    "cannot_claim": [
+      "timed implementation mastery",
+      "production security approval",
+      "accessibility conformance without browser and assistive-technology checks",
+      "reliable generated-code review before Lab 6 has a recorded result"
+    ]
+  },
+  "labs": [
+    {
+      "id": "web-lab-01-browser-form",
+      "title": "Semantic browser form and DOM feedback",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "coverage_tags": ["html", "forms", "accessibility", "dom", "events", "css", "bootstrap"],
+      "goal": "Build a small task form in native HTML/CSS/JavaScript whose semantics, keyboard path, native validation and DOM feedback are testable.",
+      "prerequisites": ["web-core-002", "web-core-007", "web-core-038", "web-core-039", "web-core-040"],
+      "scope": [
+        "one semantic main region with a heading and one task form",
+        "label/input association, required title, fieldset/legend only where grouping is meaningful",
+        "submit event, native validation and one explicit empty/error/success message",
+        "a task list rendered from a JavaScript array without innerHTML-based trust assumptions",
+        "responsive layout and visible focus; Bootstrap 5.3 is optional and must not hide semantics"
+      ],
+      "non_goals": ["server persistence", "authentication", "production accessibility certification", "adding a new runtime card"],
+      "execution_contract": {
+        "workspace": "isolated local lab directory; do not edit the production UI",
+        "network": "offline after assets are available; no external API",
+        "test_command_template": "node --test <lab-root>/form.test.mjs",
+        "browser_command_template": "Open <lab-root>/index.html in a supported browser and run the keyboard checklist"
+      },
+      "acceptance_tests": [
+        {"id": "browser-form-structure", "runner": "static HTML assertion", "command_template": "node --test <lab-root>/form.test.mjs", "expected": "Exactly one form exists; controls have associated labels; no nested form exists; submit control has an explicit type."},
+        {"id": "browser-form-keyboard", "runner": "browser manual or automation", "command_template": "<browser-runner> <lab-root>/index.html", "expected": "Tab reaches the label-associated control and submit button; Enter/Space activates the intended control; focus remains visible."},
+        {"id": "browser-form-validation", "runner": "browser manual or automation", "command_template": "<browser-runner> <lab-root>/index.html", "expected": "Empty required title is rejected before success feedback; a valid title produces exactly one visible task and clears the intended status."},
+        {"id": "browser-form-dom-events", "runner": "browser manual or automation", "command_template": "<browser-runner> <lab-root>/index.html", "expected": "Submit is handled by the form event, default navigation is controlled deliberately, and the list reflects the new state without duplicate listeners."},
+        {"id": "browser-form-a11y-review", "runner": "review checklist", "command_template": "<accessibility-checker> <lab-root>/index.html", "expected": "Any reported label, role, contrast or focus issue is either fixed or recorded with an explicit rationale; visual appearance alone is not a pass."}
+      ],
+      "review_checklist": [
+        "Use the element whose native semantics match the behavior; do not make a clickable div stand in for a button.",
+        "Trace input value from DOM event to JavaScript state to rendered list.",
+        "Check the empty, invalid, successful and repeated-submit paths.",
+        "Inspect source order, accessible names, focus visibility, contrast and reduced-motion behavior.",
+        "Confirm no secret, remote endpoint or learner record is present."
+      ],
+      "evidence_to_capture": ["test output", "browser keyboard result", "accessibility findings and disposition", "short before/after diff"],
+      "source_refs": ["official-mdn-html-accessibility", "official-mdn-forms-structure", "official-mdn-fetch", "official-bootstrap-accessibility", "official-bootstrap-grid", "official-bootstrap-utilities"]
+    },
+    {
+      "id": "web-lab-02-react-crud",
+      "title": "React state-to-UI CRUD slice",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "coverage_tags": ["react", "state", "identity", "forms", "async-race", "bootstrap"],
+      "goal": "Implement a local React task screen where state ownership, controlled input, derived filtering, loading/error states and request identity are visible in code and tests.",
+      "prerequisites": ["web-core-046", "web-core-051", "web-core-054", "web-core-055", "web-core-056", "web-core-058", "web-core-059", "web-core-060", "web-core-064", "web-core-065"],
+      "scope": [
+        "items, query, form fields and a finite request status as the minimal state",
+        "filtered items derived during render; stable task IDs used as keys",
+        "controlled form with one create/update event path",
+        "fake asynchronous data source with an intentionally delayed stale response",
+        "cleanup or request identity guard so an old response cannot replace current intent",
+        "loading, empty, ready, saving and error UI states"
+      ],
+      "non_goals": ["real authentication", "cloud persistence", "global state library", "performance benchmark beyond a small measured observation"],
+      "execution_contract": {
+        "workspace": "isolated local React lab; preserve the production app and learner state",
+        "network": "use a deterministic local fake or local API fixture",
+        "test_command_template": "npm test -- --run <lab-root>",
+        "browser_command_template": "<browser-runner> <local-lab-url>"
+      },
+      "acceptance_tests": [
+        {"id": "react-state-minimal", "runner": "unit test", "command_template": "npm test -- --run <lab-root>", "expected": "The test can derive filtered items and UI booleans from the declared state without a duplicated filteredItems state field."},
+        {"id": "react-controlled-form", "runner": "browser or component test", "command_template": "<browser-runner> <local-lab-url>", "expected": "Typing changes the controlled value; submitting a valid title adds or updates exactly one task; invalid input remains visible with actionable feedback."},
+        {"id": "react-state-snapshot", "runner": "unit or browser test", "command_template": "npm test -- --run <lab-root>", "expected": "A multi-update interaction uses the correct functional-updater or transition model rather than assuming a setter mutates the current snapshot."},
+        {"id": "react-race-guard", "runner": "deterministic async test", "command_template": "npm test -- --run <lab-root>/race.test.*", "expected": "When query A resolves after query B, the UI still shows B; cleanup/request identity is exercised, not only inspected."},
+        {"id": "react-ui-states", "runner": "browser or component test", "command_template": "<browser-runner> <local-lab-url>", "expected": "Loading, empty, ready, saving and error states are reachable and do not contradict one another through uncontrolled booleans."}
+      ],
+      "review_checklist": [
+        "Identify the single owner of each piece of state and every state derived during render.",
+        "Check keys against entity identity, not array position.",
+        "Keep interaction-specific writes in event handlers and external synchronization in Effects.",
+        "Read the stale-response test before accepting the request code.",
+        "Review Bootstrap/custom CSS ownership separately from React state ownership."
+      ],
+      "evidence_to_capture": ["unit/component test output", "race test output", "browser state matrix", "diff review notes"],
+      "source_refs": ["official-react-ui", "official-react-state", "official-react-snapshot", "official-react-purity", "official-react-effects", "official-react-managing-state", "official-react-lifecycle-effects", "official-mdn-fetch", "official-bootstrap-accessibility"]
+    },
+    {
+      "id": "web-lab-03-express-api",
+      "title": "Express 5 API contract and failure paths",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "coverage_tags": ["node", "express", "http", "validation", "authorization", "errors", "cors"],
+      "goal": "Create a local Express 5 task API whose method/path/status contract, validation, ownership check and error path are directly testable.",
+      "prerequisites": ["web-core-003", "web-core-004", "web-core-007", "web-core-008", "web-core-073", "web-core-075", "web-core-076", "web-core-077", "web-core-078", "web-core-079", "web-core-080", "web-core-092", "web-core-093", "web-core-097"],
+      "scope": [
+        "GET/POST/PATCH/DELETE /tasks with an explicit status and JSON error shape",
+        "request parsing separated from schema, type, range and business validation",
+        "a deterministic test identity and owner check; unauthorized task access is rejected",
+        "middleware order for parser, identity, route, 404 and four-argument error handler",
+        "an async route that rejects to verify Express 5 error forwarding",
+        "CORS behavior stated as browser policy, not as authentication"
+      ],
+      "non_goals": ["real user accounts", "production TLS", "JWT or cookie-session implementation", "deploying the service"],
+      "execution_contract": {
+        "workspace": "isolated local Node/Express 5 lab directory",
+        "network": "localhost only; no external API or learner database",
+        "test_command_template": "node --test <lab-root>/*.test.mjs",
+        "server_command_template": "node <lab-root>/server.mjs"
+      },
+      "acceptance_tests": [
+        {"id": "api-contract-success", "runner": "native fetch plus node:test", "command_template": "node --test <lab-root>/api.test.mjs", "expected": "Valid list/create/update/delete requests return the documented 2xx statuses and JSON shapes."},
+        {"id": "api-validation", "runner": "native fetch plus node:test", "command_template": "node --test <lab-root>/api.test.mjs", "expected": "Malformed JSON, missing title, wrong types, invalid IDs and oversized input return a documented 4xx without a database write."},
+        {"id": "api-authorization", "runner": "native fetch plus node:test", "command_template": "node --test <lab-root>/api.test.mjs", "expected": "A valid identity cannot read, update or delete another owner's task; the test distinguishes authentication from authorization."},
+        {"id": "api-error-forwarding", "runner": "native fetch plus node:test", "command_template": "node --test <lab-root>/api.test.mjs", "expected": "A returned rejected Promise reaches the error middleware, produces a safe 5xx response and does not expose a stack or secret."},
+        {"id": "api-middleware-order", "runner": "route trace assertion", "command_template": "node --test <lab-root>/middleware.test.mjs", "expected": "The trace proves parser/identity/route/404/error order and no request is left hanging by a middleware that neither responds nor calls next."},
+        {"id": "api-cors-boundary", "runner": "header assertion", "command_template": "node --test <lab-root>/cors.test.mjs", "expected": "Allowed-origin behavior is explicit and no CORS header is treated as proof of identity or authorization."}
+      ],
+      "review_checklist": [
+        "Validate all client input again at the server boundary.",
+        "Check ownership using server-side identity and a query/update condition, not a client-supplied owner claim.",
+        "Confirm 404 and error middleware are different paths and registered in the right order.",
+        "Inspect all error responses for stack traces, secrets and ambiguous status codes.",
+        "Bound request size, async work and retry behavior before optimizing."
+      ],
+      "evidence_to_capture": ["contract test output", "failure response table", "middleware trace", "redaction review", "short diff"],
+      "source_refs": ["official-express-routing", "official-express-middleware", "official-express-errors", "official-express-security", "official-node-http", "official-node-event-loop", "official-mdn-fetch"]
+    },
+    {
+      "id": "web-lab-04-mongodb-driver",
+      "title": "MongoDB native-driver safety and query evidence",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "coverage_tags": ["mongodb", "data-modeling", "objectid", "updates", "indexes", "atomicity", "injection", "performance"],
+      "goal": "Model and test a small task collection with the official MongoDB Node.js driver, including type boundaries, safe updates, uniqueness and measured query behavior.",
+      "prerequisites": ["web-core-081", "web-core-082", "web-core-083", "web-core-084", "web-core-085", "web-core-086", "web-core-087", "web-core-088", "web-core-089", "web-core-090", "web-core-093", "web-core-095"],
+      "scope": [
+        "one synthetic tasks collection designed from access patterns",
+        "validate URL IDs before converting strings to ObjectId",
+        "use $set for partial changes and explicitly distinguish replacement and upsert",
+        "create a justified unique index and record its duplicate-key behavior",
+        "show one single-document atomic update and one case where a transaction is or is not justified",
+        "reuse one MongoClient and capture an explain-based observation for the main query",
+        "reject user-controlled operator-shaped input at the update boundary"
+      ],
+      "non_goals": ["production database migration", "real learner records", "credentials in source control", "claiming a performance result from a toy dataset alone"],
+      "execution_contract": {
+        "workspace": "isolated local data-layer lab directory",
+        "database": "local MongoDB or an explicitly authorized disposable test deployment; URI is injected through the environment and never committed",
+        "test_command_template": "node --test <lab-root>/*.test.mjs",
+        "evidence_command_template": "node <lab-root>/explain.mjs"
+      },
+      "acceptance_tests": [
+        {"id": "mongo-id-boundary", "runner": "node:test", "command_template": "node --test <lab-root>/ids.test.mjs", "expected": "Invalid URL IDs are rejected before a driver query; valid IDs are converted once at the server/data boundary."},
+        {"id": "mongo-update-shape", "runner": "node:test", "command_template": "node --test <lab-root>/updates.test.mjs", "expected": "$set changes only approved fields; replacement and upsert behavior are separately asserted and unexpected fields are rejected."},
+        {"id": "mongo-unique-index", "runner": "node:test", "command_template": "node --test <lab-root>/indexes.test.mjs", "expected": "The justified unique index exists and a duplicate synthetic record returns a handled conflict without leaking a stack trace."},
+        {"id": "mongo-injection-boundary", "runner": "node:test", "command_template": "node --test <lab-root>/injection.test.mjs", "expected": "Operator-shaped or unapproved filter input cannot expand the update/query semantics beyond the declared schema."},
+        {"id": "mongo-atomicity", "runner": "node:test", "command_template": "node --test <lab-root>/atomicity.test.mjs", "expected": "The test identifies the single-document atomic boundary and demonstrates the chosen multi-document transaction or records why it is unnecessary."},
+        {"id": "mongo-query-evidence", "runner": "local database observation", "command_template": "node <lab-root>/explain.mjs", "expected": "The query shape, index choice and measured limitation are recorded; no broad performance claim is made from a tiny fixture."}
+      ],
+      "review_checklist": [
+        "Start with reads/writes and growth patterns, not with the UI object shape.",
+        "Keep identity conversion and field allow-listing at the trusted server/data boundary.",
+        "Check the cost of every index against write maintenance and storage.",
+        "Use transactions only for an invariant that spans documents and test the failure path.",
+        "Verify one reused MongoClient/pool path and that the lab uses synthetic data only."
+      ],
+      "evidence_to_capture": ["schema/access-pattern note", "node:test output", "index metadata", "explain output", "transaction decision", "diff review"],
+      "source_refs": ["official-mongodb-modeling", "official-mongodb-embedding", "official-mongodb-referencing", "official-mongodb-query", "official-mongodb-indexes", "official-mongodb-aggregation", "official-mongodb-transactions", "official-mongodb-pool"]
+    },
+    {
+      "id": "web-lab-05-vertical-slice",
+      "title": "React to Express to Mongo vertical slice",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "coverage_tags": ["integration", "react", "http", "express", "mongodb", "validation", "identity", "ui-states"],
+      "goal": "Connect one synthetic task CRUD flow across browser, React, HTTP, Express and MongoDB while preserving a single explicit contract at each representation boundary.",
+      "prerequisites": ["web-lab-01-browser-form", "web-lab-02-react-crud", "web-lab-03-express-api", "web-lab-04-mongodb-driver"],
+      "scope": [
+        "list and create tasks end to end, then add one update and delete path",
+        "document the form-state → JSON → validated server object → BSON → response → React state flow",
+        "render loading, empty, ready, saving and error states",
+        "keep stable IDs across React key, URL parameter and Mongo _id representations",
+        "run one invalid input, one unauthorized ownership case and one forced server failure",
+        "include one measured query/index note and one browser interaction path"
+      ],
+      "non_goals": ["deployment", "real authentication provider", "learner-data import", "production-scale load testing"],
+      "execution_contract": {
+        "workspace": "isolated local full-stack lab; production app remains untouched",
+        "services": "local browser, local Node/Express 5 server and local/disposable MongoDB only",
+        "test_command_template": "npm test -- --run <lab-root>",
+        "browser_command_template": "<browser-runner> <local-client-url>"
+      },
+      "acceptance_tests": [
+        {"id": "vertical-create-flow", "runner": "browser plus API/database assertions", "command_template": "npm test -- --run <lab-root>", "expected": "Creating a valid synthetic task persists once and returns a stable ID that appears in the UI."},
+        {"id": "vertical-update-delete", "runner": "browser plus API/database assertions", "command_template": "npm test -- --run <lab-root>", "expected": "Update and delete use the documented methods/statuses and the UI changes only after a valid response or explicit optimistic policy."},
+        {"id": "vertical-invalid-input", "runner": "end-to-end test", "command_template": "npm test -- --run <lab-root>/failure-cases.*", "expected": "Invalid title/type/ID is rejected by the server and no invalid document appears in MongoDB."},
+        {"id": "vertical-unauthorized", "runner": "end-to-end test", "command_template": "npm test -- --run <lab-root>/failure-cases.*", "expected": "A synthetic second identity cannot mutate the first identity's task, and the response/UI expose no private record."},
+        {"id": "vertical-server-failure", "runner": "fault-injected end-to-end test", "command_template": "npm test -- --run <lab-root>/failure-cases.*", "expected": "A forced server/database failure reaches the UI error state without hanging, duplicating a write or leaking internals."},
+        {"id": "vertical-contract-trace", "runner": "reviewable evidence", "command_template": "<trace-tool> <lab-root>/evidence", "expected": "One trace or table maps the same task identity and status contract across browser, API and database boundaries."}
+      ],
+      "review_checklist": [
+        "Review each boundary as a representation change, not as an invisible pass-through.",
+        "Check server authority for validation and ownership even when the client already validates.",
+        "Compare response status/body handling with React state transitions.",
+        "Exercise empty, loading, invalid, unauthorized and forced-error states.",
+        "Confirm the fixture database and browser storage contain no learner data."
+      ],
+      "evidence_to_capture": ["end-to-end test output", "boundary trace", "database fixture cleanup result", "failure screenshots/logs", "reviewed diff"],
+      "source_refs": ["official-mdn-html-accessibility", "official-mdn-forms-structure", "official-mdn-fetch", "official-react-state", "official-react-snapshot", "official-react-effects", "official-express-routing", "official-express-errors", "official-express-security", "official-mongodb-modeling", "official-mongodb-transactions", "official-mongodb-pool"]
+    },
+    {
+      "id": "web-lab-06-generated-diff-review",
+      "title": "Cursor-generated diff review with evidence",
+      "status": "planned",
+      "implemented": false,
+      "learner_data": false,
+      "coverage_tags": ["code-review", "cursor", "testing", "security", "observability", "git", "fault-injection", "acceptance"],
+      "goal": "Review a small generated patch against a precise requirement, run its tests, expose one seeded failure, and make an evidence-backed accept or reject decision.",
+      "prerequisites": ["web-lab-01-browser-form", "web-lab-02-react-crud", "web-lab-03-express-api", "web-lab-04-mongodb-driver", "web-lab-05-vertical-slice"],
+      "scope": [
+        "one small synthetic diff that adds or changes a task endpoint and its UI call",
+        "a requirement, threat model, test list and expected status contract written before review",
+        "line-by-line review of identity, authorization, validation, injection, async cleanup, IDs and error handling",
+        "test execution plus one fault injection for a stale response, rejected Promise or database failure",
+        "a small evidence record with accept/reject, findings, severity and follow-up"
+      ],
+      "non_goals": ["delegating approval to a model", "using real secrets or learner data", "deploying the generated code", "treating a passing happy path as sufficient"],
+      "execution_contract": {
+        "workspace": "isolated Git worktree or copied lab fixture; no production branch mutation",
+        "generated_input": "synthetic patch only; redact any provider metadata before storing evidence",
+        "test_command_template": "<project-test-command> <review-fixture>",
+        "diff_command_template": "git diff --check && git diff -- <review-fixture>",
+        "decision_record": "<review-fixture>/review-result.json"
+      },
+      "acceptance_tests": [
+        {"id": "diff-requirement-trace", "runner": "human review with checklist", "command_template": "git diff --check && git diff -- <review-fixture>", "expected": "Every changed line maps to a stated requirement or is rejected as unnecessary scope; no raw private prompt is stored."},
+        {"id": "diff-tests-run", "runner": "project test runner", "command_template": "<project-test-command> <review-fixture>", "expected": "Existing and new focused tests run before acceptance; the result is recorded with the exact command and exit status."},
+        {"id": "diff-security-review", "runner": "human review with threat checklist", "command_template": "<security-checklist> <review-fixture>", "expected": "Authorization, input/operator injection, secret exposure, CORS and error redaction are checked explicitly and any finding blocks acceptance until disposition."},
+        {"id": "diff-async-fault", "runner": "fault-injected test", "command_template": "<fault-injection-command> <review-fixture>", "expected": "At least one late response, rejected Promise or database failure is exercised; the UI/API remains bounded and observable."},
+        {"id": "diff-observability", "runner": "log/evidence review", "command_template": "<observability-check> <review-fixture>", "expected": "The reviewer can identify request/operation outcome and failure location without logging secrets or private content."},
+        {"id": "diff-decision", "runner": "review artifact validation", "command_template": "node <review-fixture>/validate-review-result.mjs", "expected": "The result records accept or reject, findings, test evidence, residual risk and a rollback/revert path; an unchecked box cannot be called accepted."}
+      ],
+      "review_checklist": [
+        "Read the requirement and expected contract before reading the generated implementation.",
+        "Trace trust boundaries: browser input, API parser, validation, identity, authorization and database query.",
+        "Look for hidden scope, duplicated state, stale async work, unbounded retries and non-idempotent writes.",
+        "Search the diff for secrets, unsafe logging, operator-shaped input and error/stack leakage.",
+        "Run focused and cumulative tests, then inspect the diff and rollback path.",
+        "Write a bounded decision; unresolved P0/P1 security or correctness findings reject acceptance."
+      ],
+      "evidence_to_capture": ["requirement", "threat checklist", "exact test output", "fault-injection output", "diff summary", "accept/reject decision", "rollback path"],
+      "source_refs": ["official-node-event-loop", "official-express-errors", "official-express-security", "official-mongodb-indexes", "official-mongodb-transactions", "official-react-effects", "official-bootstrap-accessibility", "official-mdn-html-accessibility"]
+    }
+  ]
+}
