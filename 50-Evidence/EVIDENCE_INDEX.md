@@ -52,10 +52,10 @@
   Protocol and OWASP references. All five remain candidate-only; the graph
   has 12 mechanism nodes, 22 edges and six collections, and every lab is
   local, synthetic, credential-free and plan-only.
-- Stage 6 focused receipt: `20260911T150641Z-5c8ade6c` passed
+- Stage 6 focused receipt: `20260911T151046Z-0264d723` passed
   `content.ai-agent-research-contract`; no AI-agent card or runtime authority
-  changed. The cumulative smoke receipt after the state/evidence/handoff
-  update is the next checkpoint.
+  changed. Final cumulative smoke receipt `20260911T151100Z-6656aca3` passed
+  all 22 enabled gates, including the browser contract.
 
 ## Authoring memory and Luna handoff — 2026-09-11
 

@@ -247,7 +247,7 @@ unit assertion.
 
 ### Verification
 
-- Final focused receipt `20260911T150641Z-5c8ade6c` passes
+- Final focused receipt `20260911T151046Z-0264d723` passes
   `content.ai-agent-research-contract`: five official sources, 12 review
   nodes, 22 edges, six collections, ten plan-only labs and zero new
   adoptions.
@@ -256,9 +256,36 @@ unit assertion.
 - AI-agent cards remain unpublished until resource decisions, lab evidence and
   a later learner-content review are complete.
 
+## Stage 7 — final graph validation, regression and handoff
+
+### Verification
+
+- The AI-agent review checker passes with five official sources, 12 review
+  nodes, 22 edges (12 prerequisite), six collections, ten plan-only labs and
+  zero new resource adoptions.
+- The effective runtime audit passes with 270 cards, 31 nodes, 39 edges and
+  27 collections; it reports 0 blockers, 0 unresolved corrections and retains
+  198 review-only heuristic warnings with their rationales.
+- `npm test` passes 54/54 tests across 19 files.
+- `npm run build` passes with 278 transformed modules. The existing Vite
+  large-chunk advisory remains unchanged.
+- Final cumulative smoke receipt `20260911T151100Z-6656aca3` passes all 22
+  enabled gates, including the production-preview browser contract.
+- No runtime card/node/collection, UI, learner data, source packet, approval
+  manifest, cloud setting or deployment changed in Stage 6/7. The five AI
+  resources remain candidate-only and the ten AI labs remain unimplemented.
+
+### Completion boundary
+
+The bounded Luna programme is complete at a valid review/evidence checkpoint.
+The next action is Human review of the five candidate resources and the
+review-stage graph; implementation, adoption and AI-agent card publication
+remain separate authorized work. The existing 15 true-lexeme queue also
+remains item-level review, and the six Web labs remain plan-only.
+
 ## Next checkpoint
 
-Run Stage 7: final graph validation, cumulative smoke, regression suite,
-production build, evidence refresh and final handoff. Keep all AI-agent
-artifacts review-only and keep the Web plan separate from published cards and
-the English matrix and item-review queue intact.
+If Hiệp authorizes continuation, review candidate resources and select one
+bounded local lab. Keep all AI-agent artifacts review-only until that decision,
+and keep the Web plan separate from published cards and the English matrix and
+item-review queue intact.

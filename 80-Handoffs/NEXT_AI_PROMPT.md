@@ -27,15 +27,15 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
 
 ## Next bounded work
 
-1. Continue the bounded Luna programme with the final validation stage in
-   `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md`: Stage 6 has now produced
-   the official-source comparison, candidate-only adoption/decision packet,
-   12-node review-stage curriculum graph and ten-lab plan. Do not publish
+1. Continue from the completed Luna evidence checkpoint in
+   `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md`: Stage 6 produced the
+   official-source comparison, candidate-only adoption/decision packet,
+   12-node review-stage curriculum graph and ten-lab plan. Final graph,
+   regression, build and cumulative smoke validation pass. Do not publish
    AI-agent cards or adopt a resource until Hiệp reviews the items and the
-   relevant lab evidence exists. Run the final graph/invariant audit,
-   cumulative smoke, regression suite and build. The Web readiness matrix and
-   six-lab plan remain evidence/planning artifacts; do not call their labs
-   implemented until they have real results.
+   relevant lab evidence exists. The Web readiness matrix and six-lab plan
+   remain evidence/planning artifacts; do not call their labs implemented
+   until they have real results.
 2. Let Hiệp study the current published content; for the contest, use the
    learning order recorded in `40-State/CURRENT_STATE.md` rather than treating
    card count as coding readiness.
