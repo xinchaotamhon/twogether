@@ -204,5 +204,13 @@ Raw logs and future screenshots belong under dated evidence subfolders; do not r
   `content.english-coverage-extension-contract`. The current effective audit
   is `50-Evidence/effective-card-quality-report-2026-09-12.json` with 286
   cards, 31 nodes, 39 edges and 31 collections, 0 blockers and 0 corrections.
-  Cumulative smoke receipt `20260912T122626Z-4095b223` passes all 25 enabled
+  Cumulative smoke receipt `20260912T184047Z-2784ee2d` passes all 25 enabled
   gates; unit, build and browser results are recorded in the evidence packet.
+
+## Luna session closeout — 2026-09-13
+
+- `50-Evidence/luna-session-closeout-2026-09-13.md` is the final completion
+  record for the owner-requested Luna programme. It maps Stages 1–6 and the
+  mobile repair to their artifacts and gates, records the final runtime
+  counts, preserves the no-deploy/no-lexeme/no-cloud boundaries and leaves one
+  owner-authorized next action.

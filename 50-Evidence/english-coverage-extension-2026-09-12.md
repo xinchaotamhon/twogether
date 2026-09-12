@@ -80,7 +80,7 @@ key, long passage, private chat, credential or raw source packet is stored.
   advisory remains informational.
 - Browser contract: 19/19 passed, including 360×640 and 1366×768 card-fit,
   migration, glossary, PWA, learner-isolation and attempt-before-reveal paths.
-- Cumulative smoke receipt: `20260912T122626Z-4095b223` passed all 25 enabled
+- Cumulative smoke receipt: `20260912T184047Z-2784ee2d` passed all 25 enabled
   smoke gates.
 
 ## What remains intentionally partial
