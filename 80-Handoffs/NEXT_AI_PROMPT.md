@@ -26,10 +26,12 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
   authority without a new explicit owner decision.
 
 - The repository has completed a mobile Safari compatibility checkpoint:
-  `src/GlossaryHelp.tsx` no longer constructs a lookbehind/lookahead boundary
-  expression. The focused compatibility test, production build and existing
-  19-test browser contract pass. The live Cloudflare deployment has not been
-  changed; release remains owner-authorized work.
+  `src/GlossaryHelp.tsx` and `src/glossary.ts` no longer construct
+  lookbehind/lookahead boundary expressions. The focused compatibility gate
+  passes 7/7 tests with receipt `20260912T114643Z-596284c4`; production build,
+  19-test browser contract and cumulative 24/24 smoke receipt
+  `20260912T115123Z-02b4e184` also pass. The live Cloudflare deployment has not
+  been changed; release remains owner-authorized work.
 
 - Web Systems lab batch 1 is implemented outside production under
   `labs/web-systems/01-browser-form`, `02-react-crud` and `03-express-api`.

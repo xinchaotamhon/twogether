@@ -172,7 +172,7 @@
       "id": "app.mobile-regexp-compatibility",
       "description": "Inline glossary rendering does not require RegExp lookbehind support from older iOS Safari",
       "tier": "smoke",
-      "command": ["npm.cmd", "test", "--", "--run", "src/GlossaryHelp.test.tsx"],
+      "command": ["npm.cmd", "test", "--", "--run", "src/GlossaryHelp.test.tsx", "src/glossary.test.ts"],
       "cwd": ".",
       "timeout_seconds": 60,
       "expected_exit_code": 0,

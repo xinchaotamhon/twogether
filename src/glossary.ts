@@ -102,13 +102,35 @@ const glossaryIdByLabel = new Map(
   ]),
 );
 
+const unicodeWordCharacterPattern = (() => {
+  try {
+    // Keep discovery compatible with engines that predate Unicode property escapes.
+    return new RegExp("[\\p{L}\\p{N}-]", "u");
+  } catch {
+    return null;
+  }
+})();
+
+function isGlossaryWordCharacter(value: string | undefined): boolean {
+  if (!value) return false;
+  return unicodeWordCharacterPattern?.test(value) ?? /[A-Za-z0-9-]/.test(value);
+}
+
 export function glossaryTermsFor(ids: readonly string[] | undefined): GlossaryTerm[] {
   return [...new Set(ids ?? [])].map((id) => glossaryById.get(id)).filter((term): term is GlossaryTerm => Boolean(term));
 }
 
 function containsWholeTerm(text: string, candidate: string): boolean {
   const escaped = candidate.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(^|[^\\p{L}\\p{N}-])${escaped}(?=$|[^\\p{L}\\p{N}-])`, "iu").test(text);
+  const matcher = new RegExp(escaped, "giu");
+  let match: RegExpExecArray | null;
+  while ((match = matcher.exec(text)) !== null) {
+    const end = match.index + match[0].length;
+    if (!isGlossaryWordCharacter(text[match.index - 1]) && !isGlossaryWordCharacter(text[end])) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /** Finds every known term that is literally present, even when an old card omitted its glossary ref. */
