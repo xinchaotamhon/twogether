@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "fixture": "synthetic-generated.patch",
+  "decision": "reject",
+  "findings": [
+    {
+      "id": "client-supplied-owner",
+      "severity": "P1",
+      "title": "Client supplies an authorization field",
+      "evidence": "client.js sends ownerId from currentUser",
+      "follow_up": "Derive identity only on the trusted server boundary and test another-owner access."
+    },
+    {
+      "id": "operator-shaped-update",
+      "severity": "P0",
+      "title": "Arbitrary request fields reach a database update",
+      "evidence": "server.js passes req.body as the $set document",
+      "follow_up": "Allow-list title/done, reject operators and test no-write invalid input."
+    },
+    {
+      "id": "missing-ownership-filter",
+      "severity": "P1",
+      "title": "Update filter lacks server-side ownership",
+      "evidence": "updateOne filters only by URL id",
+      "follow_up": "Include trusted identity in the update condition and distinguish forbidden access."
+    },
+    {
+      "id": "error-leakage",
+      "severity": "P1",
+      "title": "Stack or internal error text is logged/returned",
+      "evidence": "The catch path exposes error.stack and error.message",
+      "follow_up": "Use a safe public error shape and redacted structured logging."
+    },
+    {
+      "id": "unbounded-async-work",
+      "severity": "P1",
+      "title": "Async request has no stale-work or cancellation boundary",
+      "evidence": "fetch is used without cleanup, timeout or request identity",
+      "follow_up": "Abort or ignore stale work and exercise a late response test."
+    },
+    {
+      "id": "missing-observability",
+      "severity": "P2",
+      "title": "The patch has no request correlation evidence",
+      "evidence": "No request identifier or bounded event is visible",
+      "follow_up": "Add safe correlation in the server harness without logging private payloads."
+    }
+  ],
+  "tests_required_before_re_review": ["success", "invalid input", "wrong owner", "rejected Promise", "stale/late work"],
+  "residual_risk": "This decision applies only to this synthetic patch and threat model; it does not rate Cursor or production readiness.",
+  "rollback": "Discard the isolated fixture or revert the patch; production branches and learner data are untouched."
+}

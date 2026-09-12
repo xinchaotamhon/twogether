@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "artifact_id": "web-systems-labs-implementation-2026-09-12",
+  "created_at": "2026-09-12",
+  "status": "local_contracts_recorded",
+  "plan_ref": "50-Evidence/web-systems-lab-plan-2026-09-11.json",
+  "plan_sha256": "60889a1e307210caea68a82530809ac7149d2a33608e1fa4dbeccfc7817e035b",
+  "scope": "isolated local synthetic practice; production app and learner state are excluded",
+  "publication_boundary": {
+    "runtime_cards_changed": false,
+    "runtime_inclusion": "excluded",
+    "learner_data_touched": false,
+    "cloud_or_deployment": "not_used",
+    "credentials": "none"
+  },
+  "readiness_interpretation": {
+    "result": "guided_practice_evidence",
+    "can_begin": true,
+    "not_proven": [
+      "timed coding mastery",
+      "production security approval",
+      "full accessibility conformance",
+      "general Cursor-generated-code approval",
+      "real MongoDB behavior for the in-memory Lab 04 mode"
+    ]
+  },
+  "labs": [
+    {
+      "id": "web-lab-01-browser-form",
+      "status": "implemented_local",
+      "result": "pass",
+      "evidence_mode": "static_and_local_browser_contract",
+      "acceptance_tests_exercised": ["browser-form-structure", "browser-form-keyboard", "browser-form-validation", "browser-form-dom-events", "browser-form-a11y-review"],
+      "limitations": ["keyboard and source review only; no assistive-technology certification"]
+    },
+    {
+      "id": "web-lab-02-react-crud",
+      "status": "implemented_local",
+      "result": "pass",
+      "evidence_mode": "isolated_react_component_contract",
+      "acceptance_tests_exercised": ["react-state-minimal", "react-controlled-form", "react-state-snapshot", "react-race-guard", "react-ui-states"],
+      "limitations": ["contract/component tests only; no timed performance or broad browser matrix"]
+    },
+    {
+      "id": "web-lab-03-express-api",
+      "status": "implemented_local",
+      "result": "pass",
+      "evidence_mode": "application_contract_only",
+      "acceptance_tests_exercised": ["api-contract-success", "api-validation", "api-authorization", "api-error-forwarding", "api-middleware-order", "api-cors-boundary"],
+      "limitations": ["package-free Express-5-style harness; no installed Express server, TLS, real auth or database"]
+    },
+    {
+      "id": "web-lab-04-mongodb-driver",
+      "status": "implemented_local",
+      "result": "pass",
+      "evidence_mode": "in_memory_contract_only",
+      "acceptance_tests_exercised": ["mongo-id-boundary", "mongo-update-shape", "mongo-unique-index", "mongo-injection-boundary", "mongo-atomicity", "mongo-query-evidence"],
+      "limitations": ["no mongod or Docker was available; BSON/ObjectId, duplicate-key, query planner, transaction and connection-pool behavior remain unexercised"]
+    },
+    {
+      "id": "web-lab-05-vertical-slice",
+      "status": "implemented_local",
+      "result": "pass",
+      "evidence_mode": "synthetic_vertical_contract",
+      "acceptance_tests_exercised": ["vertical-create-flow", "vertical-update-delete", "vertical-invalid-input", "vertical-unauthorized", "vertical-server-failure", "vertical-contract-trace"],
+      "limitations": ["uses the local API harness and synthetic process state; no real React browser or MongoDB integration"]
+    },
+    {
+      "id": "web-lab-06-generated-diff-review",
+      "status": "implemented_local",
+      "result": "pass",
+      "decision": "reject",
+      "evidence_mode": "deterministic_synthetic_diff_review",
+      "acceptance_tests_exercised": ["diff-requirement-trace", "diff-tests-run", "diff-security-review", "diff-async-fault", "diff-observability", "diff-decision"],
+      "limitations": ["reject decision applies only to the recorded patch and threat model; it does not rate Cursor generally"]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "artifact_id": "web-systems-labs-implementation-2026-09-12",
+  "observed_at": "2026-09-12",
+  "status": "pass",
+  "focused_gate_receipt": "20260912T113954Z-262d3004",
+  "cumulative_gate_receipt": "20260912T114008Z-01fc960f",
+  "plan_ref": "50-Evidence/web-systems-lab-plan-2026-09-11.json",
+  "plan_sha256": "60889a1e307210caea68a82530809ac7149d2a33608e1fa4dbeccfc7817e035b",
+  "runner": "labs/web-systems/run_all.mjs",
+  "commands_passed": 7,
+  "commands_total": 7,
+  "synthetic_data_only": true,
+  "database_mode": "in_memory_contract_only",
+  "publication_boundary": {
+    "runtime_cards_changed": false,
+    "runtime_inclusion": "excluded",
+    "learner_data_touched": false,
+    "cloud_or_deployment": "not_used",
+    "credentials": "none"
+  },
+  "results": [
+    {"lab_id": "web-lab-01-browser-form", "status": "pass", "evidence_mode": "static_and_local_browser_contract", "assertions": 3, "browser_check": "pass"},
+    {"lab_id": "web-lab-02-react-crud", "status": "pass", "evidence_mode": "isolated_react_component_contract", "assertions": 5},
+    {"lab_id": "web-lab-03-express-api", "status": "pass", "evidence_mode": "application_contract_only", "assertions": 6},
+    {"lab_id": "web-lab-04-mongodb-driver", "status": "pass", "evidence_mode": "in_memory_contract_only", "assertions": 6},
+    {"lab_id": "web-lab-05-vertical-slice", "status": "pass", "evidence_mode": "synthetic_vertical_contract", "assertions": 6},
+    {"lab_id": "web-lab-06-generated-diff-review", "status": "pass", "evidence_mode": "deterministic_synthetic_diff_review", "assertions": 6, "decision": "reject", "high_risk_findings": {"P0": 1, "P1": 4, "P2": 1}}
+  ],
+  "readiness_interpretation": "guided_practice_evidence_only",
+  "not_proven": [
+    "timed coding mastery",
+    "production security approval",
+    "full accessibility conformance",
+    "real Express installation behavior",
+    "real MongoDB/BSON/ObjectId/index/planner/transaction/pool behavior",
+    "general Cursor-generated-code approval"
+  ]
+}

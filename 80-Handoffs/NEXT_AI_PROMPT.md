@@ -35,7 +35,15 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
   `labs/web-systems/01-browser-form`, `02-react-crud` and `03-express-api`.
   Its evidence is `50-Evidence/web-systems-labs-batch1-2026-09-12.md`.
   Lab 03 is explicitly a package-free application-contract harness, not proof
-  of an installed Express 5 server; Labs 04–06 remain the next bounded work.
+  of an installed Express 5 server.
+
+- The complete six-lab local runner now passes 7/7 commands. Its evidence is
+  `50-Evidence/web-systems-labs-implementation-2026-09-12.md`; Lab 04 is
+  explicitly `in_memory_contract_only` because no local MongoDB/Docker was
+  available, and Lab 06 rejects one unsafe synthetic diff. Focused receipt
+  `20260912T113954Z-262d3004` and cumulative receipt
+  `20260912T114008Z-01fc960f` (24/24) are recorded. Treat the result as
+  guided-practice evidence only.
 
 ## Next bounded work
 
@@ -46,8 +54,9 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
    AI-agent cards or adopt a resource until Hiệp reviews the items and the
    relevant lab evidence exists. The Web readiness matrix and six-lab plan
    remain evidence/planning artifacts until their local results are recorded.
-2. Implement the six local Web/Cursor labs with synthetic data and explicit
-   result contracts; preserve the honest “partial readiness” boundary.
+2. Use the six implemented local Web/Cursor labs with synthetic data and
+   explicit result contracts; preserve the honest “partial readiness” boundary
+   and keep any real MongoDB run separate.
 3. Let Hiệp study the current published content; for the contest, use the
    learning order recorded in `40-State/CURRENT_STATE.md` rather than treating
    card count as coding readiness.

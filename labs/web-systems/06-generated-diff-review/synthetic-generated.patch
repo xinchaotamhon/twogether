@@ -1,0 +1,29 @@
+diff --git a/client.js b/client.js
+--- a/client.js
++++ b/client.js
+@@
++export async function saveTask(form, currentUser) {
++  const payload = { ...form, ownerId: currentUser.id };
++  return fetch(`/tasks/${form.id}`, {
++    method: "PATCH",
++    headers: { "content-type": "application/json" },
++    body: JSON.stringify(payload),
++  });
++}
+diff --git a/server.js b/server.js
+--- a/server.js
++++ b/server.js
+@@
++app.patch("/tasks/:id", async (req, res) => {
++  try {
++    const update = req.body;
++    await tasks.updateOne({ _id: req.params.id }, { $set: update });
++    res.status(200).json({ ok: true });
++  } catch (error) {
++    console.error(error.stack);
++    res.status(500).json({ error: error.message });
++  }
++});
+@@
++const response = await upstream.fetch(url);
++setTimeout(() => response.json(), 0);

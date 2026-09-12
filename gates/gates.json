@@ -100,6 +100,21 @@
       "evidence": "50-Evidence/web-systems-readiness-matrix-2026-09-11.md"
     },
     {
+      "id": "content.web-systems-lab-implementation",
+      "description": "Six isolated synthetic Web Systems lab contracts run with explicit non-production boundaries",
+      "tier": "smoke",
+      "command": ["node", "labs/web-systems/run_all.mjs"],
+      "cwd": ".",
+      "timeout_seconds": 180,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "web-systems-labs-implementation-2026-09-12",
+      "invariant": "Runnable practice evidence stays outside production UI, learner state, cloud and content publication, and Mongo limitations remain explicit",
+      "owner": "hiep",
+      "evidence": "50-Evidence/web-systems-labs-implementation-2026-09-12.md"
+    },
+    {
       "id": "content.ai-agent-research-contract",
       "description": "AI-agent research uses five official sources, candidate-only adoption and an acyclic review graph with plan-only labs",
       "tier": "smoke",

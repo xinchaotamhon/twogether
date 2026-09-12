@@ -187,3 +187,7 @@ Raw logs and future screenshots belong under dated evidence subfolders; do not r
 ## Web Systems labs batch 1 — 2026-09-12
 
 - `50-Evidence/web-systems-labs-batch1-2026-09-12.md` records isolated local implementation and exact results for browser form, React state/race and API contract labs. It preserves the original plan-only packet and labels the package-free API result as application-contract-only.
+
+## Web Systems labs implementation — 2026-09-12
+
+- `50-Evidence/web-systems-labs-implementation-2026-09-12.md` and its JSON receipt record the six-lab runner, focused receipt `20260912T113954Z-262d3004`, cumulative receipt `20260912T114008Z-01fc960f` (24/24), synthetic-data boundary, Lab 04 in-memory limitation and Lab 06 reject decision. The original plan packet remains unchanged and plan-only.
