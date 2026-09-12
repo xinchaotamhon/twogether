@@ -6,12 +6,14 @@ import {
   EMPOWER_VOCABULARY_COLLECTION,
 } from "./empowerCurriculum";
 import { WEB_SYSTEMS_COLLECTIONS } from "./webSystemsCurriculum";
+import { ENGLISH_COVERAGE_EXTENSION_COLLECTIONS } from "./englishCoverageExtension";
 
 /** Built-in collections are content-versioned; learner-created collections live in localWorkspace. */
 export const COLLECTION_FIXTURES: readonly CardCollection[] = [
   ...APPROVED_ENGLISH_COLLECTIONS,
   ...EMPOWER_KNOWLEDGE_COLLECTIONS,
   EMPOWER_VOCABULARY_COLLECTION,
+  ...ENGLISH_COVERAGE_EXTENSION_COLLECTIONS,
   ...WEB_SYSTEMS_COLLECTIONS,
 ];
 

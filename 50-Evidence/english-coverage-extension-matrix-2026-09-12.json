@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "matrix_id": "english-coverage-extension-matrix-2026-09-12",
+  "status": "additive_update",
+  "base_matrix": "50-Evidence/english-coverage-matrix-2026-09-11.json",
+  "base_matrix_sha256": "8763DE82AF9EEDF00ECA41A26C8281F5C8D3D701EE094FE758755477FCF6FA40",
+  "extension_packet": "content/drafts/english-coverage-extension-v1.json",
+  "extension_approval": "content/reviews/english-coverage-extension-standing-approval-2026-09-12.json",
+  "source_registry": "content/sources/english-coverage-extension-official-sources-v1.json",
+  "purpose": "Record only the evidence-backed status changes from the additive extension. The 2026-09-11 matrix remains the historical base audit.",
+  "publication_boundary": {
+    "true_lexemes_published": false,
+    "vocabulary_queue_changed": false,
+    "learner_data_touched": false,
+    "ui_changed": false,
+    "deploy_or_cloud_changed": false
+  },
+  "updates": [
+    {
+      "topic_id": "comparison",
+      "status": "covered",
+      "effective_card_ids": [
+        "english-extension-comparison-01",
+        "english-extension-comparison-02",
+        "english-extension-comparison-03",
+        "english-extension-comparison-04"
+      ],
+      "boundary": "Equality, inequality, two-item versus group comparison, and bounded degree modifiers are now teachable; the complete comparison system and register variation are not claimed.",
+      "next_action": "Use production to confirm the learner selects the comparison set before the form."
+    },
+    {
+      "topic_id": "reported-speech",
+      "status": "covered",
+      "effective_card_ids": [
+        "english-extension-reported-speech-01",
+        "english-extension-reported-speech-02",
+        "english-extension-reported-speech-03",
+        "english-extension-reported-speech-04"
+      ],
+      "boundary": "The extension covers basic direct/indirect statements, bounded backshift, still-true information, and indirect yes/no questions; commands, wh-questions and a full reporting-verb inventory remain outside scope.",
+      "next_action": "Keep this as a bounded later branch until real communication requires additional report types."
+    },
+    {
+      "topic_id": "gerund-infinitive",
+      "status": "covered",
+      "effective_card_ids": [
+        "english-extension-verb-patterns-01",
+        "english-extension-verb-patterns-02",
+        "english-extension-verb-patterns-03",
+        "english-extension-verb-patterns-04"
+      ],
+      "boundary": "Modal plus base form, enjoy plus -ing, want plus to-infinitive, and the bounded stop contrast are covered; this is not a synonym-like verb-pattern catalogue.",
+      "next_action": "Add another pattern only when a real production need supplies a distinct contrast."
+    },
+    {
+      "topic_id": "adjectives-adverbs",
+      "status": "partial",
+      "effective_card_ids": [
+        "english-extension-form-contrast-01",
+        "english-extension-form-contrast-02"
+      ],
+      "boundary": "Adjective position and common frequency-adverb position now have an explicit contrast; formation, scope and register remain thin.",
+      "next_action": "Collect a real production confusion before adding another form or adjective family."
+    },
+    {
+      "topic_id": "prepositions",
+      "status": "partial",
+      "effective_card_ids": [
+        "english-extension-form-contrast-03",
+        "english-extension-form-contrast-04"
+      ],
+      "boundary": "Clock-time, month, day and date choices are explicit; place relations and verb-specific preposition patterns remain partial.",
+      "next_action": "Select the next relation from an observed error and keep ordinary new chunks in item review."
+    }
+  ],
+  "resulting_summary": {
+    "covered": 17,
+    "partial": 8,
+    "not_covered": 0
+  }
+}

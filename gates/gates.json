@@ -67,7 +67,7 @@
       "introduced_by": "luna-content-completion-stage-2",
       "invariant": "Effective cards are checked after packet, approval and additive revision composition; blockers and unresolved pair corrections cannot enter the built-in study artifact",
       "owner": "hiep",
-      "evidence": "50-Evidence/effective-card-quality-review-2026-09-11.md"
+      "evidence": "50-Evidence/effective-card-quality-review-2026-09-12.md"
     },
     {
       "id": "content.english-stage3-contract",
@@ -83,6 +83,21 @@
       "invariant": "English breadth is classified honestly, Human speaking corrections retain provenance, and unapproved lexemes cannot enter the study tree",
       "owner": "hiep",
       "evidence": "50-Evidence/english-coverage-matrix-2026-09-11.md"
+    },
+    {
+      "id": "content.english-coverage-extension-contract",
+      "description": "Additive English coverage cards remain source-linked, non-lexeme and within the standing approval scope",
+      "tier": "smoke",
+      "command": ["{python}", "tools/check_english_coverage_extension.py"],
+      "cwd": ".",
+      "timeout_seconds": 20,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "english-coverage-extension-v1-2026-09-12",
+      "invariant": "The English extension can add source-linked mechanism knowledge without publishing true lexemes, changing stable IDs or touching learner state",
+      "owner": "hiep",
+      "evidence": "50-Evidence/english-coverage-extension-2026-09-12.md"
     },
     {
       "id": "content.web-systems-readiness-contract",

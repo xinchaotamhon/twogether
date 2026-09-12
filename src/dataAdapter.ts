@@ -15,6 +15,7 @@ import {
   WEB_SYSTEMS_EDGES,
   WEB_SYSTEMS_NODES,
 } from "./webSystemsCurriculum";
+import { ENGLISH_COVERAGE_EXTENSION_CARDS } from "./englishCoverageExtension";
 import { applyRating, createInitialFsrsCard } from "./scheduler";
 import type {
   AttemptKind,
@@ -201,6 +202,7 @@ export function createLocalDataAdapter(
     ...APPROVED_ENGLISH_CARDS,
     ...EMPOWER_KNOWLEDGE_CARDS,
     ...EMPOWER_VOCABULARY_CARDS,
+    ...ENGLISH_COVERAGE_EXTENSION_CARDS,
     ...WEB_SYSTEMS_CARDS,
   ];
   const nodes = [...APPROVED_ENGLISH_NODES, EMPOWER_VOCABULARY_NODE, ...WEB_SYSTEMS_NODES];

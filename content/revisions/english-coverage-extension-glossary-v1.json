@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "revision_id": "english-coverage-extension-glossary-v1-2026-09-12",
+  "status": "owner_directed_learning_scaffold",
+  "source_refs": [
+    "english-coverage-extension-official-sources-v1"
+  ],
+  "terms": [
+    {
+      "id": "english-coverage-reported-speech",
+      "label": "reported speech",
+      "source_refs": ["english-coverage-extension-official-sources-v1"],
+      "meaning_vi": "cách tường thuật lời nói hoặc thông tin",
+      "explanation": "Cách trình bày điều ai đó đã nói hoặc viết, tập trung vào nội dung trong một cấu trúc mới thay vì lặp nguyên văn.",
+      "example": "Lan said that she was tired.",
+      "why_it_matters": "Giúp giữ rõ ai nói gì, mốc nhìn nào đang được dùng và cấu trúc câu mới không phải câu trích nguyên văn."
+    },
+    {
+      "id": "english-coverage-direct-speech",
+      "label": "direct speech",
+      "source_refs": ["english-coverage-extension-official-sources-v1"],
+      "meaning_vi": "lời dẫn trực tiếp",
+      "explanation": "Cách đưa lại chính những từ được nói hoặc được nhớ là đã nói, thường đặt trong dấu trích dẫn.",
+      "example": "Lan said, ‘I am tired.’",
+      "why_it_matters": "Phân biệt direct speech với cách tóm tắt nội dung trong indirect speech."
+    },
+    {
+      "id": "english-coverage-indirect-speech",
+      "label": "indirect speech",
+      "source_refs": ["english-coverage-extension-official-sources-v1"],
+      "meaning_vi": "lời dẫn gián tiếp",
+      "explanation": "Cách đưa nội dung lời nói vào một mệnh đề mới; đại từ, hình thức động từ hoặc từ chỉ thời gian có thể đổi theo ngữ cảnh.",
+      "example": "Lan said that she was tired.",
+      "why_it_matters": "Giúp chuyển một thông điệp sang câu kể mà không làm người đọc tưởng đó là nguyên văn."
+    },
+    {
+      "id": "english-coverage-backshift",
+      "label": "backshift",
+      "source_refs": ["english-coverage-extension-official-sources-v1"],
+      "meaning_vi": "sự lùi thì khi tường thuật",
+      "explanation": "Cách lùi hình thức động từ về quá khứ khi reporting clause đặt lời nói trong một mốc quá khứ; đây là lựa chọn theo mốc nhìn, không phải máy móc.",
+      "example": "‘I am tired’ → She said that she was tired.",
+      "why_it_matters": "Giúp hiểu vì sao hình thức đổi mà không kết luận sai rằng nội dung chắc chắn đã không còn đúng."
+    }
+  ]
+}

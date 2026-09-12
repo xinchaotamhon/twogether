@@ -191,3 +191,18 @@ Raw logs and future screenshots belong under dated evidence subfolders; do not r
 ## Web Systems labs implementation — 2026-09-12
 
 - `50-Evidence/web-systems-labs-implementation-2026-09-12.md` and its JSON receipt record the six-lab runner, focused receipt `20260912T113954Z-262d3004`, cumulative receipt `20260912T114008Z-01fc960f` (24/24), synthetic-data boundary, Lab 04 in-memory limitation and Lab 06 reject decision. The original plan packet remains unchanged and plan-only.
+
+## English coverage extension — 2026-09-12
+
+- `50-Evidence/english-coverage-extension-2026-09-12.md` records the additive
+  16-card, four-collection source-linked non-lexeme extension, official
+  Cambridge/British Council source map, matrix delta, publication boundary and
+  rollback. `60-Decisions/ADR-0025-english-coverage-extension.md` owns the
+  separate decision; the original English packet and approval manifest remain
+  unchanged.
+- Focused receipt `20260912T122358Z-142e3e07` passes
+  `content.english-coverage-extension-contract`. The current effective audit
+  is `50-Evidence/effective-card-quality-report-2026-09-12.json` with 286
+  cards, 31 nodes, 39 edges and 31 collections, 0 blockers and 0 corrections.
+  Cumulative smoke receipt `20260912T122626Z-4095b223` passes all 25 enabled
+  gates; unit, build and browser results are recorded in the evidence packet.

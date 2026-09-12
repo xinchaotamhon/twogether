@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "decision_id": "english-coverage-extension-v1-owner-request-2026-09-12",
+  "decided_at": "2026-09-12",
+  "decided_by": "hiep",
+  "decision": "approved_for_published_study_by_hiep_non_lexeme_standing_policy",
+  "curriculum_id": "english-coverage-extension-v1",
+  "source_packet": "content/drafts/english-coverage-extension-v1.json",
+  "source_sha256": "C27C128030EBD4CFF595AB97064AB7C9FAD8696BA8F8C355C4605F797B2BAC9F",
+  "approved_scope": {
+    "rule": "all 16 source-linked non-lexeme mechanism cards in the additive packet; no true lexeme records",
+    "expected_count": 16,
+    "excluded": [
+      "true lexemes and ordinary vocabulary records",
+      "relative-clause variants without a real writing need",
+      "conditional tables without a source-backed production need",
+      "pronunciation breadth without audio or external feedback"
+    ]
+  },
+  "card_ids": [
+    "english-extension-comparison-01",
+    "english-extension-comparison-02",
+    "english-extension-comparison-03",
+    "english-extension-comparison-04",
+    "english-extension-reported-speech-01",
+    "english-extension-reported-speech-02",
+    "english-extension-reported-speech-03",
+    "english-extension-reported-speech-04",
+    "english-extension-verb-patterns-01",
+    "english-extension-verb-patterns-02",
+    "english-extension-verb-patterns-03",
+    "english-extension-verb-patterns-04",
+    "english-extension-form-contrast-01",
+    "english-extension-form-contrast-02",
+    "english-extension-form-contrast-03",
+    "english-extension-form-contrast-04"
+  ],
+  "collection_ids": [
+    "collection-english-extension-comparison",
+    "collection-english-extension-reported-speech",
+    "collection-english-extension-verb-patterns",
+    "collection-english-extension-form-contrast"
+  ],
+  "notes": "This additive record applies the owner's standing policy to source-linked non-lexeme grammar knowledge for the explicit completion request. It does not approve vocabulary queue items, alter the original English Core approval, or authorize deployment."
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "source_registry_id": "english-coverage-extension-official-sources-v1",
+  "captured_at": "2026-09-12",
+  "status": "reviewed_official_source_map",
+  "transformation": "Original Vietnamese retrieval cards derived from the linked official grammar references; no source exercise, answer key or long passage is copied.",
+  "sources": [
+    {
+      "id": "official-cambridge-reported-speech",
+      "title": "Cambridge Dictionary English Grammar Today — Reported speech",
+      "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/reporting-verbs",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-12",
+      "use": "Direct versus indirect speech, reporting and reported clauses, and the content-versus-exact-words distinction."
+    },
+    {
+      "id": "official-cambridge-reported-speech-indirect",
+      "title": "Cambridge Dictionary English Grammar Today — Reported speech: indirect speech",
+      "url": "https://dictionary.cambridge.org/uk/grammar/british-grammar/reported-speech-indirect-speech",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-12",
+      "use": "Bounded backshift, present-tense reporting for still-true information, indirect yes/no question structure and statement word order."
+    },
+    {
+      "id": "official-cambridge-equality-comparison",
+      "title": "Cambridge Dictionary English Grammar Today — As … as",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/as-as",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-12",
+      "use": "Equality and inequality through as … as and not as … as."
+    },
+    {
+      "id": "official-cambridge-comparative-superlative",
+      "title": "Cambridge Dictionary English Grammar Today — Comparative and superlative adjectives",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/comparative-and-superlative",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-12",
+      "use": "Two-item comparative versus whole-group superlative."
+    },
+    {
+      "id": "official-cambridge-comparison-modifiers",
+      "title": "Cambridge Dictionary English Grammar Today — Comparison: adjectives",
+      "url": "https://dictionary.cambridge.org/uk/grammar/british-grammar/comparison-adjectives-bigger-biggest-more-interesting",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-12",
+      "use": "Degree modifiers such as much and a little with comparative adjectives."
+    },
+    {
+      "id": "official-cambridge-adjective-position",
+      "title": "Cambridge Dictionary English Grammar Today — Adjective phrases: position",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/opposites",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-12",
+      "use": "Attributive adjective before a noun and predicative adjective after a linking verb."
+    },
+    {
+      "id": "official-cambridge-adverb-position",
+      "title": "Cambridge Dictionary English Grammar Today — Adverbs and adverb phrases: position",
+      "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/adverbs-and-adverb-phrases-position%26lang%3Den",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-12",
+      "use": "Mid-position frequency adverbs and the position of adverbs around main verbs and be."
+    },
+    {
+      "id": "official-british-council-verb-patterns",
+      "title": "British Council LearnEnglish — Verbs followed by -ing or infinitive",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/verbs-followed-ing-or-infinitive",
+      "publisher": "British Council",
+      "accessed_at": "2026-09-12",
+      "use": "Verb-specific selection of -ing and to-infinitive forms, with modal plus base-form contrast."
+    },
+    {
+      "id": "official-british-council-verb-pattern-change-meaning",
+      "title": "British Council LearnEnglish — Verbs followed by -ing or infinitive to change meaning",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/verbs-followed-ing-or-infinitive-change-meaning",
+      "publisher": "British Council",
+      "accessed_at": "2026-09-12",
+      "use": "The bounded stop + -ing versus stop + to-infinitive meaning contrast."
+    },
+    {
+      "id": "official-british-council-prepositions-time",
+      "title": "British Council LearnEnglish — Prepositions of time: at, in and on",
+      "url": "https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/prepositions-of-time-at-in-on",
+      "publisher": "British Council",
+      "accessed_at": "2026-09-12",
+      "use": "High-frequency time relations for clock times, months, days and dates."
+    }
+  ]
+}

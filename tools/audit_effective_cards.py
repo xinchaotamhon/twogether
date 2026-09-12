@@ -3,7 +3,8 @@
 
 The audit mirrors the project-owned composition boundary in
 ``src/approvedCurriculum.ts``, ``src/empowerCurriculum.ts``,
-``src/webSystemsCurriculum.ts`` and ``src/localWorkspace.ts``. It deliberately
+``src/englishCoverageExtension.ts``, ``src/webSystemsCurriculum.ts`` and
+``src/localWorkspace.ts``. It deliberately
 does not read browser-local learner state: that state is private, mutable and
 not part of the built-in content artifact.
 """
@@ -23,8 +24,8 @@ from urllib.parse import quote
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT_PATH = ROOT / "50-Evidence/effective-card-quality-report-2026-09-11.json"
-REVIEW_PATH = ROOT / "50-Evidence/effective-card-quality-review-2026-09-11.md"
+REPORT_PATH = ROOT / "50-Evidence/effective-card-quality-report-2026-09-12.json"
+REVIEW_PATH = ROOT / "50-Evidence/effective-card-quality-review-2026-09-12.md"
 
 CARD_TYPES = {
     "core_recall",
@@ -200,6 +201,7 @@ def build_glossary_catalog(audit: Audit) -> tuple[dict[str, str], dict[str, dict
     technical_by_track: dict[str, dict[str, str]] = {
         "english": {},
         "empower": {},
+        "english-coverage-extension": {},
         "web-systems": {},
     }
     glossary_source = (ROOT / "src/glossary.ts").read_text(encoding="utf-8")
@@ -228,6 +230,13 @@ def build_glossary_catalog(audit: Audit) -> tuple[dict[str, str], dict[str, dict
         term_id = str(term.get("id", ""))
         label = str(term.get("label", ""))
         catalog[term_id] = label
+
+    extension_terms = load_json("content/revisions/english-coverage-extension-glossary-v1.json")
+    for term in extension_terms.get("terms", []):
+        term_id = str(term.get("id", ""))
+        label = str(term.get("label", ""))
+        catalog[term_id] = label
+        technical_by_track["english-coverage-extension"][term_id] = label
 
     duplicates = len(catalog) - len(set(catalog))
     if duplicates:
@@ -304,6 +313,17 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
         card.update({"status": "published", "reviewer": "hiep-standing-policy"})
         web_cards.append(card)
 
+    extension_packet = load_json("content/drafts/english-coverage-extension-v1.json")
+    extension_approval = load_json("content/reviews/english-coverage-extension-standing-approval-2026-09-12.json")
+    extension_ids = set(extension_approval.get("card_ids", []))
+    extension_cards = []
+    for source in extension_packet.get("cards", []):
+        if source.get("id") not in extension_ids:
+            continue
+        card = {key: value for key, value in source.items() if key not in {"track", "collection_id"}}
+        card.update({"status": "published", "reviewer": "hiep-standing-policy"})
+        extension_cards.append(card)
+
     graph_packet = load_json("content/drafts/core-curriculum-drafts-v2.json")
     english_node_ids = {card.get("node_id") for card in english_cards}
     english_nodes = [
@@ -372,8 +392,19 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
         }
         for collection in web_packet.get("collections", [])
     ]
-    collections = [*english_collections, *empower_collections, *web_collections]
-    cards = [*english_cards, *empower_cards, *web_cards]
+    extension_collections = [
+        {
+            "id": collection.get("id"),
+            "rootNodeId": collection.get("node_id"),
+            "cardIds": list(collection.get("card_ids", [])),
+            "status": "published",
+            "track": "english-coverage-extension",
+        }
+        for collection in extension_packet.get("collections", [])
+        if collection.get("id") in set(extension_approval.get("collection_ids", []))
+    ]
+    collections = [*english_collections, *empower_collections, *extension_collections, *web_collections]
+    cards = [*english_cards, *empower_cards, *extension_cards, *web_cards]
     packets = {
         "english": {
             "packet_path": "content/drafts/english-core-beginner-revision-v2.json",
@@ -405,6 +436,15 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
             "approval": web_approval,
             "packet": web_packet,
         },
+        "english-coverage-extension": {
+            "packet_path": "content/drafts/english-coverage-extension-v1.json",
+            "approval_path": "content/reviews/english-coverage-extension-standing-approval-2026-09-12.json",
+            "source_registry_path": "content/sources/english-coverage-extension-official-sources-v1.json",
+            "packet_sha256": sha256("content/drafts/english-coverage-extension-v1.json"),
+            "recorded_sha256": extension_approval.get("source_sha256"),
+            "approval": extension_approval,
+            "packet": extension_packet,
+        },
     }
     return cards, nodes, edges, {"collections": collections, "packets": packets, "concise": concise}
 
@@ -419,7 +459,7 @@ def validate_packets(audit: Audit, packets: dict[str, Any]) -> None:
             audit.add("blocker", "provenance.packet-status", f"{track} packet is not review-only", evidence=packet_path)
         recorded = record.get("recorded_sha256")
         if recorded:
-            if recorded != record["packet_sha256"]:
+            if str(recorded).casefold() != str(record["packet_sha256"]).casefold():
                 audit.add("blocker", "provenance.fingerprint-mismatch", f"{track} approval fingerprint does not match packet bytes", evidence=f"{approval_path} != {packet_path}")
             else:
                 audit.passed(f"provenance.{track}-fingerprint", f"{track} packet matches its recorded approval fingerprint")
@@ -529,6 +569,7 @@ def validate_cards(
         track = (
             "english" if card_id.startswith("core-en-")
             else "empower" if card_id.startswith("coursebook-")
+            else "english-coverage-extension" if card_id.startswith("english-extension-")
             else "web-systems" if card_id.startswith("web-")
             else ""
         )
@@ -691,13 +732,14 @@ def make_report(audit: Audit, cards: list[dict[str, Any]], nodes: list[dict[str,
                 "vocabulary_approval_path",
                 "graph_packet_path",
                 "graph_boundary_revision_path",
+                "source_registry_path",
                 "packet_sha256",
                 "recorded_sha256",
             }
         }
     return {
         "schema_version": 1,
-        "report_id": "effective-card-quality-2026-09-11",
+        "report_id": "effective-card-quality-2026-09-12",
         "scope": {
             "effective_builtin_cards": len(cards),
             "effective_nodes": len(nodes),
@@ -713,11 +755,14 @@ def make_report(audit: Audit, cards: list[dict[str, Any]], nodes: list[dict[str,
                 "content/revisions/empower-a2-transfer-corrections-v1.json",
                 "content/revisions/empower-a2-graph-boundary-v1.json",
                 "content/revisions/concise-model-answers-v1.json",
+                "content/revisions/english-coverage-extension-glossary-v1.json",
             ],
             "runtime_mirror": [
                 "src/approvedCurriculum.ts",
                 "src/empowerCurriculum.ts",
+                "src/englishCoverageExtension.ts",
                 "src/webSystemsCurriculum.ts",
+                "src/glossary.ts",
                 "src/dataAdapter.ts",
                 "src/localWorkspace.ts",
             ],
@@ -743,7 +788,7 @@ def make_report(audit: Audit, cards: list[dict[str, Any]], nodes: list[dict[str,
 
 def render_review(report: dict[str, Any]) -> str:
     lines = [
-        "# Effective card quality review — 2026-09-11",
+        "# Effective card quality review — 2026-09-12",
         "",
         "This packet audits the composed built-in runtime after approval and revision maps. It does not read or alter learner-local state, raw source packets or approval manifests.",
         "",
@@ -769,7 +814,7 @@ def render_review(report: dict[str, Any]) -> str:
                     location += f" `{item['card_id']}`"
                 if item.get("field"):
                     location += f" · `{item['field']}`"
-                evidence = f" — {item['evidence']}" if item.get("evidence") else ""
+                evidence = f" — {' '.join(str(item['evidence']).split())}" if item.get("evidence") else ""
                 lines.append(f"- `{item['code']}`{location}: {item['message']}{evidence}")
         lines.append("")
     lines.extend([
