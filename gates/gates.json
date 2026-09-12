@@ -154,6 +154,20 @@
       "invariant": "The local artifact keeps shared content traceable, private data out of the shell cache, and accessibility behavior explicit"
     },
     {
+      "id": "app.mobile-regexp-compatibility",
+      "description": "Inline glossary rendering does not require RegExp lookbehind support from older iOS Safari",
+      "tier": "smoke",
+      "command": ["npm.cmd", "test", "--", "--run", "src/GlossaryHelp.test.tsx"],
+      "cwd": ".",
+      "timeout_seconds": 60,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "mobile-safari-blank-screen-fix-2026-09-12",
+      "invariant": "A mobile browser that rejects RegExp lookbehind still receives a rendered study surface instead of a blank page",
+      "evidence": "50-Evidence/mobile-safari-blank-screen-fix-2026-09-12.md"
+    },
+    {
       "id": "content.owner-source-capture",
       "description": "Owner-pasted source manifests and derived draft cards are traceable without storing raw private chat",
       "tier": "smoke",

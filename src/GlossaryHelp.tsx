@@ -59,6 +59,45 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+const unicodeWordCharacterPattern = (() => {
+  try {
+    // Keep the compatibility fallback for engines that predate Unicode property escapes.
+    return new RegExp("[\\p{L}\\p{N}-]", "u");
+  } catch {
+    return null;
+  }
+})();
+
+function isGlossaryWordCharacter(value: string | undefined): boolean {
+  if (!value) return false;
+  return unicodeWordCharacterPattern?.test(value) ?? /[A-Za-z0-9-]/.test(value);
+}
+
+/**
+ * Splits known labels without lookbehind/lookahead so older mobile Safari can parse the module.
+ * Boundary checks happen on the already-matched text instead of inside the regular expression.
+ */
+export function splitGlossaryText(text: string, labels: readonly string[]): string[] {
+  const usableLabels = labels.filter(Boolean);
+  if (!usableLabels.length) return [text];
+
+  const matcher = new RegExp(usableLabels.map(escapeRegExp).join("|"), "giu");
+  const parts: string[] = [];
+  let cursor = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = matcher.exec(text)) !== null) {
+    const start = match.index;
+    const end = start + match[0].length;
+    if (isGlossaryWordCharacter(text[start - 1]) || isGlossaryWordCharacter(text[end])) continue;
+    parts.push(text.slice(cursor, start), match[0]);
+    cursor = end;
+  }
+
+  parts.push(text.slice(cursor));
+  return parts;
+}
+
 /** Turns known technical terms into in-place help without changing the source wording. */
 export function GlossaryText({ text, termIds, className }: { text: string; termIds?: readonly string[]; className?: string }) {
   const terms = useMemo(() => {
@@ -76,7 +115,7 @@ export function GlossaryText({ text, termIds, className }: { text: string; termI
   const parts = useMemo(() => {
     if (!terms.length) return [text];
     const labels = terms.flatMap((term) => [term.label, term.meaningVi]).sort((a, b) => b.length - a.length);
-    return text.split(new RegExp(`(?<![\\p{L}\\p{N}-])(${labels.map(escapeRegExp).join("|")})(?![\\p{L}\\p{N}-])`, "giu"));
+    return splitGlossaryText(text, labels);
   }, [terms, text]);
 
   const rendered: ReactNode[] = parts.map((part, index) => {

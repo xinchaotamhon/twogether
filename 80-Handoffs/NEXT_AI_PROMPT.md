@@ -25,28 +25,33 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
   enable paid features, request notifications, deploy, or change cloud
   authority without a new explicit owner decision.
 
+- The repository has completed a mobile Safari compatibility checkpoint:
+  `src/GlossaryHelp.tsx` no longer constructs a lookbehind/lookahead boundary
+  expression. The focused compatibility test, production build and existing
+  19-test browser contract pass. The live Cloudflare deployment has not been
+  changed; release remains owner-authorized work.
+
 ## Next bounded work
 
 1. Continue from the completed Luna evidence checkpoint in
    `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md`: Stage 6 produced the
    official-source comparison, candidate-only adoption/decision packet,
-   12-node review-stage curriculum graph and ten-lab plan. Final graph,
-   regression, build and cumulative smoke validation pass. Do not publish
+   12-node review-stage curriculum graph and ten-lab plan. Do not publish
    AI-agent cards or adopt a resource until Hiệp reviews the items and the
    relevant lab evidence exists. The Web readiness matrix and six-lab plan
-   remain evidence/planning artifacts; do not call their labs implemented
-   until they have real results.
-2. Let Hiệp study the current published content; for the contest, use the
+   remain evidence/planning artifacts until their local results are recorded.
+2. Implement the six local Web/Cursor labs with synthetic data and explicit
+   result contracts; preserve the honest “partial readiness” boundary.
+3. Let Hiệp study the current published content; for the contest, use the
    learning order recorded in `40-State/CURRENT_STATE.md` rather than treating
    card count as coding readiness.
-3. Keep the 15 dated true-lexeme records in advance item review until Hiệp
+4. Keep the 15 dated true-lexeme records in advance item review until Hiệp
    decides each item; source-linked non-lexeme knowledge follows the recorded
    standing policy and its gates.
-4. Implement the six runnable practical labs only when explicitly requested;
-   the current plan is not lab evidence. Flashcard checks do not prove timed
-   coding ability. Reactivate durable progress only after a new explicit Hiệp
-   request and the documented migration/security gates.
-5. Expand pronunciation, vocabulary, comparison, causal history and future
+5. Expand the remaining non-lexeme English coverage from observed gaps, then
+   update the matrix and cumulative gates. Flashcard checks do not prove timed
+   coding ability.
+6. Expand pronunciation, vocabulary, comparison, causal history and future
    disciplines from observed need. Attach them to common principles without
    inventing ancestry.
 

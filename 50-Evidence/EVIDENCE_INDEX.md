@@ -179,3 +179,7 @@ Raw logs and future screenshots belong under dated evidence subfolders; do not r
 - `50-Evidence/web-systems-core-and-universal-tree-2026-09-08.md` records the 100-card/9-collection Web Systems publication, 83-term glossary, official source/version boundaries, independent beginner/skeptical audit, shared-principle tree decision and verification.
 - `content/reviews/web-systems-generative-core-v1-standing-approval-2026-09-08.json` fingerprints the immutable packet; ADR-0023 owns the non-lexeme publication and rejects both disconnected subject roots and physics as a fabricated universal prerequisite.
 - Final verification: 50/50 unit tests, 19/19 Chrome tests, production build, 0 dependency vulnerabilities and cumulative smoke receipt `20260908T032751Z-0b3805cb` (17/17 pass).
+
+## Mobile Safari blank-screen repair — 2026-09-12
+
+- `50-Evidence/mobile-safari-blank-screen-fix-2026-09-12.md` records the controlled reproduction of the blank page on an engine without RegExp lookbehind, the compatibility-safe glossary tokenizer, focused receipt `20260912T100756Z-d08173c1`, cumulative receipt `20260912T100807Z-970ade9d` (23/23), and the unchanged deployment boundary.

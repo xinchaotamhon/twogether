@@ -1,15 +1,16 @@
 ---
-last_verified: 2026-09-11
-verified_by: Codex authoring-memory guardrails and Luna execution handoff
+last_verified: 2026-09-12
+verified_by: Codex mobile-Safari compatibility checkpoint and Luna execution handoff
 status: active
 ---
 
 # Next Actions
 
-1. **Review the completed Stage 6 AI-agent packet, then extend only by authorization** — the five official sources, candidate-only adoption review, 12-node review graph and 10-lab plan are recorded without publishing AI-agent cards. Final graph/invariant validation, regression, build and 22-gate cumulative smoke pass. Keep the Web readiness matrix, six-lab plan, English matrix, speaking packet and 15-item lexeme queue visible while Hiệp reviews any future promotion item-by-item.
-2. **Deploy and learn now in parallel when useful** — use the current shared-principle tree and centered session flip cards. For the contest, begin with Web contracts → JavaScript → CSS/Bootstrap → React → Node/Express → MongoDB → full-stack integration. `Quên` remains a temporary same-tab list.
-3. **Correct from real learning** — find a card through search/collection/status filters, press `Sửa`, and create a versioned local correction for unclear prompts, answers, explanations or transfer.
-4. **Review only true lexemes** — keep future actual words/phrases in item review; do not send ordinary knowledge cards to review merely because a source section says “Vocabulary”.
-5. **Restore durable progress only on request** — reactivate the preserved FSRS/Supabase path only after its additive content migration and real pairing/RLS tests; never infer that request from curriculum work.
+1. **Release the mobile compatibility fix only with owner authorization** — the repository no longer requires RegExp lookbehind for glossary rendering, but the live Cloudflare URL remains on its previous bundle because deployment is explicitly out of scope.
+2. **Implement and validate the six local Web/Cursor labs** — use synthetic data only, keep them local and plan/result-bound, and do not turn their results into a coding-readiness claim without the corresponding gates.
+3. **Complete the remaining non-lexeme English coverage work** — add only additive, source-linked revisions for reported speech and the partial topics after applying the one-question rubric; keep new true words/phrases in item review.
+4. **Review the completed Stage 6 AI-agent packet, then extend only by authorization** — the five official sources, candidate-only adoption review, 12-node review graph and 10-lab plan remain review-only. Do not publish AI-agent cards or adopt a resource until Hiệp reviews the items and lab evidence exists.
+5. **Study and correct from real learning** — use the current shared-principle tree and centered session flip cards; find unclear cards through search/filters and create versioned local corrections at the base-card boundary.
+6. **Restore durable progress only on request** — reactivate the preserved FSRS/Supabase path only after its additive content migration and real pairing/RLS tests; never infer that request from curriculum work.
 
 Do not spend money, request notification permission, erase preserved history, re-enable cloud writes implicitly, or weaken learner isolation.
