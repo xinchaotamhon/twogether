@@ -1,0 +1,10 @@
+:root { color: #20242b; background: #f7f4ee; font: 16px/1.5 system-ui, sans-serif; }
+body { margin: 0; }
+main { box-sizing: border-box; max-width: 38rem; margin: 0 auto; padding: 2rem 1rem; }
+form { display: grid; gap: 0.6rem; }
+input, button { box-sizing: border-box; min-height: 2.75rem; font: inherit; padding: 0.55rem 0.7rem; }
+button { width: fit-content; cursor: pointer; }
+:focus-visible { outline: 3px solid #145da0; outline-offset: 3px; }
+#form-status { min-height: 1.5rem; }
+@media (max-width: 30rem) { main { padding: 1rem; } button { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }

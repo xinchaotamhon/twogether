@@ -7,7 +7,7 @@ status: active
 # Next Actions
 
 1. **Release the mobile compatibility fix only with owner authorization** — the repository no longer requires RegExp lookbehind for glossary rendering, but the live Cloudflare URL remains on its previous bundle because deployment is explicitly out of scope.
-2. **Implement and validate the six local Web/Cursor labs** — use synthetic data only, keep them local and plan/result-bound, and do not turn their results into a coding-readiness claim without the corresponding gates.
+2. **Implement and validate Web/Cursor labs 04–06** — labs 01–03 now have isolated local evidence; keep the remaining work synthetic and plan/result-bound. Use a real local/disposable MongoDB only if available and authorized; otherwise label Lab 04 application-contract-only.
 3. **Complete the remaining non-lexeme English coverage work** — add only additive, source-linked revisions for reported speech and the partial topics after applying the one-question rubric; keep new true words/phrases in item review.
 4. **Review the completed Stage 6 AI-agent packet, then extend only by authorization** — the five official sources, candidate-only adoption review, 12-node review graph and 10-lab plan remain review-only. Do not publish AI-agent cards or adopt a resource until Hiệp reviews the items and lab evidence exists.
 5. **Study and correct from real learning** — use the current shared-principle tree and centered session flip cards; find unclear cards through search/filters and create versioned local corrections at the base-card boundary.

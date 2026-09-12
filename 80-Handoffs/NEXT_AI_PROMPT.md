@@ -31,6 +31,12 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
   19-test browser contract pass. The live Cloudflare deployment has not been
   changed; release remains owner-authorized work.
 
+- Web Systems lab batch 1 is implemented outside production under
+  `labs/web-systems/01-browser-form`, `02-react-crud` and `03-express-api`.
+  Its evidence is `50-Evidence/web-systems-labs-batch1-2026-09-12.md`.
+  Lab 03 is explicitly a package-free application-contract harness, not proof
+  of an installed Express 5 server; Labs 04–06 remain the next bounded work.
+
 ## Next bounded work
 
 1. Continue from the completed Luna evidence checkpoint in

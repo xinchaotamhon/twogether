@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Twogether local lab — semantic task form</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Local task lab</h1>
+      <p id="intro">Synthetic practice only. Nothing is saved outside this page.</p>
+      <form id="task-form">
+        <label for="task-title">Task title</label>
+        <input id="task-title" name="title" type="text" required maxlength="80" autocomplete="off">
+        <button type="submit">Add task</button>
+      </form>
+      <p id="form-status" role="status" aria-live="polite"></p>
+      <h2>Tasks</h2>
+      <ul id="task-list" aria-label="Synthetic tasks"></ul>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

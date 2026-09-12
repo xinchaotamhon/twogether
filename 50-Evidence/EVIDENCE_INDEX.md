@@ -183,3 +183,7 @@ Raw logs and future screenshots belong under dated evidence subfolders; do not r
 ## Mobile Safari blank-screen repair — 2026-09-12
 
 - `50-Evidence/mobile-safari-blank-screen-fix-2026-09-12.md` records the controlled reproduction of the blank page on an engine without RegExp lookbehind, the compatibility-safe glossary tokenizer, focused receipt `20260912T100756Z-d08173c1`, cumulative receipt `20260912T100807Z-970ade9d` (23/23), and the unchanged deployment boundary.
+
+## Web Systems labs batch 1 — 2026-09-12
+
+- `50-Evidence/web-systems-labs-batch1-2026-09-12.md` records isolated local implementation and exact results for browser form, React state/race and API contract labs. It preserves the original plan-only packet and labels the package-free API result as application-contract-only.
