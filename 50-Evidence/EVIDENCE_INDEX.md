@@ -318,3 +318,18 @@ Raw logs and future screenshots belong under dated evidence subfolders; do not r
 - Unit tests pass 68/68, the production build passes, the 19-test browser
   contract passes, and latest cumulative smoke receipt `20260913T102343Z-4e68d2a0`
   passes all 29 enabled gates.
+
+## Cloudflare mobile-shell release — 2026-09-13
+
+- `60-Decisions/ADR-0030-mobile-shell-release-and-cloudflare-rebuild-2026-09-13.md`
+  records Hiệp's explicit authorization, the stale-live-artifact diagnosis,
+  the v6 service-worker cache boundary, the exact Worker rollback version and
+  the no-learner-data/no-durable-cloud limits.
+- `50-Evidence/cloudflare-rebuild-2026-09-13.md` records the official
+  Cloudflare API MCP upload, Worker version 15 and deployment
+  `42e2d60b-7e53-4f9d-93c1-b0ea0ef52056` at 100% traffic. Post-release checks
+  serve `index-6fDzevRI.js`, both new Web contest-gap IDs and
+  `twogether-shell-v6` without lookaround.
+- The post-release cumulative receipt `20260913T142130Z-7ceec5ec` passes all
+  29 enabled smoke gates; a fresh Safari navigation is the only expected
+  client-side follow-up and clearing site data is not required.

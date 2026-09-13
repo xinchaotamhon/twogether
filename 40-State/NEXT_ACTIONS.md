@@ -1,13 +1,13 @@
 ---
 last_verified: 2026-09-13
-verified_by: 29-gate cumulative receipt 20260913T102343Z-4e68d2a0 plus unit/build/browser receipts, 2026-09-13
+verified_by: Cloudflare release evidence 2026-09-13T14:21Z plus 29-gate cumulative receipt 20260913T142130Z-7ceec5ec, 2026-09-13
 status: active additive curriculum expansion; product remains active in session-only mode
 ---
 
 # Next Action
 
 1. **Use the completed bounded Web contest-gap checkpoint** — the ten-card/four-collection additive packet is source-linked, fingerprinted, composed and guarded by its focused, effective-card and common-principles gates. Next study the mechanisms and run the local labs against real contest-style tasks; keep the readiness rows partial until stronger evidence exists.
-2. **Optional owner action: release and verify the mobile fix** — only if Hiệp explicitly authorizes deployment. Deployment is independent of the current curriculum work and remains out of scope.
+2. **Use the released mobile artifact** — the owner-authorized Cloudflare release is complete under `60-Decisions/ADR-0030-mobile-shell-release-and-cloudflare-rebuild-2026-09-13.md`; live version 15 is verified. Close/reopen one Safari tab if an installed shell has not refreshed. Future deployment remains explicit and independent of curriculum work.
 
 ## Deferred boundaries
 

@@ -22,6 +22,14 @@ receipt `20260913T101535Z-906c6471`, effective-card receipt
 `20260913T102343Z-4e68d2a0` passes all 29 enabled smoke gates. Read the current
 state and Web evidence for the residual readiness limits.
 
+The separate owner-authorized mobile release is now complete under
+`60-Decisions/ADR-0030-mobile-shell-release-and-cloudflare-rebuild-2026-09-13.md`.
+Cloudflare Worker `twogether` version 15
+(`90afc187-7905-49fd-ab05-1c588845e4be`) receives 100% traffic; live checks
+serve the v6 shell and the new Web contest-gap bundle. The receipt and phone
+follow-up are in `50-Evidence/cloudflare-rebuild-2026-09-13.md`. Do not deploy
+again as part of routine content work.
+
 Continue from the repository, not chat memory. Read `START_HERE.md` and its full order first. Hiệp owns the project; Hoàng is the second learner.
 
 For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/LUNA_CONTENT_COMPLETION_PROMPT.md`. It contains the ordered, checkpointed work for the one-question audit, relevant CLOVER adoption, English grammar/speaking/vocabulary, Web/Cursor readiness and future AI-agent research. Recompute all volatile facts from `40-State/CURRENT_STATE.md`; do not copy old counts from either handoff.
@@ -66,10 +74,10 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
 4. Close each checkpoint with a focused gate, current-state/evidence update,
    clean commit and all applicable older gates.
 
-The optional mobile release remains separate and owner-authorized only. The
+The mobile release is complete as a separate owner-authorized action; future
+deployments remain explicit and must not be inferred from content work. The
 true-lexeme queue remains item-level; see `40-State/CURRENT_STATE.md` for its
-current status. Do not activate durable cloud state or deployment as part of
-curriculum work.
+current status. Do not activate durable cloud state as part of curriculum work.
 
 ## Do not do
 
