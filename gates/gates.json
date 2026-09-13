@@ -244,6 +244,21 @@
       "invariant": "The local artifact keeps shared content traceable, private data out of the shell cache, and accessibility behavior explicit"
     },
     {
+      "id": "deployment.static-content-types",
+      "description": "Browser-critical static assets declare explicit MIME types for direct Cloudflare asset publishing",
+      "tier": "smoke",
+      "command": ["{python}", "tools/check_static_content_headers.py"],
+      "cwd": ".",
+      "timeout_seconds": 10,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "cloudflare-mime-release-2026-09-13",
+      "invariant": "Direct static uploads cannot turn the HTML shell or executable assets into text/plain responses",
+      "owner": "hiep",
+      "evidence": "50-Evidence/cloudflare-rebuild-2026-09-13.md"
+    },
+    {
       "id": "app.mobile-regexp-compatibility",
       "description": "Inline glossary rendering does not require RegExp lookbehind support from older iOS Safari",
       "tier": "smoke",
