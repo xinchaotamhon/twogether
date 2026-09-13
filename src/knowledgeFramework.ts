@@ -146,7 +146,7 @@ export function buildKnowledgeFramework(
   }
 
   if (nodeIds.has("twogether-domain-english")) {
-    ["twogether-common-transformation", "twogether-common-state", "twogether-common-boundary", "twogether-common-feedback"]
+    ["twogether-common-transformation", "twogether-common-state", "twogether-common-boundary", "twogether-common-constraints", "twogether-common-feedback"]
       .forEach((from) => addEdge({ from, to: "twogether-domain-english", type: "applies_to" }));
   }
 

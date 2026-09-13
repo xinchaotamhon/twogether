@@ -89,6 +89,29 @@
 
 Raw logs and future screenshots belong under dated evidence subfolders; do not replace this index with a chat summary.
 
+## Root-first curriculum expansion — 2026-09-13
+
+- `50-Evidence/common-principles-coverage-2026-09-13.json` is the additive
+  cross-domain audit for AI-agent, English speaking/linkers and the React/HTML/
+  CSS/Express/Mongo contest stack. It distinguishes root/branch coverage,
+  practice evidence and readiness claims, and maps all three domains to the six
+  shared system lenses.
+- `60-Decisions/ADR-0026-root-first-curriculum-expansion-2026-09-13.md` records
+  the owner-authorized scope, no-fake-ancestry rule, lexeme boundary, AI
+  resource candidate-only boundary, cost, gate and rollback.
+- Focused gate: `content.common-principles-coverage` validates the matrix before
+  any new leaf packet is authored. The AI, English and Web packets are the
+  next additive checkpoints; no runtime card changed in this audit checkpoint.
+- Sol's narrow safety review required explicit `content_root`,
+  `runtime_domain_root`, planned anchor and actual edge-type fields; the matrix
+  and checker now reconcile those fields with source/runtime wiring and keep the
+  AI graph's questionable cross-domain prerequisite review-only.
+- Focused receipt `20260913T040037Z-8d36bcb5` passed the three root-first gates;
+  the focused knowledge-framework unit run passed 7/7 tests and the production
+  build passed. Cumulative smoke receipt `20260913T040125Z-4117dccc` passes all
+  26 enabled gates. No runtime card, lexeme, learner data, UI, cloud setting,
+  deployment, raw packet or approval manifest changed in this checkpoint.
+
 ## P0 implementation evidence — 2026-08-18
 
 - `50-Evidence/p0-implementation-2026-08-18.md` records the local P0 artifact, focused test/build/audit results, preview HTTP checks, and known limits.

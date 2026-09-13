@@ -2,6 +2,27 @@
 
 This file owns the durable way Twogether grows. Current counts, active runtime mode, deployment state and next actions belong only in `40-State/CURRENT_STATE.md`.
 
+## Root-first operating rule
+
+For every new subject or expansion, first create an additive coverage matrix
+that maps the requested root, major branches and known leaves to the shared
+system lenses. The matrix must separate card coverage, runnable practice,
+observed feedback and readiness claims. Do not begin by generating a large
+vocabulary or API list.
+
+The shared root is deliberately modest: representation → transformation →
+state/identity/time → boundary/contract → constraints/trade-offs →
+feedback/evidence. “Objective” and “uncertainty” are questions asked at each
+stage. A connection between two subjects is `applies_to` unless there is a
+real learning dependency; shared vocabulary or a similar shape is not enough
+for `prerequisite`.
+
+The root-first audit for an expansion is selected through the volatile current
+state and evidence index, governed by an additive ADR and the
+`content.common-principles-coverage` gate. Future AIs must update that audit
+additively when a new domain is requested; this durable roadmap does not own
+dated counts or the active artifact pointer.
+
 ## Honest completeness language
 
 A generative core is a **foundation backbone**, never “all of a field”. It is complete enough when a new construction, tool or case has a principled place to attach and the learner can explain the mechanism, boundary and transfer. Use this maturity ladder:

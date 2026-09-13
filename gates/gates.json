@@ -42,6 +42,21 @@
       "invariant": "A fresh reader can route to the authoring contract and current state without inheriting volatile counts or unproven model capability"
     },
     {
+      "id": "content.common-principles-coverage",
+      "description": "AI, English and Web expansions map to one common root and all six system lenses, reconciled against source/runtime wiring before leaf authoring",
+      "tier": "smoke",
+      "command": ["{python}", "tools/check_common_principles_coverage.py"],
+      "cwd": ".",
+      "timeout_seconds": 20,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "root-first-curriculum-expansion-2026-09-13",
+      "invariant": "A high card count cannot bypass the common-principle audit, actual source/runtime relation checks, honest cross-domain relations or explicit partial coverage",
+      "owner": "hiep",
+      "evidence": "50-Evidence/common-principles-coverage-2026-09-13.json"
+    },
+    {
       "id": "foundation.standard-adoption",
       "description": "Pinned standard provenance is present and routine continuation is local",
       "tier": "smoke",

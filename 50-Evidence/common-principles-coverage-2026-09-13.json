@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "artifact_id": "common-principles-coverage-2026-09-13",
+  "created_at": "2026-09-13",
+  "status": "root_first_audit_complete_expansion_reopened",
+  "purpose": "Audit the common root and its legitimate attachments before adding the requested AI-agent, English speaking/linker and Web contest curriculum expansions.",
+  "claims_boundary": "A shared system lens makes transfer and navigation possible; it does not make English, AI or Web one subject, and card presence does not prove fluency, coding readiness or agent safety.",
+  "publication_boundary": {
+    "runtime_cards_changed_in_this_checkpoint": false,
+    "true_lexemes_published": false,
+    "learner_data_touched": false,
+    "ui_changed": false,
+    "cloud_or_deploy_changed": false,
+    "raw_source_packets_mutated": false,
+    "approval_manifests_mutated": false
+  },
+  "common_root": {
+    "node_id": "twogether-common-system",
+    "title": "Mô hình một hệ thống",
+    "principle": "Muốn hiểu và hành động, hãy xác định mục tiêu, biểu diễn đầu vào, biến đổi, trạng thái/định danh theo thời gian, ranh giới/hợp đồng, ràng buộc/đánh đổi và bằng chứng phản hồi.",
+    "cross_cutting_questions": [
+      "Mục tiêu nào đang được tối ưu hoặc bảo vệ?",
+      "Điều gì chưa chắc chắn và bằng chứng nào có thể giảm bất định?"
+    ],
+    "runtime_framework_nodes": [
+      "twogether-common-representation",
+      "twogether-common-transformation",
+      "twogether-common-state",
+      "twogether-common-boundary",
+      "twogether-common-constraints",
+      "twogether-common-feedback"
+    ],
+    "attachment_rule": "Mỗi miền phải phân biệt content_root, runtime_domain_root và planned_visual_anchor. Quan hệ điều hướng thực tế phải được ghi bằng edge type; các lăng kính liên miền dùng applies_to, còn prerequisite chỉ dành cho phụ thuộc học thật và phải acyclic."
+  },
+  "principle_lenses": [
+    {
+      "id": "representation",
+      "node_id": "twogether-common-representation",
+      "question": "Thông tin/ý định đang được biểu diễn dưới dạng nào và mất gì khi đổi dạng?",
+      "enables": "Đọc câu, object, JSON, document, JSX hoặc output như một representation có giới hạn."
+    },
+    {
+      "id": "transformation",
+      "node_id": "twogether-common-transformation",
+      "question": "Quy tắc nào biến input và state thành output?",
+      "enables": "Suy ra grammar, function, render, route, query, workflow hoặc tool loop thay vì học tên rời."
+    },
+    {
+      "id": "state-identity-time",
+      "node_id": "twogether-common-state",
+      "question": "Điều gì tồn tại qua thời gian, thuộc về ai, và khi nào identity còn được giữ?",
+      "enables": "Phân biệt tense/aspect, React state, request lifecycle, memory, retry state và document identity."
+    },
+    {
+      "id": "boundary-contract",
+      "node_id": "twogether-common-boundary",
+      "question": "Hai phần trao đổi gì, ai chịu trách nhiệm, và điều kiện đúng là gì?",
+      "enables": "Kiểm tra clause boundary, API contract, tool schema, trust boundary và authorization."
+    },
+    {
+      "id": "constraints-tradeoffs",
+      "node_id": "twogether-common-constraints",
+      "question": "Không gian lựa chọn bị giới hạn bởi chi phí, thời gian, độ tin cậy hoặc quy ước nào?",
+      "enables": "Chọn form, layout, workflow, retry budget, index hoặc permission theo trade-off nhìn thấy được."
+    },
+    {
+      "id": "feedback-evidence",
+      "node_id": "twogether-common-feedback",
+      "question": "Kết quả nào cho biết mô hình đang đúng, sai hoặc chưa đủ bằng chứng?",
+      "enables": "Dùng listener feedback, test, browser/network evidence, trace, eval và failure analysis để sửa mô hình."
+    }
+  ],
+  "domains": [
+    {
+      "id": "ai-agent",
+      "title": "AI và AI-agent",
+      "content_root": "ai-language-vs-program",
+      "runtime_domain_root": null,
+      "planned_visual_anchor": "twogether-common-transformation",
+      "planned_visual_relation": "applies_to",
+      "current_runtime_inclusion": false,
+      "secondary_lenses": [
+        "representation",
+        "state-identity-time",
+        "boundary-contract",
+        "constraints-tradeoffs",
+        "feedback-evidence"
+      ],
+      "current_artifact": "content/reviews/ai-agent-curriculum-graph-v1-2026-09-11.json",
+      "current_artifact_sha256": "393B0EEF18F8082CEC967ED2F13C2DA82365E5255DB7E28BC6E440FF9AD2EB26",
+      "current_status": "review_graph_ready_runtime_cards_missing",
+      "actual_runtime_attachment": {
+        "status": "not_composed",
+        "source_file": "src/dataAdapter.ts",
+        "edges": [],
+        "note": "The review graph is not part of the active card/node composition. It must not be described as attached to the active tree."
+      },
+      "review_graph_attachment": {
+        "status": "review_only_questionable_cross_domain_prerequisite",
+        "edge": {
+          "from": "twogether-common-system",
+          "to": "ai-language-vs-program",
+          "type": "prerequisite"
+        },
+        "requires_additive_graph_boundary_decision_before_runtime": true,
+        "note": "Do not copy this review-only edge into runtime until its learning dependency is explicitly reviewed and represented by an additive graph-boundary revision."
+      },
+      "coverage": {
+        "root_and_major_branches": "12 mechanism nodes are mapped: model/program, instructions/context/state, tools/schemas/loop, workflow/agent, planning/delegation, retrieval/grounding, permissions/sandbox, reliability/recovery, evaluation/evidence, human oversight, adversarial containment, MCP boundary.",
+        "practice_evidence": "10 local synthetic lab plans exist; observed lab execution is not yet evidence for publication.",
+        "genuine_gap": "Learner-facing source-linked mechanism cards and a bounded publication decision are missing; vendor-specific leaves remain review-only."
+      },
+      "planned_checkpoint_order": [
+        "Publish project-owned non-lexeme mechanism cards only after the additive packet, source map, approval boundary and focused gate pass.",
+        "Keep resource adoption candidate-only and do not add SDK, framework, credentials, cloud or runtime dependencies.",
+        "Use local synthetic labs and later observed failures to decide whether deeper leaves deserve expansion."
+      ],
+      "source_refs": [
+        "50-Evidence/ai-agent-source-comparison-2026-09-11.json",
+        "content/reviews/ai-agent-resource-adoption-review-2026-09-11.json",
+        "https://github.com/microsoft/ai-agents-for-beginners",
+        "https://www.anthropic.com/engineering/building-effective-agents",
+        "https://developers.openai.com/api/docs/guides/agents",
+        "https://modelcontextprotocol.io/specification/latest",
+        "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/"
+      ]
+    },
+    {
+      "id": "english",
+      "title": "Tiếng Anh",
+      "content_root": "core-en-module-01",
+      "runtime_domain_root": "twogether-domain-english",
+      "planned_visual_anchor": "twogether-common-representation",
+      "planned_visual_relation": "part_of",
+      "current_runtime_inclusion": true,
+      "secondary_lenses": [
+        "transformation",
+        "state-identity-time",
+        "boundary-contract",
+        "constraints-tradeoffs",
+        "feedback-evidence"
+      ],
+      "current_artifact": "50-Evidence/english-coverage-extension-matrix-2026-09-12.json",
+      "current_artifact_sha256": "E86401FB9F48EF4191DCC712E0E605B53B9E525F5E2F76F6C5CAA7F0F8380339",
+      "current_status": "backbone_plus_bounded_extension_speaking_still_partial",
+      "actual_runtime_attachment": {
+        "status": "composed_by_knowledge_framework",
+        "source_file": "src/knowledgeFramework.ts",
+        "primary_edge": {
+          "from": "twogether-common-representation",
+          "to": "twogether-domain-english",
+          "type": "part_of"
+        },
+        "secondary_edges": [
+          {"from": "twogether-common-transformation", "to": "twogether-domain-english", "type": "applies_to"},
+          {"from": "twogether-common-state", "to": "twogether-domain-english", "type": "applies_to"},
+          {"from": "twogether-common-boundary", "to": "twogether-domain-english", "type": "applies_to"},
+          {"from": "twogether-common-constraints", "to": "twogether-domain-english", "type": "applies_to"},
+          {"from": "twogether-common-feedback", "to": "twogether-domain-english", "type": "applies_to"}
+        ]
+      },
+      "coverage": {
+        "root_and_major_branches": "The 25-topic audit plus additive extension gives 17 covered, 8 partial and 0 not covered within its bounded scope.",
+        "practice_evidence": "Grammar and mechanism cards exist; speaking, listening, pronunciation and natural production remain unproven without live performance evidence.",
+        "genuine_gap": "Sentence-boundary/parallel-structure/linker selection can be taught as mechanisms, while requested ordinary words and phrases must remain item-level review records."
+      },
+      "planned_checkpoint_order": [
+        "Add a small source-linked speaking-mechanism bundle under existing clause/information-flow/production nodes.",
+        "Add a separate additive lexeme queue for common words and connectors; publish none of those records automatically.",
+        "Re-audit the 25 topics and keep the full-English/fluency boundary explicit."
+      ],
+      "source_refs": [
+        "50-Evidence/english-coverage-matrix-2026-09-11.json",
+        "50-Evidence/english-coverage-extension-matrix-2026-09-12.json",
+        "content/reviews/speaking-production-corrections-v1.json",
+        "https://dictionary.cambridge.org/grammar/british-grammar/linking-words-and-expressions",
+        "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/linking-words"
+      ]
+    },
+    {
+      "id": "web-contest-stack",
+      "title": "React · HTML · CSS · Express · MongoDB",
+      "content_root": "web-system-root",
+      "runtime_domain_root": "web-system-root",
+      "planned_visual_anchor": "twogether-common-boundary",
+      "planned_visual_relation": "part_of",
+      "current_runtime_inclusion": true,
+      "secondary_lenses": [
+        "representation",
+        "transformation",
+        "state-identity-time",
+        "constraints-tradeoffs",
+        "feedback-evidence"
+      ],
+      "current_artifact": "50-Evidence/web-systems-readiness-matrix-2026-09-11.json",
+      "current_artifact_sha256": "78B8DF6758C9B5C61D9D996E45103AB05145EF1AB288C134FC7D86F10A8EE42D",
+      "current_status": "cards_present_practice_and_readiness_partial",
+      "actual_runtime_attachment": {
+        "status": "composed_by_knowledge_framework",
+        "source_file": "src/knowledgeFramework.ts",
+        "primary_edge": {
+          "from": "twogether-common-boundary",
+          "to": "web-system-root",
+          "type": "part_of"
+        },
+        "secondary_edges": [
+          {"from": "twogether-common-representation", "to": "web-system-root", "type": "applies_to"},
+          {"from": "twogether-common-transformation", "to": "web-system-root", "type": "applies_to"},
+          {"from": "twogether-common-state", "to": "web-system-root", "type": "applies_to"},
+          {"from": "twogether-common-constraints", "to": "web-system-root", "type": "applies_to"},
+          {"from": "twogether-common-feedback", "to": "web-system-root", "type": "applies_to"}
+        ]
+      },
+      "coverage": {
+        "root_and_major_branches": "The 100-card Web Systems backbone spans platform contracts, JavaScript, CSS, Bootstrap 5.3, current public React, Node.js, Express 5, MongoDB and full-stack integration.",
+        "practice_evidence": "Six local synthetic labs run; MongoDB is in-memory contract-only, Express lab is package-free contract-only, and generated-diff judgment is bounded to one negative case.",
+        "genuine_gap": "Semantic HTML/form behavior, DOM/event propagation, cancellation/races, server validation/authorization, Mongo uniqueness/operator/query-cost evidence, observability and generated-code review need bounded practice cards or lab evidence."
+      },
+      "planned_checkpoint_order": [
+        "Add gap-focused diagnosis/production cards under existing Web nodes without creating duplicate technology roots.",
+        "Keep the vertical flow user intent → browser → state/event → HTTP → Express/Node → MongoDB → response/rendered feedback.",
+        "Retain the distinction between curriculum coverage and timed contest readiness."
+      ],
+      "source_refs": [
+        "50-Evidence/web-systems-readiness-matrix-2026-09-11.json",
+        "50-Evidence/web-systems-labs-implementation-2026-09-12.md",
+        "content/drafts/web-systems-generative-core-v1.json",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+        "https://react.dev/learn",
+        "https://expressjs.com/en/guide/routing.html",
+        "https://www.mongodb.com/docs/manual/data-modeling/"
+      ]
+    }
+  ],
+  "completeness_definition": {
+    "required_for_a_domain_backbone": [
+      "A named root principle and observable capability",
+      "Major branches with legitimate prerequisites",
+      "Mechanism and boundary cards, not only labels",
+      "At least one genuinely new transfer for each expanded mechanism family",
+      "Source/provenance and publication authority",
+      "Focused and cumulative gates",
+      "An explicit statement of what remains partial or unproven"
+    ],
+    "not_sufficient": [
+      "A high card count",
+      "A vendor course or product label",
+      "A green schema check without semantic review",
+      "A plan-only lab",
+      "A single successful example",
+      "An AI-generated answer that was never tested by a learner"
+    ]
+  },
+  "next_checkpoint": {
+    "id": "ai-core-and-english-speaking-packets",
+    "deliverables": [
+      "Additive AI core packet for the 12 existing mechanism nodes",
+      "Additive English speaking/linker mechanism packet",
+      "Additive item-level common vocabulary/linker review queue",
+      "Focused packet, glossary, DAG and publication-boundary gate"
+    ],
+    "rollback": "Revert only the new checkpoint commit or remove its additive packet/module; preserve all older packets, approval manifests, stable card IDs and learner data.",
+    "authorization": "Owner request authorizes this bounded non-lexeme curriculum expansion; ordinary words/phrases remain unapproved until Hiệp reviews each item."
+  }
+}

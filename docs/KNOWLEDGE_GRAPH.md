@@ -6,6 +6,25 @@ A strict tree forces every concept to have exactly one parent. English and princ
 
 The graph is a navigation and sequencing aid, not an ontological claim. Cycles are rejected for `prerequisite` edges; non-prerequisite relations may be many-to-many.
 
+## Root-first completeness contract
+
+Before adding a requested subject, audit the same six questions recorded in
+`50-Evidence/common-principles-coverage-2026-09-13.json`: representation,
+transformation, state/identity/time, boundary/contract,
+constraints/trade-offs, and feedback/evidence. Objective and uncertainty are
+cross-cutting questions inside those lenses, not a reason to invent a fake
+universal school-subject prerequisite.
+
+“Complete” means that the subject has a named observable root, legitimate major
+branches, mechanism/boundary/transfer evidence, provenance and an explicit
+partial/unproven boundary. It never means that a card count, a plan-only lab or
+one successful example proves fluency, contest readiness or agent safety.
+
+Use one visual `primary_anchor` for a domain and retain the other honest links
+as `applies_to` or other typed relations. A subject may share a lens with
+another subject without becoming its prerequisite. Future AIs must complete
+the root/branch coverage matrix and focused gate before writing leaf cards.
+
 ## Node model
 
 - `root`: the learner’s north-star domain (for example, “English” or “Principles”).
