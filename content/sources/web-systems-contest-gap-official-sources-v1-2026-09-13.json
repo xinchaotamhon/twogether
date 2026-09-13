@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "source_registry_id": "web-systems-contest-gap-official-sources-v1",
+  "captured_at": "2026-09-13",
+  "status": "reviewed_official_source_map",
+  "transformation": "Original Vietnamese mechanism cards synthesized from official standards and first-party documentation. No source prose, private prompt, credential or vendor resource is copied into the packet.",
+  "resource_adoption_boundary": "These URLs are claim evidence for a project-owned non-lexeme study packet, not adopted runtime resources, dependencies or deployment instructions.",
+  "sources": [
+    {
+      "id": "official-whatwg-forms",
+      "title": "WHATWG HTML Standard — Forms",
+      "url": "https://html.spec.whatwg.org/multipage/forms.html",
+      "accessed_at": "2026-09-13",
+      "sections": ["form-associated elements", "the label element", "the fieldset and legend elements", "constraint validation"],
+      "supports": "The semantic relationships among form controls, labels, grouped controls and native constraint validation.",
+      "scope_limit": "Defines the browser/HTML contract; it does not provide application authorization, API schema policy or database invariants."
+    },
+    {
+      "id": "official-mdn-form-structure",
+      "title": "MDN — How to structure a web form",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/How_to_structure_a_web_form",
+      "accessed_at": "2026-09-13",
+      "sections": ["the form element", "the label element", "the fieldset and legend elements"],
+      "supports": "Practical semantic form structure and explicit labels for controls and groups.",
+      "scope_limit": "An instructional guide; it does not prove full accessibility conformance or replace testing with assistive technology."
+    },
+    {
+      "id": "official-mdn-constraint-validation",
+      "title": "MDN — Constraint validation",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation",
+      "accessed_at": "2026-09-13",
+      "sections": ["built-in form validation", "checkValidity", "reportValidity", "form.submit"],
+      "supports": "The browser's constraint-validation APIs and the distinction between a validated submit path and direct form.submit().",
+      "scope_limit": "Client-side validation is feedback and cannot replace server-side validation or authorization."
+    },
+    {
+      "id": "official-mdn-event-prevent-default",
+      "title": "MDN — Event: preventDefault()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault",
+      "accessed_at": "2026-09-13",
+      "sections": ["cancelable events", "preventing default action"],
+      "supports": "The distinction between cancelling a browser default action and handling the event itself.",
+      "scope_limit": "preventDefault does not stop propagation, validate server input or authorize a request."
+    },
+    {
+      "id": "official-mdn-html-accessibility",
+      "title": "MDN — HTML: A good basis for accessibility",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML",
+      "accessed_at": "2026-09-13",
+      "sections": ["HTML and accessibility", "good semantic structure", "keyboard accessibility"],
+      "supports": "Why native semantic HTML supplies browser and assistive-technology meaning and keyboard behavior.",
+      "scope_limit": "Covers foundational HTML accessibility; a real product still needs page-specific keyboard and assistive-technology verification."
+    },
+    {
+      "id": "official-mdn-aria-describedby",
+      "title": "MDN — aria-describedby attribute",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby",
+      "accessed_at": "2026-09-13",
+      "sections": ["description", "values", "example"],
+      "supports": "Associating a control with a stable element that provides an accessible description such as validation help.",
+      "scope_limit": "ARIA supplements semantics; it does not make an otherwise unsuitable control or hidden error message accessible by itself."
+    },
+    {
+      "id": "official-mdn-aria-invalid",
+      "title": "MDN — aria-invalid attribute",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid",
+      "accessed_at": "2026-09-13",
+      "sections": ["description", "values", "example"],
+      "supports": "Communicating that a user-entered value failed validation after the application has identified the error.",
+      "scope_limit": "The attribute communicates state; it does not perform validation, focus management or server-side enforcement."
+    },
+    {
+      "id": "official-express-routing",
+      "title": "Express — Routing",
+      "url": "https://expressjs.com/en/guide/routing.html",
+      "accessed_at": "2026-09-13",
+      "sections": ["route methods", "route parameters", "route handlers"],
+      "supports": "The method/path/handler boundary used to reason about an API endpoint and its route parameters.",
+      "scope_limit": "Routing maps requests to handlers; Express does not automatically enforce ownership, input schema or field authorization."
+    },
+    {
+      "id": "official-express-error-handling",
+      "title": "Express — Error Handling",
+      "url": "https://expressjs.com/en/guide/error-handling.html",
+      "accessed_at": "2026-09-13",
+      "sections": ["catching errors", "writing error handlers", "the default error handler", "headers already sent"],
+      "supports": "Express error forwarding, four-argument error middleware and the boundary when response headers have already been sent.",
+      "scope_limit": "The guide does not choose an application's public error schema, redaction policy, correlation format or authorization rules."
+    },
+    {
+      "id": "official-express-security",
+      "title": "Express — Production Best Practices: Security",
+      "url": "https://expressjs.com/en/advanced/best-practice-security.html",
+      "accessed_at": "2026-09-13",
+      "sections": ["don’t use deprecated or vulnerable versions", "use TLS", "use security headers", "do not trust user input"],
+      "supports": "The need to treat request data as untrusted and to place security controls at the server boundary.",
+      "scope_limit": "General Express security guidance; it is not a complete threat model or a substitute for endpoint-specific tests."
+    },
+    {
+      "id": "official-owasp-bola",
+      "title": "OWASP API Security Top 10 2023 — API1 Broken Object Level Authorization",
+      "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/",
+      "accessed_at": "2026-09-13",
+      "sections": ["description", "prevention", "example attack scenarios"],
+      "supports": "Every function that receives an object ID must verify that the authenticated actor may act on that object.",
+      "scope_limit": "A risk category and prevention guidance; it does not prescribe this project's identity provider or database schema."
+    },
+    {
+      "id": "official-owasp-property-authorization",
+      "title": "OWASP API Security Top 10 2023 — API3 Broken Object Property Level Authorization",
+      "url": "https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/",
+      "accessed_at": "2026-09-13",
+      "sections": ["description", "prevention", "example attack scenarios"],
+      "supports": "Allowlisting writable and readable properties to prevent mass assignment and excessive data exposure.",
+      "scope_limit": "Security guidance; endpoint contracts still need explicit field tests and a project-specific data classification."
+    },
+    {
+      "id": "official-mongodb-unique-index",
+      "title": "MongoDB Manual — Unique Indexes",
+      "url": "https://www.mongodb.com/docs/manual/core/index-unique/",
+      "accessed_at": "2026-09-13",
+      "sections": ["unique indexes", "unique constraint", "compound indexes"],
+      "supports": "A unique index enforces uniqueness at the database write boundary and rejects duplicate values.",
+      "scope_limit": "Index behavior must still be mapped to the application's conflict response and deployment/index-build plan."
+    },
+    {
+      "id": "official-mongodb-query-optimization",
+      "title": "MongoDB Manual — Query Optimization",
+      "url": "https://www.mongodb.com/docs/manual/core/query-optimization/",
+      "accessed_at": "2026-09-13",
+      "sections": ["indexes", "covered queries", "query selectivity", "index overhead"],
+      "supports": "Indexes can reduce read work but consume storage and add write-maintenance cost; design follows measured access patterns.",
+      "scope_limit": "General optimization principles; fixture results cannot establish production workload performance."
+    },
+    {
+      "id": "official-mongodb-explain",
+      "title": "MongoDB Manual — Explain Query Results",
+      "url": "https://www.mongodb.com/docs/manual/tutorial/explain-slow-queries/",
+      "accessed_at": "2026-09-13",
+      "sections": ["explain", "executionStats", "COLLSCAN", "IXSCAN", "docs examined"],
+      "supports": "Using an explain plan and execution statistics to compare examined work with returned results.",
+      "scope_limit": "Explain describes a query shape and observed run; it is not a universal performance guarantee across workloads."
+    },
+    {
+      "id": "official-mongodb-schema-validation",
+      "title": "MongoDB Manual — Specify JSON Schema Validation",
+      "url": "https://www.mongodb.com/docs/manual/core/schema-validation/specify-json-schema/",
+      "accessed_at": "2026-09-13",
+      "sections": ["JSON Schema", "validation rules", "validation levels"],
+      "supports": "Database-side validation as one layer for document shape and invariant protection.",
+      "scope_limit": "Schema validation does not replace authorization, business rules or application error mapping."
+    },
+    {
+      "id": "official-mongodb-client-library-best-practices",
+      "title": "MongoDB Client Libraries Best Practices — Validate Untrusted Input Before Converting JSON to BSON",
+      "url": "https://www.mongodb.com/docs/drivers/client-libraries-best-practices/",
+      "accessed_at": "2026-09-13",
+      "sections": ["Validate Untrusted Input Before Converting JSON to BSON", "Restrict Server-Side JavaScript Execution"],
+      "supports": "Unvalidated JSON converted to BSON can contain query operators and change query semantics; validate types and use typed query builders.",
+      "scope_limit": "General client-library guidance; endpoint field allowlists and authorization remain application responsibilities."
+    },
+    {
+      "id": "official-w3c-trace-context",
+      "title": "W3C — Trace Context",
+      "url": "https://www.w3.org/TR/trace-context/",
+      "accessed_at": "2026-09-13",
+      "sections": ["traceparent", "tracestate", "security considerations"],
+      "supports": "A standard vocabulary for carrying trace context across distributed request boundaries.",
+      "scope_limit": "Trace propagation is correlation metadata, not a permission token and not a mandate to add an observability dependency."
+    },
+    {
+      "id": "official-owasp-logging",
+      "title": "OWASP Cheat Sheet Series — Logging",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "accessed_at": "2026-09-13",
+      "sections": ["Interaction identifier", "Event attributes", "Data to exclude", "Verification"],
+      "supports": "Application logs can correlate one interaction with an interaction identifier and should mask or exclude secrets, sensitive personal data and other data the logging system is not allowed to store.",
+      "scope_limit": "Logging guidance; it does not choose this project's retention system, identity provider or learner-data policy."
+    },
+    {
+      "id": "official-git-diff",
+      "title": "Git — git-diff Documentation",
+      "url": "https://git-scm.com/docs/git-diff",
+      "accessed_at": "2026-09-13",
+      "sections": ["DESCRIPTION", "OPTIONS", "--check"],
+      "supports": "Inspecting the exact proposed patch and whitespace/error signals before a change is accepted.",
+      "scope_limit": "A diff tool shows changes; it does not decide correctness, security, tests or residual risk."
+    }
+  ]
+}

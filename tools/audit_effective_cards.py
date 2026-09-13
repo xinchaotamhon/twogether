@@ -4,7 +4,8 @@
 The audit mirrors the project-owned composition boundary in
 ``src/approvedCurriculum.ts``, ``src/empowerCurriculum.ts``,
 ``src/englishCoverageExtension.ts``, ``src/webSystemsCurriculum.ts``,
-``src/aiAgentCurriculum.ts``, ``src/englishSpeakingLinker.ts`` and
+``src/aiAgentCurriculum.ts``, ``src/englishSpeakingLinker.ts``,
+``src/webSystemsContestGap.ts`` and
 ``src/localWorkspace.ts``. It deliberately
 does not read browser-local learner state: that state is private, mutable and
 not part of the built-in content artifact.
@@ -204,6 +205,7 @@ def build_glossary_catalog(audit: Audit) -> tuple[dict[str, str], dict[str, dict
         "empower": {},
         "english-coverage-extension": {},
         "web-systems": {},
+        "web-systems-contest-gap": {},
         "ai-agent-core": {},
         "english-speaking-linker": {},
     }
@@ -254,6 +256,13 @@ def build_glossary_catalog(audit: Audit) -> tuple[dict[str, str], dict[str, dict
         label = str(term.get("label", ""))
         catalog[term_id] = label
         technical_by_track["english-speaking-linker"][term_id] = label
+
+    web_contest_gap_terms = load_json("content/revisions/web-systems-contest-gap-glossary-v1-2026-09-13.json")
+    for term in web_contest_gap_terms.get("terms", []):
+        term_id = str(term.get("id", ""))
+        label = str(term.get("label", ""))
+        catalog[term_id] = label
+        technical_by_track["web-systems-contest-gap"][term_id] = label
 
     duplicates = len(catalog) - len(set(catalog))
     if duplicates:
@@ -364,6 +373,17 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
         card = {key: value for key, value in source.items() if key not in {"track", "collection_id", "evidence_refs"}}
         card.update({"status": "published", "reviewer": "hiep-standing-policy"})
         speaking_cards.append(card)
+
+    web_contest_gap_packet = load_json("content/drafts/web-systems-contest-gap-v1-2026-09-13.json")
+    web_contest_gap_approval = load_json("content/reviews/web-systems-contest-gap-v1-standing-approval-2026-09-13.json")
+    web_contest_gap_ids = set(web_contest_gap_approval.get("card_ids", []))
+    web_contest_gap_cards = []
+    for source in web_contest_gap_packet.get("cards", []):
+        if source.get("id") not in web_contest_gap_ids:
+            continue
+        card = {key: value for key, value in source.items() if key not in {"track", "collection_id", "evidence_refs"}}
+        card.update({"status": "published", "reviewer": "hiep-standing-policy"})
+        web_contest_gap_cards.append(card)
 
     graph_packet = load_json("content/drafts/core-curriculum-drafts-v2.json")
     english_node_ids = {card.get("node_id") for card in english_cards}
@@ -479,8 +499,19 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
         for collection in speaking_packet.get("collections", [])
         if collection.get("id") in set(speaking_approval.get("collection_ids", []))
     ]
-    collections = [*english_collections, *empower_collections, *extension_collections, *web_collections, *ai_collections, *speaking_collections]
-    cards = [*english_cards, *empower_cards, *extension_cards, *web_cards, *ai_cards, *speaking_cards]
+    web_contest_gap_collections = [
+        {
+            "id": collection.get("id"),
+            "rootNodeId": collection.get("node_id"),
+            "cardIds": list(collection.get("card_ids", [])),
+            "status": "published",
+            "track": "web-systems-contest-gap",
+        }
+        for collection in web_contest_gap_packet.get("collections", [])
+        if collection.get("id") in set(web_contest_gap_approval.get("collection_ids", []))
+    ]
+    collections = [*english_collections, *empower_collections, *extension_collections, *web_collections, *ai_collections, *speaking_collections, *web_contest_gap_collections]
+    cards = [*english_cards, *empower_cards, *extension_cards, *web_cards, *ai_cards, *speaking_cards, *web_contest_gap_cards]
     packets = {
         "english": {
             "packet_path": "content/drafts/english-core-beginner-revision-v2.json",
@@ -541,6 +572,15 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
             "approval": speaking_approval,
             "packet": speaking_packet,
         },
+        "web-systems-contest-gap": {
+            "packet_path": "content/drafts/web-systems-contest-gap-v1-2026-09-13.json",
+            "approval_path": "content/reviews/web-systems-contest-gap-v1-standing-approval-2026-09-13.json",
+            "source_registry_path": "content/sources/web-systems-contest-gap-official-sources-v1-2026-09-13.json",
+            "packet_sha256": sha256("content/drafts/web-systems-contest-gap-v1-2026-09-13.json"),
+            "recorded_sha256": web_contest_gap_approval.get("source_sha256"),
+            "approval": web_contest_gap_approval,
+            "packet": web_contest_gap_packet,
+        },
     }
     return cards, nodes, edges, {"collections": collections, "packets": packets, "concise": concise}
 
@@ -585,6 +625,11 @@ def validate_packets(audit: Audit, packets: dict[str, Any]) -> None:
         audit.add("blocker", "approval.lexeme-boundary", "Web Systems approval does not preserve the no-true-lexeme boundary", evidence=packets["web-systems"]["approval_path"])
     else:
         audit.passed("approval.web-non-lexeme-boundary", "Web Systems approval explicitly excludes true lexeme records")
+    web_gap_scope = packets["web-systems-contest-gap"]["approval"].get("approved_scope", {})
+    if web_gap_scope.get("rule", "").find("no true lexeme") < 0:
+        audit.add("blocker", "approval.web-contest-gap-lexeme-boundary", "Web contest-gap approval does not preserve the no-true-lexeme boundary", evidence=packets["web-systems-contest-gap"]["approval_path"])
+    else:
+        audit.passed("approval.web-contest-gap-non-lexeme-boundary", "Web contest-gap approval explicitly excludes true lexeme records")
 
 
 def validate_revisions(audit: Audit, cards: list[dict[str, Any]], packets: dict[str, Any]) -> None:
@@ -682,6 +727,7 @@ def validate_cards(
             "english" if card_id.startswith("core-en-")
             else "empower" if card_id.startswith("coursebook-")
             else "english-coverage-extension" if card_id.startswith("english-extension-")
+            else "web-systems-contest-gap" if card_id.startswith("web-contest-gap-")
             else "web-systems" if card_id.startswith("web-")
             else "ai-agent-core" if card_id.startswith("ai-core-")
             else "english-speaking-linker" if card_id.startswith("english-speaking-")
@@ -873,6 +919,7 @@ def make_report(audit: Audit, cards: list[dict[str, Any]], nodes: list[dict[str,
                 "content/revisions/ai-agent-core-glossary-v1-2026-09-13.json",
                 "content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json",
                 "content/revisions/english-speaking-linker-glossary-v1-2026-09-13.json",
+                "content/revisions/web-systems-contest-gap-glossary-v1-2026-09-13.json",
             ],
             "runtime_mirror": [
                 "src/approvedCurriculum.ts",
@@ -881,6 +928,7 @@ def make_report(audit: Audit, cards: list[dict[str, Any]], nodes: list[dict[str,
                 "src/webSystemsCurriculum.ts",
                 "src/aiAgentCurriculum.ts",
                 "src/englishSpeakingLinker.ts",
+                "src/webSystemsContestGap.ts",
                 "src/glossary.ts",
                 "src/dataAdapter.ts",
                 "src/localWorkspace.ts",

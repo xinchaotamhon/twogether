@@ -11,8 +11,8 @@ describe("local development data adapter", () => {
     const hoang = adapter.readLearner("hoang", "hoang");
     expect(hiep.reviewEvents).toHaveLength(0);
     expect(hoang.reviewEvents).toHaveLength(0);
-    expect(adapter.listCards()).toHaveLength(339);
-    expect(Object.keys(hiep.cardStates)).toHaveLength(339);
+    expect(adapter.listCards()).toHaveLength(349);
+    expect(Object.keys(hiep.cardStates)).toHaveLength(349);
     const aiCards = adapter.listCards().filter((card) => card.id.startsWith("ai-core-"));
     expect(aiCards).toHaveLength(48);
     expect(aiCards.every((card) => hiep.cardStates[card.id]?.reviewCount === 0)).toBe(true);
@@ -53,7 +53,7 @@ describe("local development data adapter", () => {
     expect(snapshot.cardStates["fixture-recall-01"].reviewCount).toBe(3);
     expect(snapshot.reviewEvents).toHaveLength(1);
     expect(snapshot.dailyGoalMinutes).toBe(20);
-    expect(Object.keys(snapshot.cardStates)).toHaveLength(340);
+    expect(Object.keys(snapshot.cardStates)).toHaveLength(350);
   });
 
   it("initializes all seven approved Vocabulary Focus cards without inventing review events", () => {

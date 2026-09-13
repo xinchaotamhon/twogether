@@ -5,7 +5,7 @@ test("keeps English Core compact and opens full content only for editing", async
   await page.getByTestId("learner-choice-hiep").click();
   await page.getByTestId("nav-cards").click();
 
-  await expect(page.locator(".library-results-bar")).toContainText("339");
+  await expect(page.locator(".library-results-bar")).toContainText("349");
   await page.getByLabel("Bộ thẻ").selectOption("collection-english-core-04");
   await expect(page.locator(".compact-card-row")).toHaveCount(9);
   await expect(page.getByText(/Tense định vị quanh mốc nói/)).toHaveCount(0);

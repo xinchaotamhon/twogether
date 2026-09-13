@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "decision_id": "web-systems-contest-gap-v1-owner-request-2026-09-13",
+  "decided_at": "2026-09-13",
+  "decided_by": "hiep",
+  "decision": "approved_for_published_study_by_hiep_non_lexeme_standing_policy",
+  "curriculum_id": "web-systems-contest-gap-v1",
+  "source_packet": "content/drafts/web-systems-contest-gap-v1-2026-09-13.json",
+  "source_sha256": "4EB7B6904B9B1DD8358CBADB0660ABAC1B2B6A724BB70C0B29DA41EC001E557C",
+  "source_registry": "content/sources/web-systems-contest-gap-official-sources-v1-2026-09-13.json",
+  "source_registry_sha256": "AEBE988CFE004D05DDA50D36C650CE8319C7B3BD3BA73961951C4250457F96F1",
+  "glossary_revision": "content/revisions/web-systems-contest-gap-glossary-v1-2026-09-13.json",
+  "glossary_sha256": "08796378CAF07E397F0390EC2AB7D7B49930CF7037F6B4CC10F0A9F86F9BEE70",
+  "approved_scope": {
+    "rule": "all 10 source-linked Web contest-gap mechanism cards in the additive packet; no true lexeme records",
+    "expected_count": 10,
+    "excluded": [
+      "the immutable 100-card Web Systems Generative Core packet",
+      "new React stale-response cards already covered by Web Core and Lab 02",
+      "real Cursor integration or general Cursor-readiness claims",
+      "production accessibility, security, MongoDB or contest mastery claims",
+      "ordinary English words, phrases and pronunciation records"
+    ]
+  },
+  "card_ids": [
+    "web-contest-gap-001",
+    "web-contest-gap-002",
+    "web-contest-gap-003",
+    "web-contest-gap-004",
+    "web-contest-gap-005",
+    "web-contest-gap-006",
+    "web-contest-gap-007",
+    "web-contest-gap-008",
+    "web-contest-gap-009",
+    "web-contest-gap-010"
+  ],
+  "collection_ids": [
+    "collection-web-contest-forms",
+    "collection-web-contest-api-boundary",
+    "collection-web-contest-mongo-evidence",
+    "collection-web-contest-review"
+  ],
+  "graph_boundary": {
+    "new_nodes": 0,
+    "new_edges": 0,
+    "existing_nodes_reused": [
+      "web-platform-contracts",
+      "web-browser-interface",
+      "web-node",
+      "web-express",
+      "web-data",
+      "web-mongodb",
+      "web-integration-flow",
+      "web-integration-debug"
+    ]
+  },
+  "review_boundary": {
+    "official_sources_are_evidence_not_adopted_runtime_resources": true,
+    "technical_glossary_is_non_lexeme_support": true,
+    "old_web_packet_mutated": false,
+    "old_web_approval_mutated": false,
+    "learner_data_touched": false,
+    "ui_changed": false,
+    "cloud_or_deploy_changed": false
+  },
+  "notes": "This additive record applies the owner's standing policy to a bounded, source-linked Web mechanism packet. It does not rewrite the historical Web packet/readiness matrix, add a Cursor integration, approve ordinary vocabulary or establish production/contest readiness."
+}

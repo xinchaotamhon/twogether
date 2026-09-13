@@ -15,6 +15,12 @@ speaking/linker checkpoint is also composed and guarded by its focused receipt
 `20260913T093040Z-3b2b7a07`; the final cumulative receipt
 `20260913T093820Z-fb912276` passes all 28 enabled smoke gates. Read the current
 state and evidence index for volatile counts and receipts.
+The additive Web contest-gap checkpoint is now composed and guarded by focused
+receipt `20260913T101535Z-906c6471`, effective-card receipt
+`20260913T101538Z-c3e0e243` and common-principles receipt
+`20260913T101537Z-f06ba92d`; cumulative receipt
+`20260913T102343Z-4e68d2a0` passes all 29 enabled smoke gates. Read the current
+state and Web evidence for the residual readiness limits.
 
 Continue from the repository, not chat memory. Read `START_HERE.md` and its full order first. Hiệp owns the project; Hoàng is the second learner.
 
@@ -51,8 +57,10 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
    add vendor leaves or change its 48-card standing-policy scope without a new
    decision.
 2. Treat the English speaking/linker mechanism packet and separate item-level
-   lexeme queue as the completed additive checkpoint; next add the bounded Web
-   contest-gap packet.
+   lexeme queue as completed. Treat the bounded Web contest-gap packet as the
+   current completed additive checkpoint; next use its local labs and real
+   contest-style practice to collect evidence rather than broadening the card
+   survey by default.
 3. Keep ordinary English words/phrases in item-level review, AI source
    adoption candidate-only, and the five-source technical boundary intact.
 4. Close each checkpoint with a focused gate, current-state/evidence update,

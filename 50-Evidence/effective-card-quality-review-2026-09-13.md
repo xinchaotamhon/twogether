@@ -4,10 +4,10 @@ This packet audits the composed built-in runtime after approval and revision map
 
 ## Scope
 
-- Effective cards: 339
+- Effective cards: 349
 - Effective nodes/edges: 43/54
-- Effective collections: 39
-- Resolved glossary IDs: 434
+- Effective collections: 43
+- Resolved glossary IDs: 451
 - Browser-local learner/workspace state: intentionally excluded from this built-in artifact audit.
 
 ## Blockers
@@ -235,20 +235,22 @@ None.
 - `provenance.english-coverage-extension-fingerprint`: english-coverage-extension packet matches its recorded approval fingerprint
 - `provenance.ai-agent-core-fingerprint`: ai-agent-core packet matches its recorded approval fingerprint
 - `provenance.english-speaking-linker-fingerprint`: english-speaking-linker packet matches its recorded approval fingerprint
+- `provenance.web-systems-contest-gap-fingerprint`: web-systems-contest-gap packet matches its recorded approval fingerprint
 - `approval.empower-vocabulary-fingerprint`: Empower exact-ID approval matches the immutable packet
 - `approval.web-non-lexeme-boundary`: Web Systems approval explicitly excludes true lexeme records
+- `approval.web-contest-gap-non-lexeme-boundary`: Web contest-gap approval explicitly excludes true lexeme records
 - `revision.english-core-transfer-novelty-v3`: Revision english-core-transfer-novelty-v3.json targets only stable effective card IDs
 - `revision.empower-a2-transfer-corrections-v1`: Revision empower-a2-transfer-corrections-v1.json targets only stable effective card IDs
 - `revision.concise-model-answers-v1`: Revision concise-model-answers-v1.json targets only stable effective card IDs
 - `revision.empower-a2-graph-boundary-v1`: Empower graph revision targets the exact stable effective card scope
 - `revision.ai-agent-graph-boundary-v1`: AI-agent runtime retains the internal DAG without promoting the questionable common-root prerequisite
-- `card.unique-id`: 339 effective built-in cards have unique stable IDs
+- `card.unique-id`: 349 effective built-in cards have unique stable IDs
 - `glossary.ai-agent-core-automatic-help-coverage`: 92 canonical technical-term occurrences without explicit refs remain explainable through the runtime whole-term glossary fallback
 - `glossary.empower-automatic-help-coverage`: 35 canonical technical-term occurrences without explicit refs remain explainable through the runtime whole-term glossary fallback
 - `glossary.english-automatic-help-coverage`: 25 canonical technical-term occurrences without explicit refs remain explainable through the runtime whole-term glossary fallback
 - `glossary.english-speaking-linker-automatic-help-coverage`: 1 canonical technical-term occurrences without explicit refs remain explainable through the runtime whole-term glossary fallback
 - `graph.dag`: 43 effective nodes and prerequisite relations are acyclic
-- `collection.partition`: 39 collections partition all 339 effective cards exactly once
+- `collection.partition`: 43 collections partition all 349 effective cards exactly once
 
 ## Review boundary
 

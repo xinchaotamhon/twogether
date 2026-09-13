@@ -26,7 +26,7 @@ test("migrates a legacy browser shelf without deleting streak, runs, or local co
 
   const migrated = await page.evaluate(() => JSON.parse(localStorage.getItem("twogether.workspace.p0.v1") ?? "{}"));
   expect(migrated.version).toBe(2);
-  expect(migrated.collections).toHaveLength(40);
+  expect(migrated.collections).toHaveLength(44);
   expect(migrated.dailyQualifications).toHaveLength(1);
   expect(migrated.runs["legacy-run"].status).toBe("qualified");
 });

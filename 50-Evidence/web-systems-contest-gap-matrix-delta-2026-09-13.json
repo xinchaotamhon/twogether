@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "delta_id": "web-systems-contest-gap-matrix-delta-2026-09-13",
+  "created_at": "2026-09-13",
+  "status": "additive_content_update_readiness_remains_partial",
+  "base_matrix": "50-Evidence/web-systems-readiness-matrix-2026-09-11.json",
+  "base_matrix_sha256": "78B8DF6758C9B5C61D9D996E45103AB05145EF1AB288C134FC7D86F10A8EE42D",
+  "purpose": "Record the bounded Web contest-gap content addition without rewriting the historical readiness matrix, its planned lab statuses or its honest limits.",
+  "source_packet": "content/drafts/web-systems-contest-gap-v1-2026-09-13.json",
+  "approval": "content/reviews/web-systems-contest-gap-v1-standing-approval-2026-09-13.json",
+  "source_registry": "content/sources/web-systems-contest-gap-official-sources-v1-2026-09-13.json",
+  "content_update": {
+    "cards_added": 10,
+    "collections_added": 4,
+    "technical_glossary_supports_added": 17,
+    "new_nodes": 0,
+    "new_edges": 0,
+    "card_ids": [
+      "web-contest-gap-001",
+      "web-contest-gap-002",
+      "web-contest-gap-003",
+      "web-contest-gap-004",
+      "web-contest-gap-005",
+      "web-contest-gap-006",
+      "web-contest-gap-007",
+      "web-contest-gap-008",
+      "web-contest-gap-009",
+      "web-contest-gap-010"
+    ],
+    "collection_ids": [
+      "collection-web-contest-forms",
+      "collection-web-contest-api-boundary",
+      "collection-web-contest-mongo-evidence",
+      "collection-web-contest-review"
+    ],
+    "reused_nodes": [
+      "web-platform-contracts",
+      "web-browser-interface",
+      "web-express",
+      "web-mongodb",
+      "web-integration-debug"
+    ]
+  },
+  "affected_rows": [
+    {
+      "row_id": "html-semantics-forms-a11y",
+      "base_status": "partial",
+      "status_after_delta": "partial",
+      "added_card_ids": ["web-contest-gap-001", "web-contest-gap-002", "web-contest-gap-003"],
+      "new_mechanisms": ["semantic form grouping", "form submit/native validation boundary", "ARIA error association"],
+      "remaining_evidence": ["web-lab-01-browser-form", "keyboard and assistive-technology verification on a real task"],
+      "interpretation": "The cards sharpen the retrieval contract; they do not establish accessibility conformance or replace browser/assistive-technology testing."
+    },
+    {
+      "row_id": "javascript-language-and-browser-async",
+      "base_status": "partial",
+      "status_after_delta": "partial",
+      "added_card_ids": ["web-contest-gap-002", "web-contest-gap-003"],
+      "new_mechanisms": ["DOM form event boundary", "browser validation feedback association"],
+      "remaining_evidence": ["web-lab-02-react-crud", "observed cancellation and late-response tests remain separate"],
+      "interpretation": "Only browser form/event behavior is added; the packet deliberately does not duplicate the existing React stale-response material or claim async readiness."
+    },
+    {
+      "row_id": "express-5-api-boundary",
+      "base_status": "partial",
+      "status_after_delta": "partial",
+      "added_card_ids": ["web-contest-gap-004", "web-contest-gap-005", "web-contest-gap-006"],
+      "new_mechanisms": ["server-side ownership filter", "public error boundary and redaction", "untrusted update shape"],
+      "remaining_evidence": ["web-lab-03-express-api", "real Express installation and executed invalid-input/ownership/failure tests"],
+      "interpretation": "The conceptual boundary is more explicit, but a package-free contract harness is not production Express evidence."
+    },
+    {
+      "row_id": "mongodb-native-driver",
+      "base_status": "partial",
+      "status_after_delta": "partial",
+      "added_card_ids": ["web-contest-gap-006", "web-contest-gap-007", "web-contest-gap-008"],
+      "new_mechanisms": ["allowlisted update construction", "unique-index write race", "explain execution evidence"],
+      "remaining_evidence": ["web-lab-04-mongodb-driver", "real MongoDB/native-driver execution, index and query-plan evidence"],
+      "interpretation": "The cards teach the invariant and evidence questions; the existing in-memory lab cannot prove real BSON, driver or query-planner behavior."
+    },
+    {
+      "row_id": "http-rest-and-trust-boundaries",
+      "base_status": "partial",
+      "status_after_delta": "partial",
+      "added_card_ids": ["web-contest-gap-004", "web-contest-gap-005", "web-contest-gap-006", "web-contest-gap-009", "web-contest-gap-010"],
+      "new_mechanisms": ["identity/ownership at server boundary", "safe public error contract", "request correlation without private payload", "evidence-led end-to-end review"],
+      "remaining_evidence": ["web-lab-03-express-api", "web-lab-05-vertical-slice", "failure-path contract tests across the actual stack"],
+      "interpretation": "The vertical flow is clearer, but static cards do not prove authentication, authorization or end-to-end failure behavior."
+    },
+    {
+      "row_id": "testing-debugging-git-ops",
+      "base_status": "partial",
+      "status_after_delta": "partial",
+      "added_card_ids": ["web-contest-gap-009", "web-contest-gap-010"],
+      "new_mechanisms": ["privacy-minimizing correlation evidence", "diff-to-requirement review and bounded rejection"],
+      "remaining_evidence": ["web-lab-06-generated-diff-review", "broader regression/fault-injection and observability execution"],
+      "interpretation": "The review vocabulary is now explicit; one synthetic negative fixture is not broad code-review or observability readiness."
+    },
+    {
+      "row_id": "cursor-generated-diff-judgment",
+      "base_status": "partial",
+      "status_after_delta": "partial",
+      "added_card_ids": ["web-contest-gap-010"],
+      "new_mechanisms": ["accept/reject decision from diff, tests, trust boundaries and residual risk"],
+      "remaining_evidence": ["web-lab-06-generated-diff-review", "multiple real generated diffs reviewed against a contest rubric"],
+      "interpretation": "This is a general review contract that mentions the user's tool context; it makes no Cursor integration or general Cursor-readiness claim."
+    }
+  ],
+  "high_risk_gap_boundary": {
+    "historical_register_mutated": false,
+    "historical_gap_statuses_promoted": false,
+    "note": "The six high-risk gap records in the 2026-09-11 matrix remain historical planned_not_implemented records. Later local lab execution is documented separately and does not convert it into production, contest or real-database evidence."
+  },
+  "learning_boundary": {
+    "supported": "Bounded retrieval and guided diagnosis of browser forms, server boundaries, Mongo invariants, correlation evidence and generated-diff review.",
+    "not_proven": [
+      "timed contest readiness",
+      "full accessibility conformance",
+      "production security or authorization",
+      "real MongoDB/native-driver proficiency",
+      "general Cursor readiness",
+      "long-term mastery"
+    ]
+  },
+  "publication_boundary": {
+    "historical_packet_mutated": false,
+    "historical_matrix_mutated": false,
+    "old_approval_manifests_mutated": false,
+    "true_lexemes_published": false,
+    "ordinary_phrases_published": false,
+    "learner_data_touched": false,
+    "ui_changed": false,
+    "cloud_or_deploy_changed": false,
+    "runtime_dependencies_added": false
+  },
+  "rollback": "Remove only this delta and the additive Web contest-gap packet, approval, source map, glossary support, runtime projection, focused gate, decision and evidence. Preserve the historical Web packet, approval, readiness matrix, lab plan, learner state and existing Web runtime."
+}

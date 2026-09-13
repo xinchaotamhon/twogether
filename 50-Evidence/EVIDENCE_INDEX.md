@@ -289,3 +289,32 @@ Raw logs and future screenshots belong under dated evidence subfolders; do not r
 - Unit tests pass 66/66, the production build passes, browser contract tests
   pass 19/19, and cumulative receipt `20260913T093820Z-fb912276` passes all 28
   enabled smoke gates.
+
+## Web contest-gap checkpoint — 2026-09-13
+
+- `60-Decisions/ADR-0029-web-systems-contest-gap-v1-2026-09-13.md` owns the
+  bounded additive decision: ten source-linked technical mechanism cards in
+  four collections, 17 technical glossary supports, no new graph nodes or
+  edges, no ordinary English lexeme publication and no Cursor/contest
+  readiness claim.
+- `50-Evidence/web-systems-contest-gap-matrix-delta-2026-09-13.json` records
+  the affected historical Web readiness rows without rewriting the immutable
+  matrix; `50-Evidence/common-principles-coverage-web-contest-runtime-delta-2026-09-13.json`
+  reconciles the runtime packet with the existing common root and six lenses.
+- `content/sources/web-systems-contest-gap-official-sources-v1-2026-09-13.json`
+  records 20 dated official source references with claim and scope limits;
+  `content/reviews/web-systems-contest-gap-v1-standing-approval-2026-09-13.json`
+  binds the additive packet, source registry and technical glossary by SHA-256.
+- Focused receipts: `20260913T101535Z-906c6471` for
+  `content.web-contest-gap-extension-contract`, `20260913T101537Z-f06ba92d`
+  for `content.common-principles-coverage`, and
+  `20260913T101538Z-c3e0e243` for
+  `content.effective-card-quality-contract`. The effective audit records 349
+  cards, 43 nodes, 54 edges, 43 collections and 451 glossary IDs with zero
+  blockers/corrections and 207 review-only heuristic warnings.
+- `50-Evidence/web-systems-labs-implementation-2026-09-12.md` remains the
+  practice boundary: six local synthetic labs pass, while real Express,
+  MongoDB, broad generated-diff review and timed contest evidence remain open.
+- Unit tests pass 68/68, the production build passes, the 19-test browser
+  contract passes, and latest cumulative smoke receipt `20260913T102343Z-4e68d2a0`
+  passes all 29 enabled gates.

@@ -190,6 +190,21 @@
       "evidence": "50-Evidence/english-speaking-linker-2026-09-13.md"
     },
     {
+      "id": "content.web-contest-gap-extension-contract",
+      "description": "Web contest-gap mechanisms are source-linked, glossary-supported and separated from lexeme approval",
+      "tier": "smoke",
+      "command": ["{python}", "tools/check_web_systems_contest_gap.py"],
+      "cwd": ".",
+      "timeout_seconds": 20,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "web-systems-contest-gap-v1-2026-09-13",
+      "invariant": "Exactly ten bounded Web mechanisms may enter runtime through the additive packet while historical Web packets, true lexemes, learner state, UI and cloud boundaries remain unchanged",
+      "owner": "hiep",
+      "evidence": "50-Evidence/web-contest-gap-2026-09-13.md"
+    },
+    {
       "id": "foundation.resource-records",
       "description": "Adopted resources and candidates have valid schemas",
       "tier": "smoke",

@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "revision_id": "web-systems-contest-gap-glossary-v1-2026-09-13",
+  "status": "owner_directed_learning_scaffold",
+  "source_registry": "web-systems-contest-gap-official-sources-v1",
+  "non_lexeme_boundary": "Các mục dưới đây chỉ là chú giải kỹ thuật cho packet Web contest-gap; chúng không phải từ vựng giao tiếp, không mở rộng hàng chờ lexeme và không được dùng để suy ra phê duyệt từ mới.",
+  "terms": [
+    {
+      "id": "web-semantic-form",
+      "label": "semantic form",
+      "source_refs": ["official-whatwg-forms", "official-mdn-form-structure"],
+      "meaning_vi": "form dùng đúng phần tử HTML có ý nghĩa",
+      "explanation": "Một form semantic dùng form, label, button và nhóm phù hợp để browser cùng công cụ hỗ trợ hiểu cấu trúc và vai trò.",
+      "example": "Dùng label gắn với input thay vì chỉ đặt placeholder.",
+      "why_it_matters": "CSS làm giao diện giống nhau nhưng không tự tạo ra tên, vai trò hay hành vi bàn phím."
+    },
+    {
+      "id": "web-accessible-name",
+      "label": "accessible name",
+      "source_refs": ["official-mdn-form-structure", "official-mdn-html-accessibility"],
+      "meaning_vi": "tên mà công nghệ hỗ trợ dùng để nhận diện control",
+      "explanation": "Accessible name là tên được suy ra từ semantics và nhãn phù hợp để người dùng biết control này dùng làm gì.",
+      "example": "label `Email` cung cấp tên rõ cho input email.",
+      "why_it_matters": "Placeholder có thể biến mất và không phải là contract đủ bền cho tên control."
+    },
+    {
+      "id": "web-fieldset-legend",
+      "label": "fieldset and legend",
+      "source_refs": ["official-whatwg-forms", "official-mdn-form-structure"],
+      "meaning_vi": "phần tử nhóm control và tên của nhóm",
+      "explanation": "Fieldset gom các control liên quan; legend cung cấp tên cho nhóm đó trong cấu trúc form.",
+      "example": "Nhóm các lựa chọn giao hàng dưới một legend chung.",
+      "why_it_matters": "Người dùng cần hiểu cả tên từng control lẫn phạm vi của một nhóm lựa chọn."
+    },
+    {
+      "id": "web-constraint-validation",
+      "label": "constraint validation",
+      "source_refs": ["official-whatwg-forms", "official-mdn-constraint-validation"],
+      "meaning_vi": "cơ chế browser kiểm tra các ràng buộc form",
+      "explanation": "Browser có thể kiểm tra required, type, pattern và các constraint khác trước khi cho form submit theo native contract.",
+      "example": "Input required rỗng làm form không hợp lệ trước khi gửi.",
+      "why_it_matters": "Đây là feedback sớm cho người dùng, không phải lớp bảo vệ duy nhất của server."
+    },
+    {
+      "id": "web-submit-event",
+      "label": "submit event",
+      "source_refs": ["official-whatwg-forms", "official-mdn-constraint-validation"],
+      "meaning_vi": "event báo form đang được submit",
+      "explanation": "Submit event là boundary phù hợp để SPA xử lý một lần sau khi native validation đã được xét.",
+      "example": "Handler của form đọc FormData sau khi submit event hợp lệ.",
+      "why_it_matters": "Bắt click riêng trên từng button có thể bỏ qua Enter và làm lệch contract của form."
+    },
+    {
+      "id": "web-aria-invalid",
+      "label": "aria-invalid",
+      "source_refs": ["official-mdn-aria-invalid"],
+      "meaning_vi": "trạng thái cho biết giá trị control không hợp lệ",
+      "explanation": "Thuộc tính này truyền trạng thái lỗi cho công nghệ hỗ trợ sau khi ứng dụng xác định input vi phạm quy tắc.",
+      "example": "Đặt aria-invalid=true cho email sai sau submit.",
+      "why_it_matters": "Đổi màu viền một mình không truyền đủ trạng thái cho mọi người dùng."
+    },
+    {
+      "id": "web-aria-describedby",
+      "label": "aria-describedby",
+      "source_refs": ["official-mdn-aria-describedby"],
+      "meaning_vi": "liên kết control với phần mô tả hoặc lỗi",
+      "explanation": "Giá trị của aria-describedby trỏ tới id của nội dung mô tả để control có thêm ngữ cảnh khi được đọc.",
+      "example": "Input trỏ tới message `email-error` bằng aria-describedby.",
+      "why_it_matters": "Lỗi cần được gắn với đúng control chứ không chỉ xuất hiện ở một vùng xa trên màn hình."
+    },
+    {
+      "id": "web-object-level-authorization",
+      "label": "object-level authorization",
+      "source_refs": ["official-owasp-bola", "official-express-security"],
+      "meaning_vi": "kiểm tra quyền trên đúng object được yêu cầu",
+      "explanation": "Sau khi biết identity, server phải kiểm tra actor có quyền đọc hoặc đổi object cụ thể mà route nhận id hay không.",
+      "example": "User A không được PATCH task thuộc User B.",
+      "why_it_matters": "Id hợp lệ không đồng nghĩa actor có quyền trên object đó."
+    },
+    {
+      "id": "web-property-allowlist",
+      "label": "property allowlist",
+      "source_refs": ["official-owasp-property-authorization"],
+      "meaning_vi": "danh sách field được phép đọc hoặc ghi",
+      "explanation": "Server định rõ field nào được client cung cấp, field nào được cập nhật và field nào được trả về.",
+      "example": "PATCH chỉ cho title và done, không cho ownerId.",
+      "why_it_matters": "Allowlist làm contract hẹp và giảm mass assignment cùng excessive data exposure."
+    },
+    {
+      "id": "web-mass-assignment",
+      "label": "mass assignment",
+      "source_refs": ["official-owasp-property-authorization", "official-express-security"],
+      "meaning_vi": "vô tình cập nhật hàng loạt field từ object client gửi",
+      "explanation": "Mass assignment xảy ra khi server đưa body hoặc object tương tự thẳng vào model/update mà không giới hạn field.",
+      "example": "Không dùng trực tiếp req.body làm $set cho task.",
+      "why_it_matters": "Client có thể điều khiển field nhạy cảm ngoài ý định của endpoint."
+    },
+    {
+      "id": "web-duplicate-key-error",
+      "label": "duplicate-key error",
+      "source_refs": ["official-mongodb-unique-index"],
+      "meaning_vi": "lỗi ghi do giá trị vi phạm unique index",
+      "explanation": "Database phát hiện write tạo trùng key duy nhất và từ chối write đó tại boundary của chính nó.",
+      "example": "Hai request cùng username làm một request nhận duplicate-key error.",
+      "why_it_matters": "API cần map conflict này thành response an toàn thay vì dựa vào pre-check không nguyên tử."
+    },
+    {
+      "id": "web-explain",
+      "label": "explain",
+      "source_refs": ["official-mongodb-explain"],
+      "meaning_vi": "cơ chế yêu cầu MongoDB mô tả kế hoạch thực thi",
+      "explanation": "Explain cho thấy planner chọn cách thực thi query và, với executionStats, cho biết lượng công việc đã quan sát.",
+      "example": "Chạy explain executionStats trên query list task theo team.",
+      "why_it_matters": "Không nên kết luận query nhanh hay chậm chỉ từ cảm giác hoặc fixture nhỏ."
+    },
+    {
+      "id": "web-execution-stats",
+      "label": "execution stats",
+      "source_refs": ["official-mongodb-explain", "official-mongodb-query-optimization"],
+      "meaning_vi": "số liệu về công việc query đã thực hiện",
+      "explanation": "Các số liệu như totalDocsExamined, totalKeysExamined và nReturned giúp đối chiếu dữ liệu đã duyệt với kết quả trả về.",
+      "example": "Query trả 5 document nhưng examined hàng nghìn document là tín hiệu cần điều tra.",
+      "why_it_matters": "Evidence định hướng index và access pattern cụ thể thay vì thêm index theo cảm tính."
+    },
+    {
+      "id": "web-correlation-id",
+      "label": "correlation ID",
+      "source_refs": ["official-w3c-trace-context"],
+      "meaning_vi": "mã nối các log thuộc cùng một request",
+      "explanation": "Correlation ID là metadata để ghép các quan sát từ UI, network, server và database mà không cần ghi payload nhạy cảm.",
+      "example": "Một request id xuất hiện trong response header và log server.",
+      "why_it_matters": "Nó nối evidence qua boundary, nhưng không phải token cấp quyền."
+    },
+    {
+      "id": "web-generated-diff",
+      "label": "generated diff",
+      "source_refs": ["official-git-diff"],
+      "meaning_vi": "phần thay đổi cụ thể do công cụ sinh ra",
+      "explanation": "Generated diff là bản thay đổi cần đọc từng dòng để đối chiếu với contract, boundary, tests và residual risk.",
+      "example": "Diff thêm PATCH route phải được trace tới authz và update shape.",
+      "why_it_matters": "Mô tả yêu cầu hay happy path không thay thế việc xem code thực tế đã thay đổi."
+    },
+    {
+      "id": "web-fault-injection",
+      "label": "fault injection",
+      "source_refs": ["official-git-diff", "official-express-error-handling"],
+      "meaning_vi": "cố ý tạo lỗi để kiểm tra đường thất bại",
+      "explanation": "Fault injection đặt hệ thống vào timeout, rejected request, duplicate conflict hoặc response lỗi để xem contract có giữ được không.",
+      "example": "Giả lập database conflict rồi kiểm tra API không trả 200 giả.",
+      "why_it_matters": "Một happy path xanh chưa chứng minh boundary và recovery path đúng."
+    },
+    {
+      "id": "web-structured-log",
+      "label": "structured log",
+      "source_refs": ["official-w3c-trace-context", "official-express-error-handling"],
+      "meaning_vi": "log có field ổn định để máy và người cùng phân tích",
+      "explanation": "Structured log ghi operation, status, duration, outcome và correlation metadata dưới dạng field có cấu trúc.",
+      "example": "Log gồm requestId, route, status và durationMs, không gồm raw body.",
+      "why_it_matters": "Field ổn định giúp đối chiếu lỗi qua nhiều boundary mà vẫn giữ data minimization."
+    }
+  ]
+}

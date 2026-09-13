@@ -2,11 +2,11 @@
   "schema_version": 1,
   "report_id": "effective-card-quality-2026-09-13",
   "scope": {
-    "effective_builtin_cards": 339,
+    "effective_builtin_cards": 349,
     "effective_nodes": 43,
     "effective_edges": 54,
-    "effective_collections": 39,
-    "glossary_ids": 434,
+    "effective_collections": 43,
+    "glossary_ids": 451,
     "local_workspace_edits": "not included; browser-local learner/project state is a separate mutable boundary"
   },
   "composition": {
@@ -53,6 +53,13 @@
         "source_registry_path": "content/sources/english-speaking-linker-official-sources-v1.json",
         "packet_sha256": "24234123272e336decd40160f5d0c92009cb1fd8689fa436bc72ada4807b7066",
         "recorded_sha256": "24234123272E336DECD40160F5D0C92009CB1FD8689FA436BC72ADA4807B7066"
+      },
+      "web-systems-contest-gap": {
+        "packet_path": "content/drafts/web-systems-contest-gap-v1-2026-09-13.json",
+        "approval_path": "content/reviews/web-systems-contest-gap-v1-standing-approval-2026-09-13.json",
+        "source_registry_path": "content/sources/web-systems-contest-gap-official-sources-v1-2026-09-13.json",
+        "packet_sha256": "4eb7b6904b9b1dd8358cbadb0660abac1b2b6a724bb70c0b29da41ec001e557c",
+        "recorded_sha256": "4EB7B6904B9B1DD8358CBADB0660ABAC1B2B6A724BB70C0B29DA41EC001E557C"
       }
     },
     "revisions": [
@@ -63,7 +70,8 @@
       "content/revisions/english-coverage-extension-glossary-v1.json",
       "content/revisions/ai-agent-core-glossary-v1-2026-09-13.json",
       "content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json",
-      "content/revisions/english-speaking-linker-glossary-v1-2026-09-13.json"
+      "content/revisions/english-speaking-linker-glossary-v1-2026-09-13.json",
+      "content/revisions/web-systems-contest-gap-glossary-v1-2026-09-13.json"
     ],
     "runtime_mirror": [
       "src/approvedCurriculum.ts",
@@ -72,6 +80,7 @@
       "src/webSystemsCurriculum.ts",
       "src/aiAgentCurriculum.ts",
       "src/englishSpeakingLinker.ts",
+      "src/webSystemsContestGap.ts",
       "src/glossary.ts",
       "src/dataAdapter.ts",
       "src/localWorkspace.ts"
@@ -81,7 +90,7 @@
     "blocker": 0,
     "correction": 0,
     "warning": 207,
-    "pass": 19
+    "pass": 21
   },
   "findings": {
     "blocker": [],
@@ -1517,12 +1526,20 @@
         "message": "english-speaking-linker packet matches its recorded approval fingerprint"
       },
       {
+        "code": "provenance.web-systems-contest-gap-fingerprint",
+        "message": "web-systems-contest-gap packet matches its recorded approval fingerprint"
+      },
+      {
         "code": "approval.empower-vocabulary-fingerprint",
         "message": "Empower exact-ID approval matches the immutable packet"
       },
       {
         "code": "approval.web-non-lexeme-boundary",
         "message": "Web Systems approval explicitly excludes true lexeme records"
+      },
+      {
+        "code": "approval.web-contest-gap-non-lexeme-boundary",
+        "message": "Web contest-gap approval explicitly excludes true lexeme records"
       },
       {
         "code": "revision.english-core-transfer-novelty-v3",
@@ -1546,7 +1563,7 @@
       },
       {
         "code": "card.unique-id",
-        "message": "339 effective built-in cards have unique stable IDs"
+        "message": "349 effective built-in cards have unique stable IDs"
       },
       {
         "code": "glossary.ai-agent-core-automatic-help-coverage",
@@ -1570,7 +1587,7 @@
       },
       {
         "code": "collection.partition",
-        "message": "39 collections partition all 339 effective cards exactly once"
+        "message": "43 collections partition all 349 effective cards exactly once"
       }
     ]
   },
