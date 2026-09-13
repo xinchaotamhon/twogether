@@ -1,5 +1,19 @@
 # Evidence Index
 
+## Vocabulary review visibility and root/branch audit — 2026-09-13
+
+- `50-Evidence/english-vocabulary-queue-and-root-branch-review-2026-09-13.md`
+  records the cause and repair for the hard-coded zero queue count, the
+  read-only 19-item composition, root/major-branch assessment, Sol review
+  availability limit, scope boundaries and rollback.
+- Focused results: `python tools/check_coursebook_review.py` passes with the
+  dynamic review-only invariant; `npm test` passes 69/69; the focused browser
+  queue scenario passes 1/1.
+- Cumulative smoke receipt `20260913T151407Z-c3817842` passes all 30 enabled
+  gates, including the 19-test browser contract and common-principles gate.
+- Runtime study counts remain 349 cards / 43 nodes / 54 edges / 43 collections;
+  the 19 review lexemes are separate, unpublished queue records.
+
 ## Luna content-completion programme — 2026-09-11
 
 - `50-Evidence/luna-content-completion-2026-09-11.md` records the owner-input

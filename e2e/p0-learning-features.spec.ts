@@ -91,7 +91,15 @@ test.describe("Twogether local learning features", () => {
     await expect(page.getByLabel("Thuật ngữ có thể bấm để hiểu")).toHaveValue(/collocation/);
     await page.getByRole("dialog").getByRole("button", { name: "Đóng" }).click();
     await page.locator(".library-tools > summary").click();
-    await expect(page.getByText("0 từ mới thực sự chờ duyệt")).toBeVisible();
+    await expect(page.getByTestId("vocabulary-review-summary")).toHaveText("19 từ mới thực sự chờ duyệt");
+    await page.getByLabel("Bộ thẻ").selectOption("all");
+    await page.locator(".library-filter-grid select").nth(1).selectOption("review");
+    await expect(page.locator(".library-results-bar")).toContainText("19");
+    await expect(page.getByTestId("vocabulary-review-row-lexeme-review-001-furthermore")).toBeVisible();
+    await expect(page.locator(".vocabulary-review-row")).toHaveCount(18);
+    await page.getByRole("button", { name: "Sau →" }).click();
+    await expect(page.getByTestId("vocabulary-review-row-lexeme-review-019-see-yourself-as")).toBeVisible();
+    await expect(page.locator(".vocabulary-review-row")).toHaveCount(1);
     await page.getByTestId("nav-map").click();
     await page.getByRole("button", { name: "Học bộ Empower · Từ vựng trong ngữ cảnh, 7 thẻ" }).click();
     await expect(page.getByTestId("map-study-overlay")).toContainText("Empower · Từ vựng trong ngữ cảnh");

@@ -7,6 +7,10 @@ import {
 } from "./empowerCurriculum";
 import { GraphBranchAuthoring } from "./GraphBranchAuthoring";
 import { archiveCard, publishCardDraft, saveCardDraft } from "./localWorkspace";
+import {
+  PENDING_VOCABULARY_REVIEW_COUNT,
+  PENDING_VOCABULARY_REVIEW_ITEMS,
+} from "./vocabularyReview";
 import type { CardCollection } from "./featureTypes";
 import type {
   Card,
@@ -121,8 +125,34 @@ export function CardLibraryView({
       });
   }, [cards, collectionByCardId, collectionFilter, nodeById, query, statusFilter]);
 
-  const pageCount = Math.max(1, Math.ceil(filteredCards.length / PAGE_SIZE));
-  const visibleCards = filteredCards.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const filteredReviewItems = useMemo(() => {
+    if (statusFilter !== "review" || collectionFilter !== "all") return [];
+    const needle = query.trim().toLocaleLowerCase("vi");
+    return PENDING_VOCABULARY_REVIEW_ITEMS.filter((item) => {
+      if (!needle) return true;
+      return [
+        item.id,
+        item.headword_or_phrase,
+        item.part_of_speech,
+        item.meaning_vi,
+        item.original_example,
+        item.high_value_pattern,
+        item.common_confusion ?? "",
+        item.proposed_node_id,
+        item.observed_need,
+      ].join(" ").toLocaleLowerCase("vi").includes(needle);
+    });
+  }, [collectionFilter, query, statusFilter]);
+
+  const resultCount = filteredCards.length + filteredReviewItems.length;
+  const pageCount = Math.max(1, Math.ceil(resultCount / PAGE_SIZE));
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const pageEnd = page * PAGE_SIZE;
+  const visibleCards = filteredCards.slice(pageStart, pageEnd);
+  const visibleReviewItems = filteredReviewItems.slice(
+    Math.max(0, pageStart - filteredCards.length),
+    Math.max(0, pageEnd - filteredCards.length),
+  );
 
   useEffect(() => setPage(1), [query, collectionFilter, statusFilter]);
   useEffect(() => {
@@ -274,7 +304,7 @@ export function CardLibraryView({
         </div>
 
         <div className="library-results-bar" aria-live="polite">
-          <strong>{filteredCards.length}</strong> kết quả
+          <strong>{resultCount}</strong> kết quả
           <span>· trang {page}/{pageCount}</span>
         </div>
 
@@ -301,18 +331,35 @@ export function CardLibraryView({
               <span className="sr-only">{collection?.title ?? "Chưa xếp bộ"}</span>
             </article>;
           })}
-          {!visibleCards.length && <p className="library-empty">Không tìm thấy thẻ phù hợp. Hãy thử từ khóa hoặc bộ thẻ khác.</p>}
+          {visibleReviewItems.map((item, index) => {
+            const number = filteredCards.length + Math.max(0, pageStart - filteredCards.length) + index + 1;
+            return <article
+              className="compact-card-row review vocabulary-review-row"
+              key={item.id}
+              data-testid={`vocabulary-review-row-${item.id}`}
+            >
+              <span className="compact-card-number">{String(number).padStart(3, "0")}</span>
+              <div className="compact-card-copy">
+                <h2>{item.headword_or_phrase}</h2>
+                <p>Từ/cụm từ mới · {item.meaning_vi} · {item.proposed_node_id}</p>
+              </div>
+              <span className="card-status-label review">Chờ Hiệp duyệt</span>
+              <span className="compact-review-note">Chưa đưa vào học</span>
+              <span className="sr-only">{item.high_value_pattern}. {item.observed_need}</span>
+            </article>;
+          })}
+          {!visibleCards.length && !visibleReviewItems.length && <p className="library-empty">Không tìm thấy thẻ phù hợp. Hãy thử từ khóa hoặc bộ thẻ khác.</p>}
         </div>
 
         {pageCount > 1 && <nav className="library-pagination" aria-label="Phân trang thẻ">
           <button type="button" disabled={page === 1} onClick={() => setPage((value) => Math.max(1, value - 1))}>← Trước</button>
-          <span>{(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filteredCards.length)} / {filteredCards.length}</span>
+          <span>{pageStart + 1}–{Math.min(pageEnd, resultCount)} / {resultCount}</span>
           <button type="button" disabled={page === pageCount} onClick={() => setPage((value) => Math.min(pageCount, value + 1))}>Sau →</button>
         </nav>}
       </section>
 
       <details className="library-tools surface">
-        <summary><span><span className="eyebrow">CÔNG CỤ QUẢN LÝ</span>Thêm nhánh · nhập/xuất cho AI</span><span>0 từ mới thực sự chờ duyệt</span></summary>
+        <summary><span><span className="eyebrow">CÔNG CỤ QUẢN LÝ</span>Thêm nhánh · nhập/xuất cho AI</span><span data-testid="vocabulary-review-summary">{PENDING_VOCABULARY_REVIEW_COUNT} từ mới thực sự chờ duyệt</span></summary>
         <p className="library-tools-note">
           Chỉ mục từ/cụm từ mới thực sự mới cần Hiệp duyệt trước. Thẻ kiến thức được chỉnh trực tiếp khi gặp vấn đề trong lúc học.
         </p>

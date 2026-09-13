@@ -167,3 +167,10 @@ status: active
 - Root cause: the tests encoded a historical effective count and relied on viewport actionability for a geometry-only card-fit loop.
 - Disposition: updated only the legitimate expected migration count (38 collections), current visible counts (334 cards), and the content-fit harness's collection-start dispatch; the P0 map test remains the viewport-accessibility check. The production UI, source packets, approval boundaries and learner data were unchanged.
 - Regression: `browser.p0-contract` passes on the composed artifact; future additive card packets must update evidence-backed test fixtures in the same checkpoint.
+
+## CONTENT-010 — Existing English lexeme review packets appeared as an empty queue
+
+- Symptom: filtering `Thẻ` by `Chờ duyệt` returned no rows, and the management summary displayed `0 từ mới thực sự chờ duyệt`.
+- Root cause: the UI hard-coded zero and only searched the composed study-card array; the two immutable item-level lexeme packets were deliberately excluded from study cards but had not been separately projected into the library.
+- Disposition: the library now composes their 15 + 4 = 19 records as a separate, read-only, paginated review list and derives the visible count. It does not turn a lexeme into a `Card`, add it to a collection/map, export it as study content or approve/publish it. The review packets and approval manifests remain unchanged.
+- Regression: `src/vocabularyReview.test.ts`, the vocabulary assertions in `e2e/p0-learning-features.spec.ts`, `content.empower-a2-review-contract`, and cumulative receipt `20260913T151407Z-c3817842`.

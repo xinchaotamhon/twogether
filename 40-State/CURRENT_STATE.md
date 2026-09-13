@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-09-13
-verified_by: Cloudflare release evidence 20260913T14:21Z plus 29-gate cumulative receipt 20260913T142130Z-7ceec5ec, 2026-09-13
+verified_by: vocabulary queue/root-branch evidence plus 30-gate cumulative receipt 20260913T151407Z-c3817842 and unit tests 69/69, 2026-09-13
 status: active product — session-only study; durable cloud path dormant
 curriculum_scope: reopened — root-first AI, English speaking/linker and Web contest-gap checkpoints complete; guided Web evidence remains bounded
 luna_completion_session: prior closeout complete; current Web contest-gap checkpoint is complete; owner-authorized static mobile release is recorded separately
@@ -17,6 +17,7 @@ luna_completion_session: prior closeout complete; current Web contest-gap checkp
 - A deck node opens one centered, fixed-height flip card above a darkened/blurred tree. There is no `Tiếp tục` page, sidebar, checkbox list, card/body scroll or fixed black toast. Previous/next, swipe/drag, range jump and shuffle are available.
 - The answer face has `Đáp án & vì sao` and `Tình huống mới`. Known keywords remain intact and clickable in prompt, answer, explanation, transfer prompt and transfer answer. `Dễ nhầm` is hidden but its authored field is preserved.
 - `Thẻ` is one compact catalogue for all 349 built-in cards plus local cards. Search, collection/status filters and pagination make a card findable; only the question/metadata render in a row. Full content and publish/archive actions render only after `Sửa`.
+- The `Chờ duyệt` filter now also composes 19 existing true-lexeme review records from the immutable 15-item and four-item packets as a separate read-only list. These records are not study cards, are not in the tree or card export, and remain `review`/unpublished until item-level Human decisions; the UI does not approve or publish them.
 
 ## Content authority
 
@@ -33,7 +34,7 @@ luna_completion_session: prior closeout complete; current Web contest-gap checkp
 
 - English Core v2 remains exactly 89 owner-approved cards in ten variable-size collections. Eighty stable IDs preserve old FSRS state for later durable-mode use; nine bridge IDs remain fresh.
 - Empower A2 retains its immutable 81-card, 176-page source packet. Hiệp's fingerprinted 2026-09-04 manifest publishes 74 by scope; the exact-ID 2026-09-05 manifest records his later approval of all seven `coursebook-a2-vocab-*` cards. Runtime derives all 81 as published without changing the packet.
-- Total built-in English content is 191 published/studyable cards (the earlier 170 plus the 16-card additive extension and five speaking/linker mechanisms), Web Systems contributes 110 cards (the immutable 100-card Core plus ten contest-gap mechanisms), and AI Agent Core contributes 48 bounded mechanism cards, for 349 built-in cards overall. Fifteen historical true-lexeme records plus four additive speaking records wait in separate item-level review queues, and none is published from those queues. This is a bounded teachable backbone and coursebook layer, not a claim to contain all English, prove speaking fluency or prove AI-agent mastery.
+- Total built-in English content is 191 published/studyable cards (the earlier 170 plus the 16-card additive extension and five speaking/linker mechanisms), Web Systems contributes 110 cards (the immutable 100-card Core plus ten contest-gap mechanisms), and AI Agent Core contributes 48 bounded mechanism cards, for 349 built-in cards overall. Nineteen true-lexeme records remain in two immutable item-level review packets; the library now makes them discoverable but publishes none. This is a bounded teachable backbone and coursebook layer, not a claim to contain all English, prove speaking fluency or prove AI-agent mastery.
  - English speaking/linker additive checkpoint: `content/drafts/english-speaking-linker-v1-2026-09-13.json` contains exactly five source-linked non-lexeme mechanism cards in two collections reusing `core-en-module-06` and `core-en-module-07`; `content/revisions/english-speaking-linker-glossary-v1-2026-09-13.json` contains eight technical supports; and the official Cambridge source map records eight dated primary references. `content/reviews/common-vocabulary-item-review-speaking-v1-2026-09-13.json` adds four true-lexeme records (`016`–`019`) with item-level decisions still null and runtime inclusion false. Focused receipt `20260913T093040Z-3b2b7a07` passes the speaking/linker contract; the additive matrix delta keeps coordination, relative clauses, discourse repair and production partial. Its pre-Web-contest checkpoint snapshot was 339 cards, 43 nodes, 54 edges and 39 collections with 0 audit blockers/corrections; cumulative receipt `20260913T093820Z-fb912276` passes all 28 enabled smoke gates, including the browser contract. No historical packet, old approval, true lexeme, learner data, UI, cloud setting or deployment changed.
 - Web Systems Generative Core v1 contributes 100 immediately studyable, non-lexeme cards in nine variable-size collections: Web contracts 8, JavaScript 18, CSS 13, Bootstrap 6, React 20, Node 7, Express 8, MongoDB 10 and full-stack integration 10. The immutable 100-card packet remains `review`; a SHA-256-bound owner/standing-policy manifest derives published runtime records without rewriting provenance.
 - Web content is pinned to Bootstrap 5.3, Express 5, the official MongoDB Node driver model and the current public React Learn contract. Mongoose, Axios, React Router and JWT are deliberately outside Core until a real rubric requires them.
@@ -59,7 +60,7 @@ luna_completion_session: prior closeout complete; current Web contest-gap checkp
 
 1. Open the live Worker and study any of the 349 published cards in session mode; start with the English speaking/linker mechanisms, AI Agent foundations or Web contracts/JavaScript depending on the immediate study goal. The owner-authorized mobile release is complete; future deployments remain explicit actions.
 2. Use search/filter in `Thẻ`, then `Sửa`, when real study exposes unclear wording; do not change immutable source packets.
-3. Review the 15-item vocabulary queue and the separate four-item speaking/linker queue one lexeme at a time; approval must not be inferred from a mechanism card that uses a term in an example.
+3. In `Thẻ`, choose `Chờ duyệt` to find the 19 read-only lexeme rows; their complete pronunciation, example, pattern and source details remain in the linked review packets. The queue is still narrow and based on observed speaking needs, not a broad common-word curriculum; do not infer approval from a mechanism card that uses a term in an example.
 4. Reactivate FSRS/Supabase/streak only when Hiệp explicitly wants durable cross-device progress again.
 
 ## Evidence boundary

@@ -3,10 +3,13 @@
 
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     packet_path = Path("content/drafts/empower-a2-coursebook-final-review-v1.json")
     packet_bytes = packet_path.read_bytes()
     packet = json.loads(packet_bytes.decode("utf-8"))
@@ -66,9 +69,28 @@ def main() -> int:
         if literal not in runtime:
             errors.append(f"runtime scope guard lacks {literal!r}")
     library = Path("src/CardLibraryView.tsx").read_text(encoding="utf-8")
-    for literal in ["compact-card-list", "0 từ mới thực sự chờ duyệt", "collection-empower-vocabulary-focus"]:
+    for literal in ["compact-card-list", "collection-empower-vocabulary-focus"]:
         if literal not in library and literal not in runtime:
             errors.append(f"compact library/publication boundary lacks {literal!r}")
+    if (
+        "PENDING_VOCABULARY_REVIEW_COUNT" not in library
+        or "vocabulary-review-summary" not in library
+        or "{PENDING_VOCABULARY_REVIEW_COUNT} từ mới thực sự chờ duyệt" not in library
+    ):
+        errors.append("compact library must render the computed item-level lexeme queue count, not a fixed total")
+    vocabulary_runtime = Path("src/vocabularyReview.ts")
+    if not vocabulary_runtime.exists():
+        errors.append("runtime review library must compose the existing additive lexeme packets")
+    else:
+        vocabulary_source = vocabulary_runtime.read_text(encoding="utf-8")
+        for literal in [
+            "common-vocabulary-item-review-2026-09-11.json",
+            "common-vocabulary-item-review-speaking-v1-2026-09-13.json",
+            "item.approved_by_hiep !== null",
+            "item.published !== false",
+        ]:
+            if literal not in vocabulary_source:
+                errors.append(f"runtime lexeme review boundary lacks {literal!r}")
     if Path("src/CoursebookReviewPanel.tsx").exists():
         errors.append("obsolete seven-card review panel must not remain in the active source")
     if errors:

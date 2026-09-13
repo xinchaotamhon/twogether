@@ -22,6 +22,16 @@ receipt `20260913T101535Z-906c6471`, effective-card receipt
 `20260913T102343Z-4e68d2a0` passes all 29 enabled smoke gates. Read the current
 state and Web evidence for the residual readiness limits.
 
+The 2026-09-13 vocabulary-queue visibility correction is recorded in
+`50-Evidence/english-vocabulary-queue-and-root-branch-review-2026-09-13.md`.
+The Thẻ library now surfaces the existing lexeme review packets as a separate
+read-only list; none of those entries is a study card or implicitly approved.
+Read `40-State/CURRENT_STATE.md` for the current count and latest receipts.
+The common-system root is a learning lens, not a universal material cause;
+English has a useful but incomplete backbone. A Sol review was requested but
+could not complete because the model hit its usage limit; do not describe this
+checkpoint as independently Sol-reviewed.
+
 The separate owner-authorized mobile release is now complete under
 `60-Decisions/ADR-0030-mobile-shell-release-and-cloudflare-rebuild-2026-09-13.md`.
 Cloudflare Worker `twogether` version 15
@@ -71,7 +81,10 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
    survey by default.
 3. Keep ordinary English words/phrases in item-level review, AI source
    adoption candidate-only, and the five-source technical boundary intact.
-4. Close each checkpoint with a focused gate, current-state/evidence update,
+4. Broaden the English lexeme queue in a new source-backed additive packet
+   aimed at everyday/high-utility vocabulary and sentence linkers; never
+   promote a true lexeme without Hiệp's individual decision.
+5. Close each checkpoint with a focused gate, current-state/evidence update,
    clean commit and all applicable older gates.
 
 The mobile release is complete as a separate owner-authorized action; future
