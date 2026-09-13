@@ -10,8 +10,11 @@ The root-first audit checkpoint is complete and is guarded by the focused
 26-gate smoke run. Its no-runtime-card result is historical. The later
 additive AI Agent Core checkpoint is now composed and guarded by its focused
 contract, the runtime reconciliation delta, the effective-card audit and
-cumulative receipt `20260913T090919Z-738c30d1` (27/27). Read the current state
-and evidence index for volatile counts and receipts.
+cumulative receipt `20260913T090919Z-738c30d1` (27/27). The English
+speaking/linker checkpoint is also composed and guarded by its focused receipt
+`20260913T093040Z-3b2b7a07`; the final cumulative receipt
+`20260913T093820Z-fb912276` passes all 28 enabled smoke gates. Read the current
+state and evidence index for volatile counts and receipts.
 
 Continue from the repository, not chat memory. Read `START_HERE.md` and its full order first. Hiệp owns the project; Hoàng is the second learner.
 
@@ -47,8 +50,9 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
 1. Treat the AI Agent Core packet as the completed current checkpoint; do not
    add vendor leaves or change its 48-card standing-policy scope without a new
    decision.
-2. Add the English speaking/linker mechanism packet and item-level lexeme
-   queue as the next additive checkpoint, then the Web contest-gap packet.
+2. Treat the English speaking/linker mechanism packet and separate item-level
+   lexeme queue as the completed additive checkpoint; next add the bounded Web
+   contest-gap packet.
 3. Keep ordinary English words/phrases in item-level review, AI source
    adoption candidate-only, and the five-source technical boundary intact.
 4. Close each checkpoint with a focused gate, current-state/evidence update,

@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = ROOT / "50-Evidence/common-principles-coverage-2026-09-13.json"
 AI_RUNTIME_DELTA = ROOT / "50-Evidence/common-principles-coverage-ai-agent-runtime-delta-2026-09-13.json"
+ENGLISH_SPEAKING_RUNTIME_DELTA = ROOT / "50-Evidence/common-principles-coverage-english-speaking-runtime-delta-2026-09-13.json"
 FRAMEWORK = ROOT / "src/knowledgeFramework.ts"
 ADAPTER = ROOT / "src/dataAdapter.ts"
 
@@ -18,6 +19,7 @@ ADAPTER = ROOT / "src/dataAdapter.ts"
 def main() -> int:
     data = json.loads(MATRIX.read_text(encoding="utf-8"))
     delta = json.loads(AI_RUNTIME_DELTA.read_text(encoding="utf-8"))
+    speaking_delta = json.loads(ENGLISH_SPEAKING_RUNTIME_DELTA.read_text(encoding="utf-8"))
     errors: list[str] = []
     expected_lenses = {
         "representation",
@@ -50,6 +52,7 @@ def main() -> int:
     }
     framework_text = FRAMEWORK.read_text(encoding="utf-8")
     adapter_text = ADAPTER.read_text(encoding="utf-8")
+    collections_text = (ROOT / "src/collections.ts").read_text(encoding="utf-8")
     expected_framework_nodes = {
         "twogether-common-system",
         "twogether-common-representation",
@@ -160,6 +163,33 @@ def main() -> int:
             errors.append(f"AI runtime reconciliation boundary {key} must remain false")
     if "AI_AGENT_CORE_CARDS" not in adapter_text or "AI_AGENT_CORE_NODES" not in adapter_text or "AI_AGENT_CORE_EDGES" not in adapter_text:
         errors.append("current adapter must include the additive AI Agent Core runtime projection")
+    speaking_runtime = speaking_delta.get("runtime_snapshot", {})
+    if speaking_delta.get("schema_version") != 1 or speaking_delta.get("delta_id") != "common-principles-coverage-english-speaking-runtime-delta-2026-09-13" or speaking_delta.get("status") != "runtime_reconciled_additive_delta":
+        errors.append("English speaking runtime reconciliation delta has an invalid identity or status")
+    if speaking_delta.get("base_matrix") != "50-Evidence/common-principles-coverage-2026-09-13.json" or speaking_delta.get("base_matrix_sha256", "").casefold() != hashlib.sha256(MATRIX.read_bytes()).hexdigest():
+        errors.append("English speaking runtime reconciliation delta base matrix fingerprint does not match the historical matrix")
+    if speaking_runtime != {
+        "verified_at": "2026-09-13",
+        "card_count": 339,
+        "node_count": 43,
+        "edge_count": 54,
+        "collection_count": 39,
+        "source_report": "50-Evidence/effective-card-quality-report-2026-09-13.json",
+    }:
+        errors.append("English speaking runtime reconciliation delta counts/source report are not the verified effective snapshot")
+    speaking_update = speaking_delta.get("english_speaking_runtime_update", {})
+    if speaking_update.get("runtime_inclusion") is not True or speaking_update.get("runtime_source") != "src/dataAdapter.ts" or len(speaking_update.get("card_ids", [])) != 5 or len(speaking_update.get("collection_ids", [])) != 2:
+        errors.append("English speaking runtime reconciliation delta does not record its exact five-card/two-collection inclusion")
+    if speaking_update.get("graph_change") != "none; the five cards reuse core-en-module-06 and core-en-module-07 and add no node or prerequisite edge":
+        errors.append("English speaking runtime reconciliation delta must preserve the no-new-graph-edge boundary")
+    if speaking_update.get("common_lens_mapping") != ["representation", "transformation", "state-identity-time", "boundary-contract", "constraints-tradeoffs", "feedback-evidence"]:
+        errors.append("English speaking runtime reconciliation delta must map all six common lenses")
+    speaking_publication = speaking_delta.get("publication_boundary", {})
+    for key in ("true_lexemes_published", "ordinary_phrases_published", "vendor_resources_adopted", "runtime_dependencies_added", "learner_data_touched", "ui_changed", "cloud_or_deploy_changed", "raw_source_packets_mutated", "old_approval_manifests_mutated"):
+        if speaking_publication.get(key) is not False:
+            errors.append(f"English speaking runtime boundary {key} must remain false")
+    if "ENGLISH_SPEAKING_LINKER_CARDS" not in adapter_text or "ENGLISH_SPEAKING_LINKER_COLLECTIONS" not in collections_text:
+        errors.append("current runtime must include the additive English speaking/linker projection")
     if errors:
         print(f"[FAIL] common principles coverage: {len(errors)} error(s)")
         for error in errors:

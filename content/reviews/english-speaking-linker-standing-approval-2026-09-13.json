@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "decision_id": "english-speaking-linker-v1-owner-request-2026-09-13",
+  "decided_at": "2026-09-13",
+  "decided_by": "hiep",
+  "decision": "approved_for_published_study_by_hiep_non_lexeme_standing_policy",
+  "curriculum_id": "english-speaking-linker-v1",
+  "source_packet": "content/drafts/english-speaking-linker-v1-2026-09-13.json",
+  "source_sha256": "24234123272E336DECD40160F5D0C92009CB1FD8689FA436BC72ADA4807B7066",
+  "source_registry": "content/sources/english-speaking-linker-official-sources-v1.json",
+  "glossary_revision": "content/revisions/english-speaking-linker-glossary-v1-2026-09-13.json",
+  "approved_scope": {
+    "rule": "all 5 source-linked English speaking/linker mechanism cards in the additive packet; no true lexeme records",
+    "expected_count": 5,
+    "excluded": [
+      "the 21 review-only speaking correction records",
+      "ordinary linker words and phrases",
+      "pronunciation or speaking-fluency claims without live feedback",
+      "unbounded discourse-marker or verb-pattern catalogues"
+    ]
+  },
+  "card_ids": [
+    "english-speaking-clause-boundary-01",
+    "english-speaking-parallel-01",
+    "english-speaking-linker-reason-result-01",
+    "english-speaking-linker-stance-relation-01",
+    "english-speaking-linker-reference-back-01"
+  ],
+  "collection_ids": [
+    "collection-english-speaking-clause-control",
+    "collection-english-speaking-discourse-relations"
+  ],
+  "notes": "This additive record applies the owner's standing policy only to source-linked non-lexeme mechanisms requested for speaking clarity. It does not approve any new word or phrase, rewrite the historical speaking packet, alter old approvals, or authorize deployment."
+}

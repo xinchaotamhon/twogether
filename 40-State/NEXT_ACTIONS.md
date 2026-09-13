@@ -1,12 +1,12 @@
 ---
 last_verified: 2026-09-13
-verified_by: Sol safety review plus root-first focused and cumulative gates, 2026-09-13
+verified_by: Sol safety review plus 28-gate cumulative receipt 20260913T093820Z-fb912276, 2026-09-13
 status: active additive curriculum expansion; product remains active in session-only mode
 ---
 
 # Next Action
 
-1. **Continue the current root-first expansion** — AI Agent Core is checkpointed and validated; next complete the additive English speaking/linker mechanism packet plus item-level lexeme queue, then the Web contest-gap packet, each with its focused gate and cumulative smoke gates.
+1. **Continue the current root-first expansion** — AI Agent Core and the additive English speaking/linker packet are checkpointed and validated; next complete the bounded Web contest-gap packet with its focused gate and cumulative smoke gates.
 2. **Optional owner action: release and verify the mobile fix** — only if Hiệp explicitly authorizes deployment. Deployment is independent of the current curriculum work and remains out of scope.
 
 ## Deferred boundaries

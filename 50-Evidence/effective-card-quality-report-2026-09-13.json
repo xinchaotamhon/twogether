@@ -2,11 +2,11 @@
   "schema_version": 1,
   "report_id": "effective-card-quality-2026-09-13",
   "scope": {
-    "effective_builtin_cards": 334,
+    "effective_builtin_cards": 339,
     "effective_nodes": 43,
     "effective_edges": 54,
-    "effective_collections": 37,
-    "glossary_ids": 426,
+    "effective_collections": 39,
+    "glossary_ids": 434,
     "local_workspace_edits": "not included; browser-local learner/project state is a separate mutable boundary"
   },
   "composition": {
@@ -46,6 +46,13 @@
         "source_registry_path": "50-Evidence/ai-agent-source-comparison-2026-09-11.json",
         "packet_sha256": "e765b9f497c3cf68cb8176d1dfcb2ac7d95718bb084f80c1b61538beb12ef18d",
         "recorded_sha256": "E765B9F497C3CF68CB8176D1DFCB2AC7D95718BB084F80C1B61538BEB12EF18D"
+      },
+      "english-speaking-linker": {
+        "packet_path": "content/drafts/english-speaking-linker-v1-2026-09-13.json",
+        "approval_path": "content/reviews/english-speaking-linker-standing-approval-2026-09-13.json",
+        "source_registry_path": "content/sources/english-speaking-linker-official-sources-v1.json",
+        "packet_sha256": "24234123272e336decd40160f5d0c92009cb1fd8689fa436bc72ada4807b7066",
+        "recorded_sha256": "24234123272E336DECD40160F5D0C92009CB1FD8689FA436BC72ADA4807B7066"
       }
     },
     "revisions": [
@@ -55,7 +62,8 @@
       "content/revisions/concise-model-answers-v1.json",
       "content/revisions/english-coverage-extension-glossary-v1.json",
       "content/revisions/ai-agent-core-glossary-v1-2026-09-13.json",
-      "content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json"
+      "content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json",
+      "content/revisions/english-speaking-linker-glossary-v1-2026-09-13.json"
     ],
     "runtime_mirror": [
       "src/approvedCurriculum.ts",
@@ -63,6 +71,7 @@
       "src/englishCoverageExtension.ts",
       "src/webSystemsCurriculum.ts",
       "src/aiAgentCurriculum.ts",
+      "src/englishSpeakingLinker.ts",
       "src/glossary.ts",
       "src/dataAdapter.ts",
       "src/localWorkspace.ts"
@@ -72,7 +81,7 @@
     "blocker": 0,
     "correction": 0,
     "warning": 207,
-    "pass": 17
+    "pass": 19
   },
   "findings": {
     "blocker": [],
@@ -1504,6 +1513,10 @@
         "message": "ai-agent-core packet matches its recorded approval fingerprint"
       },
       {
+        "code": "provenance.english-speaking-linker-fingerprint",
+        "message": "english-speaking-linker packet matches its recorded approval fingerprint"
+      },
+      {
         "code": "approval.empower-vocabulary-fingerprint",
         "message": "Empower exact-ID approval matches the immutable packet"
       },
@@ -1533,7 +1546,7 @@
       },
       {
         "code": "card.unique-id",
-        "message": "334 effective built-in cards have unique stable IDs"
+        "message": "339 effective built-in cards have unique stable IDs"
       },
       {
         "code": "glossary.ai-agent-core-automatic-help-coverage",
@@ -1548,12 +1561,16 @@
         "message": "25 canonical technical-term occurrences without explicit refs remain explainable through the runtime whole-term glossary fallback"
       },
       {
+        "code": "glossary.english-speaking-linker-automatic-help-coverage",
+        "message": "1 canonical technical-term occurrences without explicit refs remain explainable through the runtime whole-term glossary fallback"
+      },
+      {
         "code": "graph.dag",
         "message": "43 effective nodes and prerequisite relations are acyclic"
       },
       {
         "code": "collection.partition",
-        "message": "37 collections partition all 334 effective cards exactly once"
+        "message": "39 collections partition all 339 effective cards exactly once"
       }
     ]
   },

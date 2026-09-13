@@ -3,6 +3,7 @@ import coreTerminology from "../content/revisions/english-core-terminology-v1.js
 import webSystemsGlossary from "../content/revisions/web-systems-glossary-v1.json";
 import coverageExtensionGlossary from "../content/revisions/english-coverage-extension-glossary-v1.json";
 import aiAgentGlossary from "../content/revisions/ai-agent-core-glossary-v1-2026-09-13.json";
+import speakingLinkerGlossary from "../content/revisions/english-speaking-linker-glossary-v1-2026-09-13.json";
 
 export interface GlossaryTerm {
   id: string;
@@ -99,7 +100,17 @@ const aiAgentTerms: GlossaryTerm[] = aiAgentGlossary.terms.map((term) => ({
   sourceRefs: [aiAgentGlossary.revision_id, ...(aiAgentGlossary.source_registry ? [aiAgentGlossary.source_registry] : []), ...(term.source_refs ?? [])],
   status: "draft",
 }));
-export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [...CORE_GLOSSARY_TERMS, ...coursebookTerms, ...supplementalCoreTerms, ...webTerms, ...coverageExtensionTerms, ...aiAgentTerms];
+const speakingLinkerTerms: GlossaryTerm[] = speakingLinkerGlossary.terms.map((term) => ({
+  id: term.id,
+  label: term.label,
+  meaningVi: term.meaning_vi,
+  explanation: term.explanation,
+  example: term.example,
+  whyItMatters: term.why_it_matters,
+  sourceRefs: [speakingLinkerGlossary.revision_id, speakingLinkerGlossary.source_registry, ...(term.source_refs ?? [])],
+  status: "draft",
+}));
+export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [...CORE_GLOSSARY_TERMS, ...coursebookTerms, ...supplementalCoreTerms, ...webTerms, ...coverageExtensionTerms, ...aiAgentTerms, ...speakingLinkerTerms];
 
 // Detect grammar labels across old cards, but do not underline every everyday word.
 // Common vocabulary remains clickable wherever that card explicitly declares it.
@@ -108,6 +119,7 @@ const automaticLabels = new Set([
   ...supplementalCoreTerms.map((term) => term.label),
   ...webTerms.map((term) => term.label),
   ...coverageExtensionTerms.map((term) => term.label),
+  ...speakingLinkerTerms.map((term) => term.label),
   "adjective", "adverb", "adverb of frequency", "article", "base form", "base verb",
   "comparative", "superlative", "countable", "countable noun", "uncountable",
   "frequency adverb", "infinitive", "intonation", "inversion", "irregular verb",

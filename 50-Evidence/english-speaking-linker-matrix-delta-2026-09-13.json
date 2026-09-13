@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "matrix_id": "english-speaking-linker-matrix-delta-2026-09-13",
+  "created_at": "2026-09-13",
+  "status": "additive_update",
+  "base_matrix": "50-Evidence/english-coverage-matrix-2026-09-11.json",
+  "base_matrix_sha256": "8763DE82AF9EEDF00ECA41A26C8281F5C8D3D701EE094FE758755477FCF6FA40",
+  "speaking_packet": "content/drafts/english-speaking-linker-v1-2026-09-13.json",
+  "speaking_approval": "content/reviews/english-speaking-linker-standing-approval-2026-09-13.json",
+  "source_registry": "content/sources/english-speaking-linker-official-sources-v1.json",
+  "lexeme_queue": "content/reviews/common-vocabulary-item-review-speaking-v1-2026-09-13.json",
+  "purpose": "Record only the evidence-backed speaking mechanism changes. The 2026-09-11 English matrix and the historical 21-record speaking packet remain unchanged.",
+  "publication_boundary": {
+    "runtime_cards_changed": true,
+    "speaking_mechanism_cards_added": 5,
+    "true_lexemes_published": false,
+    "vocabulary_queue_changed": false,
+    "learner_data_touched": false,
+    "ui_changed": false,
+    "deploy_or_cloud_changed": false
+  },
+  "updates": [
+    {
+      "topic_id": "coordination-subordination",
+      "status": "partial",
+      "effective_card_ids": ["core-en-43", "core-en-44", "core-en-47", "core-en-48", "english-speaking-clause-boundary-01", "english-speaking-parallel-01"],
+      "boundary": "Sentence boundaries and parallel coordination now have bounded mechanism cards; the full subordination inventory, punctuation system and live production repair remain open.",
+      "next_action": "Use a real speaking or writing error to decide whether a separate coordination contrast is justified."
+    },
+    {
+      "topic_id": "relative-clauses",
+      "status": "partial",
+      "effective_card_ids": ["core-en-45", "core-en-46", "core-en-47", "core-en-48", "english-speaking-linker-reference-back-01"],
+      "boundary": "Reference-back to a whole prior proposition is explicit; identifying/supplementary relative-clause coverage, punctuation and production remain partial.",
+      "next_action": "Keep the reference-back mechanism bounded; do not add relative-pronoun variants without observed need."
+    },
+    {
+      "topic_id": "discourse-linkers-repair",
+      "status": "partial",
+      "effective_card_ids": ["core-en-44", "core-en-47", "english-speaking-linker-reason-result-01", "english-speaking-linker-stance-relation-01", "english-speaking-linker-reference-back-01"],
+      "boundary": "Reason/result direction, stance versus relation, and reference-back are teachable selection mechanisms; naturalness, turn-taking, listening and live repair are not proven.",
+      "next_action": "Review the mechanism against real spoken attempts before adding ordinary linker words or a discourse-marker catalogue."
+    },
+    {
+      "topic_id": "spoken-written-production",
+      "status": "partial",
+      "effective_card_ids": ["english-speaking-clause-boundary-01", "english-speaking-parallel-01", "english-speaking-linker-reason-result-01", "english-speaking-linker-stance-relation-01", "english-speaking-linker-reference-back-01"],
+      "boundary": "The packet supports bounded self-repair of clause and relation choices, not pronunciation, fluency, naturalness or assessed speaking ability.",
+      "next_action": "Use the cards as retrieval prompts and keep live feedback separate from static content approval."
+    }
+  ],
+  "lexeme_boundary": {
+    "new_review_only_ids": ["lexeme-review-016-spend-time-with", "lexeme-review-017-worry", "lexeme-review-018-consider-yourself", "lexeme-review-019-see-yourself-as"],
+    "published": false,
+    "decision_granularity": "one item at a time",
+    "mechanism_examples_do_not_approve_words": true
+  },
+  "resulting_summary": {
+    "covered": 17,
+    "partial": 8,
+    "not_covered": 0,
+    "note": "The four updated rows remain partial because the delta adds bounded mechanisms, not broad English or live speaking evidence."
+  }
+}

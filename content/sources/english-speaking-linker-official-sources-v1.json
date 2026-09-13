@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "source_registry_id": "english-speaking-linker-official-sources-v1",
+  "captured_at": "2026-09-13",
+  "status": "reviewed_official_source_map",
+  "transformation": "Original Vietnamese mechanism cards synthesized from official grammar references and the owner's bounded speaking correction packet; no source exercise, answer key or long passage is copied.",
+  "sources": [
+    {
+      "id": "official-cambridge-clauses-sentences",
+      "title": "Cambridge Dictionary English Grammar Today — Clauses and sentences",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/clauses-and-sentences",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-13",
+      "sections": ["What is a clause?", "What is a sentence?", "Sentence structures"],
+      "supports": "A sentence contains at least one main clause; compound and complex structures combine clauses through coordinating or subordinating relations.",
+      "scope_limit": "This is a grammar description, not an assessment of the learner's spoken fluency or every variety of English."
+    },
+    {
+      "id": "official-cambridge-punctuation-clauses",
+      "title": "Cambridge Dictionary English Grammar Today — Punctuation",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/punctuation",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-13",
+      "sections": ["Capital letters and full stops", "Separating clauses with commas", "Punctuation: colons and semi-colons"],
+      "supports": "Sentence boundaries and punctuation choices signal how clauses are separated or joined; a comma alone is not a general replacement for a clause boundary.",
+      "scope_limit": "The packet teaches a bounded writing-and-speaking self-check; it does not claim to cover every punctuation convention."
+    },
+    {
+      "id": "official-cambridge-finite-nonfinite",
+      "title": "Cambridge Dictionary English Grammar Today — Clauses: finite and non-finite",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/clauses-finite-and",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-13",
+      "sections": ["Finite clauses", "Non-finite clauses", "After verbs + -ing or infinitive with to"],
+      "supports": "Finite and non-finite clauses carry different grammatical information, so a coordinated list should respect the selected verb pattern.",
+      "scope_limit": "This supports the parallel-structure mechanism; it is not a complete verb-pattern inventory."
+    },
+    {
+      "id": "official-cambridge-conjunctions-adding",
+      "title": "Cambridge Dictionary English Grammar Today — Conjunctions: adding",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-adding",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-13",
+      "sections": ["Adding with and", "Adding words", "Adding phrases", "Adding clauses"],
+      "supports": "Coordinating conjunctions can join words, phrases and clauses of the relevant grammatical type; the same relation is not a licence to mix forms arbitrarily.",
+      "scope_limit": "Examples support a compact coordination principle, not stylistic advice for every register."
+    },
+    {
+      "id": "official-cambridge-causes-results",
+      "title": "Cambridge Dictionary English Grammar Today — Conjunctions: causes, reasons, results and purpose",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/purpose",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-13",
+      "sections": ["Conjunctions: causes, reasons and results", "Cause/reason and result table", "Warning about so-clause order"],
+      "supports": "A speaker should identify cause/reason and result before selecting a conjunction; forms such as because/as/since and so encode different directions and positions.",
+      "scope_limit": "The card distinguishes direction and placement, not every possible causal connective or discourse register."
+    },
+    {
+      "id": "official-cambridge-contrasting",
+      "title": "Cambridge Dictionary English Grammar Today — Conjunctions: contrasting",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-contrasting",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-13",
+      "sections": ["But", "Although/though", "But or although?", "Typical errors"],
+      "supports": "Contrast relations use different grammatical connectors; a coordinating connector and a subordinating connector are not interchangeable merely because both signal contrast.",
+      "scope_limit": "The packet uses contrast as a comparison point for stance and relation; it does not publish a list of new linker lexemes."
+    },
+    {
+      "id": "official-cambridge-discourse-markers",
+      "title": "Cambridge Dictionary English Grammar Today — Discourse markers",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/discourse-",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-13",
+      "sections": ["Functions of discourse markers", "Monitoring what we say", "Discourse markers showing attitude"],
+      "supports": "Discourse markers can organise a talk, monitor/rephrase it, show shared knowledge or mark attitude; their function is more informative than their position alone.",
+      "scope_limit": "The mechanism card distinguishes functions without treating each ordinary marker as approved vocabulary."
+    },
+    {
+      "id": "official-cambridge-relative-whole-sentence",
+      "title": "Cambridge Dictionary English Grammar Today — Relative clauses referring to a whole sentence",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/relative-clauses-referring-to-a-whole-sentence",
+      "publisher": "Cambridge University Press & Assessment",
+      "accessed_at": "2026-09-13",
+      "sections": ["Relative clauses referring to a whole sentence", "Spoken English", "Pause before a whole-sentence relative clause"],
+      "supports": "A which-clause can refer back to a whole clause, sentence or stretch of language, including in spoken evaluation, rather than modifying only the nearest noun.",
+      "scope_limit": "This is a bounded reference-back mechanism, not permission to use sentence fragments as a general writing rule."
+    }
+  ]
+}

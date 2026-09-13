@@ -175,6 +175,21 @@
       "evidence": "content/reviews/ai-agent-core-v1-standing-approval-2026-09-13.json"
     },
     {
+      "id": "content.english-speaking-linker-extension-contract",
+      "description": "English speaking/linker mechanisms are source-linked, glossary-supported and separated from item-level lexeme approval",
+      "tier": "smoke",
+      "command": ["{python}", "tools/check_english_speaking_linker.py"],
+      "cwd": ".",
+      "timeout_seconds": 20,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "english-speaking-linker-v1-2026-09-13",
+      "invariant": "Exactly five bounded speaking/linker mechanisms may enter runtime through the additive packet while four ordinary words/phrases remain in item-level review and historical packets stay immutable",
+      "owner": "hiep",
+      "evidence": "50-Evidence/english-speaking-linker-2026-09-13.md"
+    },
+    {
       "id": "foundation.resource-records",
       "description": "Adopted resources and candidates have valid schemas",
       "tier": "smoke",

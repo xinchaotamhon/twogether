@@ -4,7 +4,7 @@
 The audit mirrors the project-owned composition boundary in
 ``src/approvedCurriculum.ts``, ``src/empowerCurriculum.ts``,
 ``src/englishCoverageExtension.ts``, ``src/webSystemsCurriculum.ts``,
-``src/aiAgentCurriculum.ts`` and
+``src/aiAgentCurriculum.ts``, ``src/englishSpeakingLinker.ts`` and
 ``src/localWorkspace.ts``. It deliberately
 does not read browser-local learner state: that state is private, mutable and
 not part of the built-in content artifact.
@@ -205,6 +205,7 @@ def build_glossary_catalog(audit: Audit) -> tuple[dict[str, str], dict[str, dict
         "english-coverage-extension": {},
         "web-systems": {},
         "ai-agent-core": {},
+        "english-speaking-linker": {},
     }
     glossary_source = (ROOT / "src/glossary.ts").read_text(encoding="utf-8")
     for match in re.finditer(r'\{ id: "([^"]+)", label: "([^"]+)"', glossary_source):
@@ -246,6 +247,13 @@ def build_glossary_catalog(audit: Audit) -> tuple[dict[str, str], dict[str, dict
         label = str(term.get("label", ""))
         catalog[term_id] = label
         technical_by_track["ai-agent-core"][term_id] = label
+
+    speaking_terms = load_json("content/revisions/english-speaking-linker-glossary-v1-2026-09-13.json")
+    for term in speaking_terms.get("terms", []):
+        term_id = str(term.get("id", ""))
+        label = str(term.get("label", ""))
+        catalog[term_id] = label
+        technical_by_track["english-speaking-linker"][term_id] = label
 
     duplicates = len(catalog) - len(set(catalog))
     if duplicates:
@@ -345,6 +353,17 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
         card = {key: value for key, value in source.items() if key not in {"track", "collection_id"}}
         card.update({"status": "published", "reviewer": "hiep-standing-policy"})
         ai_cards.append(card)
+
+    speaking_packet = load_json("content/drafts/english-speaking-linker-v1-2026-09-13.json")
+    speaking_approval = load_json("content/reviews/english-speaking-linker-standing-approval-2026-09-13.json")
+    speaking_ids = set(speaking_approval.get("card_ids", []))
+    speaking_cards = []
+    for source in speaking_packet.get("cards", []):
+        if source.get("id") not in speaking_ids:
+            continue
+        card = {key: value for key, value in source.items() if key not in {"track", "collection_id", "evidence_refs"}}
+        card.update({"status": "published", "reviewer": "hiep-standing-policy"})
+        speaking_cards.append(card)
 
     graph_packet = load_json("content/drafts/core-curriculum-drafts-v2.json")
     english_node_ids = {card.get("node_id") for card in english_cards}
@@ -449,8 +468,19 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
         }
         for collection in ai_packet.get("collections", [])
     ]
-    collections = [*english_collections, *empower_collections, *extension_collections, *web_collections, *ai_collections]
-    cards = [*english_cards, *empower_cards, *extension_cards, *web_cards, *ai_cards]
+    speaking_collections = [
+        {
+            "id": collection.get("id"),
+            "rootNodeId": collection.get("node_id"),
+            "cardIds": list(collection.get("card_ids", [])),
+            "status": "published",
+            "track": "english-speaking-linker",
+        }
+        for collection in speaking_packet.get("collections", [])
+        if collection.get("id") in set(speaking_approval.get("collection_ids", []))
+    ]
+    collections = [*english_collections, *empower_collections, *extension_collections, *web_collections, *ai_collections, *speaking_collections]
+    cards = [*english_cards, *empower_cards, *extension_cards, *web_cards, *ai_cards, *speaking_cards]
     packets = {
         "english": {
             "packet_path": "content/drafts/english-core-beginner-revision-v2.json",
@@ -501,6 +531,15 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
             "approval": ai_approval,
             "graph_boundary_revision": ai_boundary,
             "packet": ai_packet,
+        },
+        "english-speaking-linker": {
+            "packet_path": "content/drafts/english-speaking-linker-v1-2026-09-13.json",
+            "approval_path": "content/reviews/english-speaking-linker-standing-approval-2026-09-13.json",
+            "source_registry_path": "content/sources/english-speaking-linker-official-sources-v1.json",
+            "packet_sha256": sha256("content/drafts/english-speaking-linker-v1-2026-09-13.json"),
+            "recorded_sha256": speaking_approval.get("source_sha256"),
+            "approval": speaking_approval,
+            "packet": speaking_packet,
         },
     }
     return cards, nodes, edges, {"collections": collections, "packets": packets, "concise": concise}
@@ -645,6 +684,7 @@ def validate_cards(
             else "english-coverage-extension" if card_id.startswith("english-extension-")
             else "web-systems" if card_id.startswith("web-")
             else "ai-agent-core" if card_id.startswith("ai-core-")
+            else "english-speaking-linker" if card_id.startswith("english-speaking-")
             else ""
         )
         for term_id, label in technical_by_track.get(track, {}).items():
@@ -832,6 +872,7 @@ def make_report(audit: Audit, cards: list[dict[str, Any]], nodes: list[dict[str,
                 "content/revisions/english-coverage-extension-glossary-v1.json",
                 "content/revisions/ai-agent-core-glossary-v1-2026-09-13.json",
                 "content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json",
+                "content/revisions/english-speaking-linker-glossary-v1-2026-09-13.json",
             ],
             "runtime_mirror": [
                 "src/approvedCurriculum.ts",
@@ -839,6 +880,7 @@ def make_report(audit: Audit, cards: list[dict[str, Any]], nodes: list[dict[str,
                 "src/englishCoverageExtension.ts",
                 "src/webSystemsCurriculum.ts",
                 "src/aiAgentCurriculum.ts",
+                "src/englishSpeakingLinker.ts",
                 "src/glossary.ts",
                 "src/dataAdapter.ts",
                 "src/localWorkspace.ts",

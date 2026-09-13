@@ -65,7 +65,7 @@ function assertApproval(): void {
 
 assertApproval();
 
-export const APPROVED_CONTENT_VERSION = "english-170-plus-coverage-extension-16-plus-web-systems-100-plus-ai-agent-core-v1-48-2026-09-13";
+export const APPROVED_CONTENT_VERSION = "english-170-plus-coverage-extension-16-plus-web-systems-100-plus-ai-agent-core-v1-48-2026-09-13-plus-speaking-linker-v1-5";
 export const LEGACY_FIXTURE_COLLECTION_IDS = new Set(["english-foundations", "english-mechanism-lab"]);
 export const LEGACY_FIXTURE_CARD_IDS = new Set([
   "fixture-recall-01", "fixture-recall-02", "fixture-recall-03",

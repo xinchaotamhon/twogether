@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "revision_id": "english-speaking-linker-glossary-v1-2026-09-13",
+  "status": "owner_directed_learning_scaffold",
+  "source_registry": "english-speaking-linker-official-sources-v1",
+  "source_refs": ["english-speaking-linker-official-sources-v1"],
+  "terms": [
+    {
+      "id": "english-speaking-independent-clause",
+      "label": "independent clause",
+      "source_refs": ["official-cambridge-clauses-sentences"],
+      "meaning_vi": "mệnh đề độc lập có thể đứng thành câu",
+      "explanation": "Một clause có cấu trúc đủ để tự làm một câu trong ngữ cảnh phù hợp; khi đặt cạnh independent clause khác, quan hệ nối cần được thể hiện rõ.",
+      "example": "The shop closed. I travelled farther.",
+      "why_it_matters": "Nhận diện independent clause là bước đầu để tránh nối hai ý hoàn chỉnh bằng dấu phẩy một mình."
+    },
+    {
+      "id": "english-speaking-sentence-boundary",
+      "label": "sentence boundary",
+      "source_refs": ["official-cambridge-punctuation-clauses", "official-cambridge-clauses-sentences"],
+      "meaning_vi": "ranh giới cho biết một câu hoặc mệnh đề kết thúc ở đâu",
+      "explanation": "Boundary có thể được thể hiện bằng full stop hoặc cách nối clause phù hợp; trong nói, pause và pitch cũng giúp người nghe nhận ra cấu trúc.",
+      "example": "The class ended. We reviewed the notes.",
+      "why_it_matters": "Boundary rõ giúp người nghe không phải đoán nơi một ý kết thúc và ý tiếp theo bắt đầu."
+    },
+    {
+      "id": "english-speaking-parallel-structure",
+      "label": "parallel structure",
+      "source_refs": ["official-cambridge-finite-nonfinite", "official-cambridge-conjunctions-adding"],
+      "meaning_vi": "cấu trúc song song giữa các phần được nối",
+      "explanation": "Các phần cùng vai trò được trình bày theo dạng tương ứng mà pattern đang yêu cầu, chẳng hạn cùng là -ing forms sau một verb pattern.",
+      "example": "I enjoy reading and cooking.",
+      "why_it_matters": "Parallel structure làm giảm gánh nặng đoán khung cho người nghe và giúp câu dễ tự kiểm tra hơn."
+    },
+    {
+      "id": "english-speaking-discourse-relation",
+      "label": "discourse relation",
+      "source_refs": ["official-cambridge-causes-results", "official-cambridge-contrasting", "official-cambridge-discourse-markers"],
+      "meaning_vi": "quan hệ nghĩa giữa các ý trong mạch nói hoặc viết",
+      "explanation": "Relation cho biết ý sau thêm, đối lập, giải thích nguyên nhân, nêu kết quả hay thực hiện chức năng khác đối với ý trước.",
+      "example": "The shop closed, so I travelled farther.",
+      "why_it_matters": "Xác định relation trước giúp chọn linker theo chức năng thay vì lắp một từ nối quen mắt vào mọi câu."
+    },
+    {
+      "id": "english-speaking-reason-result",
+      "label": "reason–result relation",
+      "source_refs": ["official-cambridge-causes-results"],
+      "meaning_vi": "quan hệ nguyên nhân hoặc lý do với kết quả",
+      "explanation": "Một proposition nêu reason/cause và proposition kia nêu result; connector và vị trí phải làm rõ hướng này.",
+      "example": "The shop closed, so I travelled farther.",
+      "why_it_matters": "Phân biệt hướng reason→result ngăn việc đảo câu làm người nghe hiểu nhầm điều gì giải thích cho điều gì."
+    },
+    {
+      "id": "english-speaking-stance-marker",
+      "label": "stance marker",
+      "source_refs": ["official-cambridge-discourse-markers"],
+      "meaning_vi": "dấu hiệu cho biết thái độ hoặc góc nhìn của người nói",
+      "explanation": "Stance marker cho biết người nói đánh giá, giảm nhẹ, khẳng định hoặc đứng ở point of view nào; nó không nhất thiết nối hai proposition.",
+      "example": "I think the plan is useful.",
+      "why_it_matters": "Tách stance khỏi relation giúp người học không coi mọi expression đầu câu là cùng một loại linker."
+    },
+    {
+      "id": "english-speaking-proposition",
+      "label": "proposition",
+      "source_refs": ["official-cambridge-clauses-sentences", "official-cambridge-discourse-markers"],
+      "meaning_vi": "nội dung một ý có thể được khẳng định, phủ định hoặc đánh giá",
+      "explanation": "Trong card này, proposition là nội dung mà người nói đưa vào mạch, thường được diễn đạt bằng một clause hoặc một stretch of language.",
+      "example": "The team changed the plan là một proposition có thể được đánh giá sau đó.",
+      "why_it_matters": "Khái niệm này giúp phân biệt việc nối nội dung với việc bộc lộ thái độ về nội dung."
+    },
+    {
+      "id": "english-speaking-reference-back",
+      "label": "reference-back",
+      "source_refs": ["official-cambridge-relative-whole-sentence"],
+      "meaning_vi": "cách trỏ lại một ý hoặc đoạn vừa được nói",
+      "explanation": "Reference-back mở phạm vi tham chiếu từ một noun sang cả clause, sentence hoặc stretch of language trước đó.",
+      "example": "The team changed the plan, which surprised me.",
+      "why_it_matters": "Người nghe hiểu phần đánh giá đang nói về cả sự việc trước đó, không bị khóa vào noun gần nhất."
+    }
+  ]
+}

@@ -273,3 +273,19 @@ Raw logs and future screenshots belong under dated evidence subfolders; do not r
   mobile repair to their artifacts and gates, records the final runtime
   counts, preserves the no-deploy/no-lexeme/no-cloud boundaries and leaves one
   owner-authorized next action.
+
+## English speaking/linker checkpoint — 2026-09-13
+
+- `50-Evidence/english-speaking-linker-2026-09-13.md` records the additive
+  five-card, two-collection mechanism packet, eight official Cambridge source
+  anchors, eight technical glossary supports, four-item review-only lexeme
+  queue, root-first matrix delta, publication boundary and rollback. The
+  historical 21-record speaking packet, 15-item queue and old approvals remain
+  unchanged.
+- Focused receipt `20260913T093040Z-3b2b7a07` passes
+  `content.english-speaking-linker-extension-contract`. The effective audit
+  records 339 cards, 43 nodes, 54 edges and 39 collections with 0 blockers and
+  0 corrections; 207 heuristic warnings remain documented for semantic review.
+- Unit tests pass 66/66, the production build passes, browser contract tests
+  pass 19/19, and cumulative receipt `20260913T093820Z-fb912276` passes all 28
+  enabled smoke gates.
