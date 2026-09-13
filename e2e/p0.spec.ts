@@ -198,7 +198,7 @@ test.describe("Twogether P0 browser contract", () => {
     const serviceWorkerResponse = await request.get("/sw.js");
     const serviceWorker = await serviceWorkerResponse.text();
     expect(serviceWorkerResponse.ok()).toBe(true);
-    expect(serviceWorker).toContain("twogether-shell-v5");
+    expect(serviceWorker).toContain("twogether-shell-v6");
     expect(serviceWorker).not.toContain("private_notes");
     expect(serviceWorker).not.toContain("review_events");
 
