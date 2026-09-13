@@ -19,6 +19,7 @@ REQUIRED_FILES = [
     "START_HERE.md",
     "docs/CONTENT_AUTHORING.md",
     "docs/CONTENT_STYLE_HIEP_HOANG.md",
+    "docs/CONTENT_QUALITY_PLAYBOOK.md",
     "docs/AI_AUTHORING_ACCEPTANCE_TEST.md",
     "40-State/CURRENT_STATE.md",
     "50-Evidence/EVIDENCE_INDEX.md",
@@ -29,6 +30,7 @@ REQUIRED_FILES = [
 ROUTING_TARGETS = [
     "docs/CONTENT_AUTHORING.md",
     "docs/CONTENT_STYLE_HIEP_HOANG.md",
+    "docs/CONTENT_QUALITY_PLAYBOOK.md",
     "docs/AI_AUTHORING_ACCEPTANCE_TEST.md",
     "40-State/CURRENT_STATE.md",
     "50-Evidence/EVIDENCE_INDEX.md",
@@ -58,6 +60,14 @@ AUTHORING_REQUIREMENTS = {
         "additive revisions",
         "focused and cumulative gates",
     ],
+    "docs/CONTENT_QUALITY_PLAYBOOK.md": [
+        "One card has one retrieval target",
+        "Audit the root and major branches first",
+        "True lexeme records",
+        "Source, research and resource adoption",
+        "Review before publication",
+        "Checkpoint discipline",
+    ],
 }
 
 # These documents are durable navigation/contracts or the active handoff. The
@@ -71,6 +81,7 @@ STABLE_BOUNDARY_FILES = [
     "docs/ARCHITECTURE.md",
     "docs/CONTENT_AUTHORING.md",
     "docs/CONTENT_STYLE_HIEP_HOANG.md",
+    "docs/CONTENT_QUALITY_PLAYBOOK.md",
     "docs/CURRICULUM_EXPANSION_ROADMAP.md",
     "docs/COLLECTIONS_AND_AUTHORING.md",
     "80-Handoffs/NEXT_AI_PROMPT.md",

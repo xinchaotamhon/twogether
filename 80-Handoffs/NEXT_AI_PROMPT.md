@@ -6,9 +6,12 @@ the earlier scope. The current root-first audit is
 `50-Evidence/common-principles-coverage-2026-09-13.json`.
 
 The root-first audit checkpoint is complete and is guarded by the focused
-`content.common-principles-coverage` gate plus the cumulative 26-gate smoke
-run. Read the current state and evidence index for the exact receipt; no
-runtime cards or learner/cloud/deployment state changed in that checkpoint.
+`content.common-principles-coverage` gate plus the historical cumulative
+26-gate smoke run. Its no-runtime-card result is historical. The later
+additive AI Agent Core checkpoint is now composed and guarded by its focused
+contract, the runtime reconciliation delta, the effective-card audit and
+cumulative receipt `20260913T090919Z-738c30d1` (27/27). Read the current state
+and evidence index for volatile counts and receipts.
 
 Continue from the repository, not chat memory. Read `START_HERE.md` and its full order first. Hiệp owns the project; Hoàng is the second learner.
 
@@ -27,6 +30,9 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
 - The durable content contract is one simple/direct/clear retrieval question,
   a compact answer, precise glossary support and a genuinely new paired
   transfer question/answer. Read both content guides before editing.
+- Read `docs/CONTENT_QUALITY_PLAYBOOK.md` as the durable method for root-first
+  coverage, DAG placement, lexeme boundaries, source evidence and checkpoint
+  closure; it does not replace the volatile current-state owner.
 - Immutable source packets, approval manifests and learner history are
   provenance boundaries. Corrections are additive versioned revisions at the
   base-card boundary; true lexemes remain item-level Human review, while
@@ -38,11 +44,14 @@ For the owner-requested curriculum/memory expansion programme, use `80-Handoffs/
 
 ## Current bounded action
 
-1. Read the current matrix and ADR, then add the AI core, English
-   speaking/linker and Web contest gap packets as additive versioned content.
-2. Keep ordinary English words/phrases in item-level review, AI source
+1. Treat the AI Agent Core packet as the completed current checkpoint; do not
+   add vendor leaves or change its 48-card standing-policy scope without a new
+   decision.
+2. Add the English speaking/linker mechanism packet and item-level lexeme
+   queue as the next additive checkpoint, then the Web contest-gap packet.
+3. Keep ordinary English words/phrases in item-level review, AI source
    adoption candidate-only, and the five-source technical boundary intact.
-3. Close each checkpoint with a focused gate, current-state/evidence update,
+4. Close each checkpoint with a focused gate, current-state/evidence update,
    clean commit and all applicable older gates.
 
 The optional mobile release remains separate and owner-authorized only. The

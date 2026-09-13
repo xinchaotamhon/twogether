@@ -159,3 +159,11 @@ status: active
 - Risk: forcing physics above every field would replace one shallow taxonomy with a false prerequisite.
 - Disposition: ADR-0023 adds a reusable system lens—representation, transformation, state/identity/time, boundary/contract, constraints/trade-offs and feedback/evidence. English and Web Systems attach structurally to honest anchors while other valid relations remain `applies_to` links in the DAG inspector. Physics may later be an application, not a fabricated universal ancestor.
 - Regression: `src/knowledgeFramework.test.ts`, `src/knowledgeTreeLayout.test.ts` and `content.web-systems-core-contract`.
+
+## CONTENT-009 — Browser expectations lagged an additive runtime composition
+
+- Symptom: after the AI Agent Core packet was composed, browser migration/content-fit tests still expected the previous 286-card/32-collection composition; the phone fit test also tried to click a distant React Flow action as though the old canvas width were unchanged.
+- Impact: the product build and card content were valid, but the cumulative browser gate could not certify the new composed artifact.
+- Root cause: the tests encoded a historical effective count and relied on viewport actionability for a geometry-only card-fit loop.
+- Disposition: updated only the legitimate expected migration count (38 collections), current visible counts (334 cards), and the content-fit harness's collection-start dispatch; the P0 map test remains the viewport-accessibility check. The production UI, source packets, approval boundaries and learner data were unchanged.
+- Regression: `browser.p0-contract` passes on the composed artifact; future additive card packets must update evidence-backed test fixtures in the same checkpoint.

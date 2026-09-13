@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "decision_id": "ai-agent-core-v1-standing-approval-2026-09-13",
+  "decided_at": "2026-09-13",
+  "decided_by": "hiep",
+  "decision": "approved_for_published_study_by_hiep_non_lexeme_standing_policy",
+  "curriculum_id": "ai-agent-core-v1",
+  "packet_path": "content/drafts/ai-agent-core-v1-2026-09-13.json",
+  "source_sha256": "E765B9F497C3CF68CB8176D1DFCB2AC7D95718BB084F80C1B61538BEB12EF18D",
+  "glossary_revision_path": "content/revisions/ai-agent-core-glossary-v1-2026-09-13.json",
+  "glossary_sha256": "F760C20EFB21A39E3499A460391466541C5362686A3CCB17BC81F411C42D0FF4",
+  "graph_boundary_revision_path": "content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json",
+  "graph_boundary_sha256": "d4f60b8e6dd990ddbd3408a1eb577854a0ac0ef289328d23b99109756bc05f30",
+  "approved_scope": {
+    "expected_count": 48,
+    "rule": "Publish only the 48 source-linked mechanism cards in this packet. They teach AI-agent mechanisms, not ordinary English lexemes, vendor API button paths or resource adoption.",
+    "vendor_api_leaves_included": false,
+    "true_lexemes_included": false
+  },
+  "card_ids": [
+    "ai-core-001", "ai-core-002", "ai-core-003", "ai-core-004",
+    "ai-core-005", "ai-core-006", "ai-core-007", "ai-core-008",
+    "ai-core-009", "ai-core-010", "ai-core-011", "ai-core-012",
+    "ai-core-013", "ai-core-014", "ai-core-015", "ai-core-016",
+    "ai-core-017", "ai-core-018", "ai-core-019", "ai-core-020",
+    "ai-core-021", "ai-core-022", "ai-core-023", "ai-core-024",
+    "ai-core-025", "ai-core-026", "ai-core-027", "ai-core-028",
+    "ai-core-029", "ai-core-030", "ai-core-031", "ai-core-032",
+    "ai-core-033", "ai-core-034", "ai-core-035", "ai-core-036",
+    "ai-core-037", "ai-core-038", "ai-core-039", "ai-core-040",
+    "ai-core-041", "ai-core-042", "ai-core-043", "ai-core-044",
+    "ai-core-045", "ai-core-046", "ai-core-047", "ai-core-048"
+  ],
+  "collection_ids": [
+    "ai-agent-foundations",
+    "ai-agent-loop-and-choice",
+    "ai-agent-planning-and-grounding",
+    "ai-agent-safety-boundaries",
+    "ai-agent-reliability-and-evaluation",
+    "ai-agent-interoperability-leaf"
+  ],
+  "review_boundary": {
+    "official_sources_remain_candidate_only_runtime_resources": true,
+    "source_text_or_code_copied": false,
+    "ordinary_words_or_phrases_published": false,
+    "new_lexeme_queue_touched": false,
+    "learner_data_touched": false,
+    "cloud_or_deploy_changed": false,
+    "rollback": "Remove only the additive AI module, collection spread and version pointer; preserve the packet, approval, old research artifacts and learner state."
+  }
+}

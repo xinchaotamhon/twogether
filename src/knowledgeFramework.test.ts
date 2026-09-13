@@ -42,4 +42,29 @@ describe("shared-principle knowledge framework", () => {
     expect(result.edges).toContainEqual(original);
     expect(result.nodes.some((candidate) => /physics|vật lý/iu.test(`${candidate.id} ${candidate.title}`))).toBe(false);
   });
+
+  it("anchors AI Agent to shared lenses without inventing a common-root prerequisite", () => {
+    const result = buildKnowledgeFramework([node("ai-language-vs-program")], []);
+
+    expect(result.edges).toContainEqual({
+      from: "twogether-common-transformation",
+      to: "twogether-domain-ai-agent",
+      type: "part_of",
+    });
+    expect(result.edges).toContainEqual({
+      from: "twogether-domain-ai-agent",
+      to: "ai-language-vs-program",
+      type: "part_of",
+    });
+    expect(result.edges).toContainEqual({
+      from: "twogether-common-feedback",
+      to: "twogether-domain-ai-agent",
+      type: "applies_to",
+    });
+    expect(result.edges).not.toContainEqual({
+      from: COMMON_SYSTEM_ID,
+      to: "ai-language-vs-program",
+      type: "prerequisite",
+    });
+  });
 });

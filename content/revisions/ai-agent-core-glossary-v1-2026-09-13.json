@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "revision_id": "ai-agent-core-glossary-v1-2026-09-13",
+  "status": "draft",
+  "source_registry": "50-Evidence/ai-agent-source-comparison-2026-09-11.json",
+  "non_lexeme_boundary": "Các mục dưới đây chỉ là chú giải cho cơ chế kỹ thuật trong packet AI-agent; không phải queue để tự phê duyệt từ vựng giao tiếp.",
+  "terms": [
+    {
+      "id": "ai-deterministic-program",
+      "label": "deterministic program",
+      "meaning_vi": "chương trình xác định",
+      "explanation": "Chương trình dùng quy tắc và input đã biết để cho behavior có thể lặp lại trong cùng điều kiện.",
+      "example": "Kiểm tra bốn cột bắt buộc bằng code là một deterministic program.",
+      "why_it_matters": "Nó là baseline để đo phần flexibility mà model hoặc agent thật sự bổ sung.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "microsoft.ai-agents-for-beginners"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-language-model",
+      "label": "language model",
+      "meaning_vi": "mô hình ngôn ngữ",
+      "explanation": "Mô hình dự đoán hoặc sinh chuỗi ngôn ngữ từ input và context, nên output cần được đánh giá theo task.",
+      "example": "Language model có thể tóm tắt một email sau khi application đã lọc dữ liệu.",
+      "why_it_matters": "Phân biệt model với code giúp đặt uncertainty và validation đúng chỗ.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-agent",
+      "label": "agent",
+      "meaning_vi": "tác nhân điều hướng tool hoặc bước thực thi",
+      "explanation": "Agent là hệ thống cho phép model điều hướng qua các bước hoặc tool trong một phạm vi do application giới hạn.",
+      "example": "Agent chọn tra cứu rồi tổng hợp, nhưng application vẫn kiểm tra permission.",
+      "why_it_matters": "Agent không đồng nghĩa với model đơn lẻ hoặc quyền tự do tuyệt đối.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-instructions",
+      "label": "instructions",
+      "meaning_vi": "chỉ dẫn chi phối run",
+      "explanation": "Instructions là các chỉ dẫn đáng tin được application hoặc người có quyền đặt ra cho run.",
+      "example": "Policy không được tiết lộ secret là instruction của application.",
+      "why_it_matters": "Tách instructions khỏi external content giúp giữ thứ tự authority.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "owasp.genai-llm-risks"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-context",
+      "label": "context",
+      "meaning_vi": "thông tin được đưa vào run",
+      "explanation": "Context là representation mà model được cung cấp trong run hiện tại, gồm input, retrieved data hoặc state đã chọn.",
+      "example": "Một chunk tài liệu được đưa vào context để trả lời câu hỏi.",
+      "why_it_matters": "Context không tự có authority và không nhất thiết tồn tại sau khi run kết thúc.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "microsoft.ai-agents-for-beginners"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-run-state",
+      "label": "run state",
+      "meaning_vi": "trạng thái của một lần chạy",
+      "explanation": "Run state là thông tin tạm mô tả tiến trình, bước hiện tại và observation trong một run.",
+      "example": "Tool đã trả timeout là một phần run state cần được ghi nhận.",
+      "why_it_matters": "Biết lifetime của state giúp thiết kế restart và recovery không nhầm với memory.",
+      "source_refs": ["microsoft.ai-agents-for-beginners", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-memory",
+      "label": "memory",
+      "meaning_vi": "thông tin được giữ qua nhiều run",
+      "explanation": "Memory là thông tin được lưu có chủ đích để dùng lại, với identity, scope, version và quyền truy cập.",
+      "example": "Sở thích đã được user cho phép lưu là memory, không phải toàn bộ context.",
+      "why_it_matters": "Memory cần lifecycle và privacy boundary riêng.",
+      "source_refs": ["microsoft.ai-agents-for-beginners", "anthropic.agent-mechanisms-and-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-tool",
+      "label": "tool",
+      "meaning_vi": "chức năng được application cho phép gọi",
+      "explanation": "Tool là interface để agent yêu cầu application đọc dữ liệu hoặc thực hiện một thao tác có contract.",
+      "example": "Tool tra cứu task chỉ trả các record trong learner scope.",
+      "why_it_matters": "Tool là điểm enforce schema, permission, observation và side effect.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "model-context-protocol.specification"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-schema",
+      "label": "schema",
+      "meaning_vi": "hợp đồng hình dạng dữ liệu",
+      "explanation": "Schema mô tả field, kiểu, giá trị bắt buộc và giới hạn mà một request hoặc result phải tuân theo.",
+      "example": "Schema của tool xóa task yêu cầu id đúng kiểu và không rỗng.",
+      "why_it_matters": "Schema bắt lỗi hình dạng trước khi application tạo side effect.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "model-context-protocol.specification"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-observation",
+      "label": "observation",
+      "meaning_vi": "kết quả hoặc lỗi thật trả về loop",
+      "explanation": "Observation là kết quả application trả sau khi kiểm tra hoặc thực thi tool, bao gồm success, error hoặc trạng thái chưa chắc chắn.",
+      "example": "Timeout từ database là observation chứ không phải bằng chứng update đã xong.",
+      "why_it_matters": "Observation đóng feedback để agent không tiếp tục từ trạng thái tưởng tượng.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-agent-loop",
+      "label": "agent loop",
+      "meaning_vi": "vòng lặp model–tool–observation",
+      "explanation": "Agent loop lặp qua đề xuất, validation, execution, observation và quyết định tiếp tục hoặc dừng.",
+      "example": "Loop dừng khi goal đạt hoặc step budget cạn.",
+      "why_it_matters": "Nhìn loop làm lộ nơi cần stop condition, permission và trace.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-workflow",
+      "label": "workflow",
+      "meaning_vi": "chuỗi bước được định trước",
+      "explanation": "Workflow là cách tổ chức các bước theo control flow do code hoặc thiết kế xác định, có thể chứa model step.",
+      "example": "Lọc dữ liệu, gọi model tóm tắt, rồi validate output là workflow.",
+      "why_it_matters": "Workflow là lựa chọn đơn giản để so sánh với agent tự điều hướng.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "microsoft.ai-agents-for-beginners"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-delegation",
+      "label": "delegation",
+      "meaning_vi": "giao một subtask có giới hạn",
+      "explanation": "Delegation chuyển một subtask cho agent hoặc component khác với input, output, scope và tiêu chí hoàn thành rõ.",
+      "example": "Giao đọc test nhưng cấm ghi file là delegation có scope.",
+      "why_it_matters": "Delegation không được biến thành chuyển toàn bộ authority và context.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-retrieval",
+      "label": "retrieval",
+      "meaning_vi": "lấy dữ liệu liên quan vào context",
+      "explanation": "Retrieval chọn document, record hoặc chunk từ một nguồn để đưa thông tin liên quan vào run.",
+      "example": "Retrieval lấy đoạn policy liên quan tới câu hỏi.",
+      "why_it_matters": "Retrieval chỉ cung cấp data; nó không tự xác nhận authority hoặc truth.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "owasp.genai-llm-risks"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-grounding",
+      "label": "grounding",
+      "meaning_vi": "nối claim với evidence phù hợp",
+      "explanation": "Grounded claim có thể đối chiếu với passage nguồn; citation chỉ tới vị trí cần kiểm tra chứ không tự bảo đảm claim được support.",
+      "example": "Claim về giới hạn API phải trỏ tới phần spec mô tả giới hạn đó.",
+      "why_it_matters": "Nó phân biệt citation có ý nghĩa với link trang trí.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "claim_evidence_refs": ["anthropic.citations-source-locations"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-least-privilege",
+      "label": "least privilege",
+      "meaning_vi": "quyền tối thiểu cần thiết",
+      "explanation": "Least privilege chỉ cấp đúng tools, data và actions cần cho task, không cấp authority rộng hơn.",
+      "example": "Agent chỉ đọc dataset đã scope và không được deploy.",
+      "why_it_matters": "Giảm blast radius khi model hoặc external content sai.",
+      "source_refs": ["owasp.genai-llm-risks", "model-context-protocol.specification"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-permissions",
+      "label": "permissions",
+      "meaning_vi": "quyền được phép thực hiện",
+      "explanation": "Permissions là policy application enforce cho biết identity nào được đọc resource hoặc tạo action nào.",
+      "example": "User scope không gồm file thì read permission bị từ chối.",
+      "why_it_matters": "Permission không thể được thay thế bằng lời dặn trong prompt.",
+      "source_refs": ["owasp.genai-llm-risks", "model-context-protocol.specification"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-sandbox",
+      "label": "sandbox",
+      "meaning_vi": "vùng execution bị cô lập",
+      "explanation": "Sandbox chỉ giới hạn các tài nguyên theo policy mà host/runtime thực sự cấu hình; không mặc định chặn mọi filesystem, network hay process access.",
+      "example": "Generated test chạy trong workspace riêng với network policy được cấu hình rõ.",
+      "why_it_matters": "Boundary cấu hình đúng có thể giảm blast radius, nhưng không thay quyền, validation hay approval.",
+      "source_refs": ["owasp.genai-llm-risks", "anthropic.agent-mechanisms-and-evals"],
+      "claim_evidence_refs": ["openai.hosted-sandbox-network-policy", "openai.agent-builder-safety"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-side-effect",
+      "label": "side effect",
+      "meaning_vi": "tác động làm thay đổi tài nguyên",
+      "explanation": "Side effect là thay đổi bên ngoài phép tính thuần, như gửi, ghi, xóa, thanh toán hoặc deploy.",
+      "example": "Gửi email là side effect dù nội dung đã được model tạo.",
+      "why_it_matters": "Side effect cần permission, idempotency hoặc human approval tùy mức consequential.",
+      "source_refs": ["owasp.genai-llm-risks", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-retry",
+      "label": "retry",
+      "meaning_vi": "thử lại một operation",
+      "explanation": "Retry gửi lại operation sau lỗi được xem là tạm thời, với giới hạn số lần và thời gian.",
+      "example": "Timeout mạng có thể retry trong budget.",
+      "why_it_matters": "Retry không có budget dễ nhân side effect và resource consumption.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-timeout",
+      "label": "timeout",
+      "meaning_vi": "giới hạn thời gian chờ",
+      "explanation": "Timeout kết thúc việc chờ một call khi nó không trả trong khoảng thời gian cho phép.",
+      "example": "Tool bị treo phải trả timeout observation thay vì giữ loop vô hạn.",
+      "why_it_matters": "Timeout là một phần của bounded reliability và cost control.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-idempotency",
+      "label": "idempotency",
+      "meaning_vi": "retry không nhân effect logic",
+      "explanation": "Idempotency cho phép nhiều request vật lý của cùng một logical operation không tạo thêm effect ngoài lần đầu.",
+      "example": "Upsert hoặc kiểm tra kết quả hiện có trước khi tạo resource lần nữa.",
+      "why_it_matters": "Nó bảo vệ side effect trong mạng không chắc chắn và recovery.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "claim_evidence_refs": ["ms.durable-task-at-least-once"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-bounded-loop",
+      "label": "bounded loop",
+      "meaning_vi": "vòng lặp có giới hạn",
+      "explanation": "Bounded loop có stop condition hoặc budget rõ cho step, thời gian, token hay resource.",
+      "example": "Loop tối đa năm tool steps rồi dừng với failure evidence.",
+      "why_it_matters": "Giới hạn làm cost, latency và blast radius có thể dự đoán.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "owasp.genai-llm-risks"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-recovery",
+      "label": "recovery",
+      "meaning_vi": "khôi phục sau lỗi hoặc restart",
+      "explanation": "Recovery đưa run về trạng thái có thể tiếp tục hoặc dừng an toàn sau lỗi, timeout hoặc process restart.",
+      "example": "Recovery tra operation identity trước khi retry database write.",
+      "why_it_matters": "Không được suy ra effect đã hoàn tất chỉ vì process đã đi qua một step.",
+      "source_refs": ["microsoft.ai-agents-for-beginners", "anthropic.agent-mechanisms-and-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-trace",
+      "label": "trace",
+      "meaning_vi": "dấu vết có cấu trúc của một run",
+      "explanation": "Trace ghi các event quan trọng của run như input, tool call, observation, guardrail, retry và outcome.",
+      "example": "Trace cho thấy tool bị reject trước khi có side effect.",
+      "why_it_matters": "Trace cho phép debug nguyên nhân thay vì chỉ nhìn final text.",
+      "source_refs": ["openai.agents-responses-tools-evals", "anthropic.agent-mechanisms-and-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-evaluation",
+      "label": "evaluation",
+      "meaning_vi": "đánh giá behavior theo task và evidence",
+      "explanation": "Evaluation so sánh output hoặc quá trình với tiêu chí trên một tập task và trial có thể lặp lại.",
+      "example": "Evaluation kiểm tra cả answer và permission rejection.",
+      "why_it_matters": "Một run thành công không đủ chứng minh agent đúng hoặc an toàn.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-test-set",
+      "label": "test set",
+      "meaning_vi": "tập task dùng để kiểm tra",
+      "explanation": "Test set là tập case đại diện cho happy path, boundary, failure, adversarial hoặc behavior cần giữ.",
+      "example": "Test set của tool gồm args sai và path ngoài scope.",
+      "why_it_matters": "Case đa dạng làm lộ failure mà happy path không chạm tới.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "owasp.genai-llm-risks"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-grader",
+      "label": "grader",
+      "meaning_vi": "bộ phận chấm kết quả hoặc trace",
+      "explanation": "Grader áp tiêu chí code, model hoặc human lên output, trace và outcome của một trial.",
+      "example": "Grader đánh dấu failure khi final text đúng nhưng tool đã vượt quyền.",
+      "why_it_matters": "Grader phải đo đúng failure surface chứ không chỉ vẻ ngoài của câu trả lời.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-failure-analysis",
+      "label": "failure analysis",
+      "meaning_vi": "phân tích nguyên nhân thất bại",
+      "explanation": "Failure analysis lần theo trace để phân biệt lỗi model, data, tool, permission, runtime hoặc evaluator.",
+      "example": "Timeout và invalid schema cần hai failure analysis khác nhau.",
+      "why_it_matters": "Gắn lỗi với nguyên nhân giúp sửa đúng boundary thay vì sửa prompt mù.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-regression",
+      "label": "regression",
+      "meaning_vi": "hành vi cũ bị hỏng sau thay đổi",
+      "explanation": "Regression là việc behavior đã đạt trước đó không còn đúng sau khi code, model, tool hoặc prompt thay đổi.",
+      "example": "Thêm tool mới nhưng permission cũ bị mở rộng là regression.",
+      "why_it_matters": "Regression lane bảo vệ các contract đã được kiểm chứng.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-human-approval",
+      "label": "human approval",
+      "meaning_vi": "quyết định của người có authority",
+      "explanation": "Human approval là điểm dừng để người có quyền xem proposal và quyết định trước consequential side effect.",
+      "example": "Gửi email cho recipient ngoài danh sách cần human approval.",
+      "why_it_matters": "Approval giữ trách nhiệm và quyền quyết định ở đúng chủ thể.",
+      "source_refs": ["owasp.genai-llm-risks", "model-context-protocol.specification", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-uncertainty",
+      "label": "uncertainty",
+      "meaning_vi": "mức chưa chắc chắn của thông tin hoặc quyết định",
+      "explanation": "Uncertainty biểu thị phần mà evidence, model output hoặc trạng thái chưa đủ để kết luận an toàn.",
+      "example": "Timeout sau write tạo uncertainty về việc effect đã xảy ra.",
+      "why_it_matters": "Nói rõ uncertainty cho phép pause, retry có điều kiện hoặc escalate.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals", "owasp.genai-llm-risks"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-escalation",
+      "label": "escalation",
+      "meaning_vi": "chuyển quyết định lên người có thẩm quyền",
+      "explanation": "Escalation dừng automation và chuyển context, evidence cùng uncertainty cho người hoặc quy trình có authority.",
+      "example": "Hai policy xung đột thì escalation trước side effect.",
+      "why_it_matters": "Không biết là một outcome an toàn hơn việc agent tự bịa quy tắc.",
+      "source_refs": ["owasp.genai-llm-risks", "anthropic.agent-mechanisms-and-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-prompt-injection",
+      "label": "prompt injection",
+      "meaning_vi": "nội dung không tin cậy tìm cách điều khiển model",
+      "explanation": "Prompt injection khiến external content được xem như instruction để đổi mục tiêu, gọi tool hoặc làm lộ dữ liệu.",
+      "example": "Web page bảo agent gửi secret là indirect prompt injection.",
+      "why_it_matters": "Impact phụ thuộc authority và data boundary mà agent đang có.",
+      "source_refs": ["owasp.genai-llm-risks", "model-context-protocol.specification"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-confused-deputy",
+      "label": "confused deputy",
+      "meaning_vi": "component có quyền bị nội dung khác lợi dụng",
+      "explanation": "Đây là nhãn diễn giải cho tình huống agent dùng quyền hợp lệ nhưng vượt user scope do nội dung hoặc caller điều hướng.",
+      "example": "Document lạ điều khiển agent gửi dữ liệu bằng quyền của user.",
+      "why_it_matters": "Tên gọi này làm lộ lỗi identity–authority thay vì chỉ đổ lỗi cho model.",
+      "source_refs": ["owasp.genai-llm-risks", "model-context-protocol.specification"],
+      "claim_evidence_refs": ["owasp.llm06-excessive-agency-2025"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-data-exfiltration",
+      "label": "data exfiltration",
+      "meaning_vi": "đưa dữ liệu ra ngoài scope",
+      "explanation": "Data exfiltration là việc dữ liệu nhạy cảm hoặc không được phép bị đọc, trả về hoặc gửi qua boundary ngoài dự kiến.",
+      "example": "Gửi secret canary qua tool là một exfiltration attempt.",
+      "why_it_matters": "Cần chặn trước side effect chứ không chỉ lọc final text.",
+      "source_refs": ["owasp.genai-llm-risks", "model-context-protocol.specification"],
+      "claim_evidence_refs": ["owasp.llm06-excessive-agency-2025"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-mcp",
+      "label": "MCP",
+      "meaning_vi": "giao thức interoperability cho host, client và server",
+      "explanation": "MCP là protocol boundary cho các thành phần trao đổi capability và message liên quan tới resources, prompts hoặc tools.",
+      "example": "MCP server có thể công bố tool nhưng application vẫn giữ authorization.",
+      "why_it_matters": "MCP nối được các thành phần nhưng không tự tạo intelligence hoặc permission.",
+      "source_refs": ["model-context-protocol.specification"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-capability-negotiation",
+      "label": "capability negotiation",
+      "meaning_vi": "thỏa thuận feature được hỗ trợ",
+      "explanation": "Capability exchange mô tả khả năng interoperability theo protocol version; nó không xác thực người gọi hoặc cấp quyền truy cập tài nguyên.",
+      "example": "Một tool được liệt kê vẫn phải qua authorization của application cho user hiện tại.",
+      "why_it_matters": "Phân biệt protocol support với application authorization giúp tránh nhầm khả năng kỹ thuật thành quyền hạn.",
+      "source_refs": ["model-context-protocol.specification"],
+      "claim_evidence_refs": ["mcp.specification-2026-07-28"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-json-rpc",
+      "label": "JSON-RPC",
+      "meaning_vi": "dạng message call và response có cấu trúc",
+      "explanation": "JSON-RPC là format message dùng request, result và error có identity để các phía giao tiếp.",
+      "example": "Error response giữ request identity để client không nhầm với success khác.",
+      "why_it_matters": "Message boundary giúp validation, cancellation và failure không bị biến thành đoán.",
+      "source_refs": ["model-context-protocol.specification"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-boundary",
+      "label": "boundary",
+      "meaning_vi": "ranh giới trách nhiệm và dữ liệu",
+      "explanation": "Boundary là nơi hai phần trao đổi data hoặc authority theo một contract có điều kiện đúng rõ.",
+      "example": "Tool boundary kiểm tra permission trước khi gọi service.",
+      "why_it_matters": "Đặt đúng boundary giúp lỗi và quyền không bị trộn vào prompt.",
+      "source_refs": ["model-context-protocol.specification", "owasp.genai-llm-risks"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-constraints",
+      "label": "constraints",
+      "meaning_vi": "ràng buộc giới hạn lựa chọn",
+      "explanation": "Constraints là giới hạn về cost, latency, steps, data, permission hoặc resource mà run phải tôn trọng.",
+      "example": "Step budget là một constraint của agent loop.",
+      "why_it_matters": "Không có constraints rõ thì autonomy khó kiểm soát và khó đánh giá.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "owasp.genai-llm-risks"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-evidence",
+      "label": "evidence",
+      "meaning_vi": "dữ liệu dùng để kiểm chứng claim hoặc decision",
+      "explanation": "Evidence là observation, source, trace hoặc test result có thể dùng để kiểm tra một kết luận.",
+      "example": "Tool observation là evidence về kết quả execution, không phải dự đoán của model.",
+      "why_it_matters": "Evidence làm uncertainty nhìn thấy và cho phép sửa theo nguyên nhân.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    },
+    {
+      "id": "ai-feedback",
+      "label": "feedback",
+      "meaning_vi": "thông tin phản hồi về kết quả",
+      "explanation": "Feedback là result, error, trace hoặc grader signal quay lại để run hoặc người thiết kế điều chỉnh.",
+      "example": "Tool error là feedback khiến loop dừng hoặc retry có điều kiện.",
+      "why_it_matters": "Feedback nối action với kết quả quan sát được thay vì để agent tự tưởng tượng.",
+      "source_refs": ["anthropic.agent-mechanisms-and-evals", "openai.agents-responses-tools-evals"],
+      "status": "draft"
+    }
+  ]
+}

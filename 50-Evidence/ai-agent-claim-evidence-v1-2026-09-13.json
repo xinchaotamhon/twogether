@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "artifact_id": "ai-agent-claim-evidence-v1-2026-09-13",
+  "status": "claim_evidence_only_reviewed_with_source_anchors",
+  "purpose": "Additive claim-level provenance for the source-linked AI-agent mechanism packet. This supplements, and does not rewrite, the captured five-source research packet.",
+  "research_date": "2026-09-13",
+  "resource_adoption_boundary": {
+    "process_reference": "50-Evidence/ai-agent-source-comparison-2026-09-11.json",
+    "new_resource_candidates_added": 0,
+    "new_resource_adoptions": 0,
+    "runtime_dependencies_added": 0,
+    "provider_or_framework_adopted": false,
+    "external_service_or_credential_used": false,
+    "source_urls_are_claim_evidence_not_curriculum_or_runtime_adoptions": true,
+    "raw_source_packets_mutated": false,
+    "preexisting_approval_manifests_mutated": false,
+    "ordinary_lexemes_published": false
+  },
+  "source_anchors": [
+    {
+      "id": "ms.agent-framework-checkpoints",
+      "organization": "Microsoft",
+      "title": "Microsoft Agent Framework Workflows - Checkpoints",
+      "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints",
+      "official_domain": "learn.microsoft.com",
+      "accessed_at": "2026-09-13",
+      "sections": ["Overview", "When Are Checkpoints Created?", "Save Executor States"],
+      "supports": "Workflow checkpoints save execution state for later resume; checkpoint contents can include executor state, pending messages, requests, responses, and shared state; custom executor state needs explicit save and restore hooks.",
+      "scope_limit": "Microsoft Agent Framework workflow behavior is an implementation example, not a universal promise about every agent runtime or external side effect."
+    },
+    {
+      "id": "ms.agent-framework-session-state",
+      "organization": "Microsoft",
+      "title": "Self-host Agent Framework applications",
+      "url": "https://learn.microsoft.com/en-us/agent-framework/hosting/self-hosting/",
+      "official_domain": "learn.microsoft.com",
+      "accessed_at": "2026-09-13",
+      "sections": ["Persist hosted sessions", "Secure session continuation"],
+      "supports": "Session persistence is opt-in; sessions may contain conversation history, memory/context-provider state, pending approvals, and related data; a continuation identifier alone does not prove caller ownership, so callers and stored state must be authenticated, authorized, and scoped.",
+      "scope_limit": "This is Microsoft Agent Framework host guidance. The card states a general design boundary and does not adopt its packages or hosting stack."
+    },
+    {
+      "id": "ms.agent-framework-durable-extension",
+      "organization": "Microsoft",
+      "title": "Durable Extension for Microsoft Agent Framework",
+      "url": "https://learn.microsoft.com/en-us/agent-framework/hosting/azure-functions",
+      "official_domain": "learn.microsoft.com",
+      "accessed_at": "2026-09-13",
+      "sections": ["Durable Agent Framework workflows", "Deterministic multi-agent orchestrations"],
+      "supports": "The extension checkpoints workflow progress and documents recovery behavior for completed workflow steps after process failure.",
+      "scope_limit": "Versioned Microsoft extension guidance; not a claim that arbitrary tools, network calls, or user-side effects are exactly-once."
+    },
+    {
+      "id": "ms.durable-task-at-least-once",
+      "organization": "Microsoft",
+      "title": "Durable Task Programming Model: Orchestrators, Activities, and Entities",
+      "url": "https://learn.microsoft.com/en-us/azure/durable-task/common/programming-model-overview",
+      "official_domain": "learn.microsoft.com",
+      "accessed_at": "2026-09-13",
+      "sections": ["Activities"],
+      "supports": "An activity may run again if it completes but its result is not recorded before a failure; Microsoft recommends idempotent activity logic, including upserts or checking for existing results.",
+      "scope_limit": "The documented at-least-once behavior is specific to Durable Task activities; the card uses it as an example of a general duplicate-effect hazard, not as a property of every agent runtime."
+    },
+    {
+      "id": "ms.transient-fault-handling",
+      "organization": "Microsoft",
+      "title": "Transient Fault Handling - Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/transient-faults",
+      "official_domain": "learn.microsoft.com",
+      "accessed_at": "2026-09-13",
+      "sections": ["Check whether retrying suits the operation", "Determine an appropriate retry count and interval", "Manage operations that continually fail"],
+      "supports": "Retries should target likely transient faults and operations that can succeed on retry; many 4xx client errors are not retry candidates; retry count and intervals should be bounded and account for total latency, resource use, and duplicate effects.",
+      "scope_limit": "Error classification depends on the service contract and can change; the card teaches the decision principle rather than a universal status-code table."
+    },
+    {
+      "id": "anthropic.agent-loop-ground-truth",
+      "organization": "Anthropic",
+      "title": "Building effective agents",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "official_domain": "anthropic.com",
+      "accessed_at": "2026-09-13",
+      "sections": ["Agents", "Agent loop and environmental feedback"],
+      "supports": "Agents use tools based on environmental feedback in a loop; the article recommends ground truth from the environment and explicit stopping conditions or human feedback at blockers.",
+      "scope_limit": "Engineering guidance, not a normative protocol or guarantee that any observation is complete or correct."
+    },
+    {
+      "id": "anthropic.citations-source-locations",
+      "organization": "Anthropic",
+      "title": "Citations - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "official_domain": "platform.claude.com",
+      "accessed_at": "2026-09-13",
+      "sections": ["How citations work", "Cited response", "Citation indices"],
+      "supports": "Citation blocks can associate answer text/claims with specific source-document locations such as page, character, or content-block ranges, making the source passage inspectable.",
+      "scope_limit": "This is a Claude API feature description. Citation presence is not treated as proof that a claim is correct; a human or verifier still checks support."
+    },
+    {
+      "id": "openai.agent-builder-safety",
+      "organization": "OpenAI",
+      "title": "Safety in building agents",
+      "url": "https://developers.openai.com/api/docs/guides/agent-builder-safety",
+      "official_domain": "developers.openai.com",
+      "accessed_at": "2026-09-13",
+      "sections": ["Prompt injections", "Use structured outputs to constrain data flow", "Combine techniques"],
+      "supports": "Untrusted content can attempt to steer agents toward downstream tool misuse or data exfiltration; structured outputs, isolation, guardrails, confirmations, and application controls reduce but do not eliminate risk.",
+      "scope_limit": "The page documents a product-specific surface that is scheduled for deprecation; only the general safety principle is used, and no product/API dependency is adopted."
+    },
+    {
+      "id": "openai.hosted-sandbox-network-policy",
+      "organization": "OpenAI",
+      "title": "OpenAI-hosted sandboxes",
+      "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted",
+      "official_domain": "developers.openai.com",
+      "accessed_at": "2026-09-13",
+      "sections": ["Configure the sandbox", "Control network access"],
+      "supports": "In this documented sandbox, outbound network access has an explicit enabled/disabled/restricted policy and is enabled by default unless another policy is inherited; settings and supplied files determine the boundary.",
+      "scope_limit": "This is an OpenAI-hosted sandbox configuration example, not a universal description of all sandbox runtimes."
+    },
+    {
+      "id": "owasp.llm01-prompt-injection-2025",
+      "organization": "OWASP GenAI Security Project",
+      "title": "LLM01:2025 Prompt Injection",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "official_domain": "genai.owasp.org",
+      "accessed_at": "2026-09-13",
+      "sections": ["Description", "Prevention and Mitigation Strategies"],
+      "supports": "RAG does not fully mitigate prompt injection; external content can carry direct or indirect instructions; least privilege, human approval for high-risk actions, and separating external content are mitigation strategies.",
+      "scope_limit": "Risk guidance and mitigations reduce risk but do not guarantee that injection is prevented."
+    },
+    {
+      "id": "owasp.llm06-excessive-agency-2025",
+      "organization": "OWASP GenAI Security Project",
+      "title": "LLM06:2025 Excessive Agency",
+      "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+      "official_domain": "genai.owasp.org",
+      "accessed_at": "2026-09-13",
+      "sections": ["Excessive Permissions", "Execute extensions in user's context", "Require user approval", "Complete mediation"],
+      "supports": "Indirect prompt injection can drive an agent to misuse valid downstream authority; mitigations include minimum functions/permissions, executing in the user's authorized context, downstream authorization on every request, and human approval for high-impact actions.",
+      "scope_limit": "The phrase 'confused deputy' is used as Twogether's interpretive label for the described authority-misuse pattern, not presented as OWASP's formal name for the category."
+    },
+    {
+      "id": "mcp.specification-2026-07-28",
+      "organization": "Model Context Protocol",
+      "title": "Model Context Protocol Specification 2026-07-28",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "official_domain": "modelcontextprotocol.io",
+      "accessed_at": "2026-09-13",
+      "sections": ["Overview", "Security and Trust & Safety", "Implementation Guidelines"],
+      "supports": "MCP standardizes integration for context/tools; the specification asks implementors to provide consent and access controls and states that the protocol itself cannot enforce application authorization/security policy.",
+      "scope_limit": "Protocol version is explicitly pinned to 2026-07-28; no claim is made that protocol connectivity grants user authorization."
+    }
+  ],
+  "card_claims": [
+    {
+      "card_id": "ai-core-007",
+      "source_anchor_ids": ["ms.agent-framework-checkpoints", "ms.agent-framework-session-state"],
+      "support_type": "source_supported_synthesis",
+      "scope_note": "Distinguishes workflow checkpoint state from persisted/re-hydrated session or memory-provider state, and retains the caller-authorization boundary for session continuation."
+    },
+    {
+      "card_id": "ai-core-011",
+      "source_anchor_ids": ["anthropic.agent-loop-ground-truth", "ms.transient-fault-handling", "ms.durable-task-at-least-once"],
+      "support_type": "source_supported_synthesis",
+      "scope_note": "Grounds observation in environment results; a timeout may leave effects uncertain, so the application should reconcile before any permitted retry."
+    },
+    {
+      "card_id": "ai-core-021",
+      "source_anchor_ids": ["anthropic.citations-source-locations"],
+      "support_type": "source_supported_synthesis",
+      "scope_note": "Teaches inspection of a cited passage against the claim; it does not assert citation generation is infallible."
+    },
+    {
+      "card_id": "ai-core-022",
+      "source_anchor_ids": ["owasp.llm01-prompt-injection-2025", "openai.agent-builder-safety"],
+      "support_type": "direct_security_guidance",
+      "scope_note": "Retrieved text remains untrusted input; RAG does not fully mitigate prompt injection."
+    },
+    {
+      "card_id": "ai-core-023",
+      "source_anchor_ids": ["anthropic.agent-loop-ground-truth", "anthropic.citations-source-locations"],
+      "support_type": "project_owned_teaching_rule",
+      "scope_note": "Stating insufficient evidence or pausing is Twogether's learning/safety rule derived from inspectable evidence and stopping-at-blocker guidance, not a quotation or API guarantee."
+    },
+    {
+      "card_id": "ai-core-024",
+      "source_anchor_ids": ["anthropic.citations-source-locations"],
+      "support_type": "source_supported_synthesis",
+      "scope_note": "A citation location makes support inspectable but does not itself validate semantic alignment between the cited passage and claim."
+    },
+    {
+      "card_id": "ai-core-026",
+      "source_anchor_ids": ["openai.hosted-sandbox-network-policy", "openai.agent-builder-safety"],
+      "support_type": "direct_configuration_example_and_scope_limit",
+      "scope_note": "The card explicitly limits its general statement to resources configured by the runtime and does not claim all sandboxes isolate every filesystem, process, network, or secret by default."
+    },
+    {
+      "card_id": "ai-core-029",
+      "source_anchor_ids": ["ms.transient-fault-handling"],
+      "support_type": "direct_reliability_guidance",
+      "scope_note": "Retry only for likely transient failures where the operation may succeed; input, schema, or permission faults generally need a fix rather than blind retries."
+    },
+    {
+      "card_id": "ai-core-030",
+      "source_anchor_ids": ["ms.durable-task-at-least-once", "ms.transient-fault-handling"],
+      "support_type": "direct_reliability_guidance",
+      "scope_note": "Repeated execution should use idempotent logic where possible; the examples are upsert or check for an existing result, not a mandated idempotency-key protocol."
+    },
+    {
+      "card_id": "ai-core-031",
+      "source_anchor_ids": ["ms.transient-fault-handling", "anthropic.agent-loop-ground-truth"],
+      "support_type": "direct_reliability_guidance",
+      "scope_note": "Timeout, total elapsed time, retry count and interval belong to a bounded retry policy; the card does not imply every timeout is safe to retry."
+    },
+    {
+      "card_id": "ai-core-032",
+      "source_anchor_ids": ["ms.agent-framework-checkpoints", "ms.agent-framework-session-state", "ms.durable-task-at-least-once"],
+      "support_type": "source_supported_synthesis",
+      "scope_note": "Captures/restores relevant custom workflow state and treats external activities as potentially repeatable; checkpointing alone is not exactly-once side-effect execution."
+    },
+    {
+      "card_id": "ai-core-042",
+      "source_anchor_ids": ["owasp.llm06-excessive-agency-2025"],
+      "support_type": "source_supported_synthesis",
+      "scope_note": "'Confused deputy' is explicitly marked as Twogether's interpretive label; the cited OWASP facts are indirect-injection misuse, user-context execution, least privilege, and downstream complete mediation."
+    },
+    {
+      "card_id": "ai-core-043",
+      "source_anchor_ids": ["owasp.llm06-excessive-agency-2025", "openai.agent-builder-safety"],
+      "support_type": "direct_controls_plus_project_test_boundary",
+      "scope_note": "Preventive controls are permission/function minimization, downstream authorization and appropriate approval; synthetic canaries are optional test/detection evidence, never the blocking control."
+    },
+    {
+      "card_id": "ai-core-046",
+      "source_anchor_ids": ["mcp.specification-2026-07-28"],
+      "support_type": "direct_protocol_security_boundary",
+      "scope_note": "The pinned current MCP specification separates interoperability from consent, access controls, and application authorization."
+    }
+  ],
+  "glossary_claims": [
+    {
+      "term_id": "ai-grounding",
+      "source_anchor_ids": ["anthropic.citations-source-locations"],
+      "support_type": "source_supported_synthesis"
+    },
+    {
+      "term_id": "ai-sandbox",
+      "source_anchor_ids": ["openai.hosted-sandbox-network-policy", "openai.agent-builder-safety"],
+      "support_type": "direct_configuration_example_and_scope_limit"
+    },
+    {
+      "term_id": "ai-idempotency",
+      "source_anchor_ids": ["ms.durable-task-at-least-once"],
+      "support_type": "direct_reliability_guidance"
+    },
+    {
+      "term_id": "ai-confused-deputy",
+      "source_anchor_ids": ["owasp.llm06-excessive-agency-2025"],
+      "support_type": "project_interpretive_label"
+    },
+    {
+      "term_id": "ai-data-exfiltration",
+      "source_anchor_ids": ["owasp.llm06-excessive-agency-2025"],
+      "support_type": "direct_security_guidance"
+    },
+    {
+      "term_id": "ai-capability-negotiation",
+      "source_anchor_ids": ["mcp.specification-2026-07-28"],
+      "support_type": "direct_protocol_security_boundary"
+    }
+  ],
+  "supporting_project_artifacts": [
+    "50-Evidence/ai-agent-source-comparison-2026-09-11.json",
+    "content/reviews/ai-agent-curriculum-graph-v1-2026-09-11.json",
+    "50-Evidence/ai-agent-lab-plan-2026-09-11.json"
+  ]
+}

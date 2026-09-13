@@ -1,0 +1,1574 @@
+{
+  "schema_version": 1,
+  "report_id": "effective-card-quality-2026-09-13",
+  "scope": {
+    "effective_builtin_cards": 334,
+    "effective_nodes": 43,
+    "effective_edges": 54,
+    "effective_collections": 37,
+    "glossary_ids": 426,
+    "local_workspace_edits": "not included; browser-local learner/project state is a separate mutable boundary"
+  },
+  "composition": {
+    "sources": {
+      "english": {
+        "packet_path": "content/drafts/english-core-beginner-revision-v2.json",
+        "approval_path": "content/reviews/english-generative-core-v2-owner-approval-2026-09-01.json",
+        "packet_sha256": "c49057ca566a91933bfe26bc667c8e407d476687a78d6b7457d200c069343b5c",
+        "recorded_sha256": null,
+        "graph_packet_path": "content/drafts/core-curriculum-drafts-v2.json"
+      },
+      "empower": {
+        "packet_path": "content/drafts/empower-a2-coursebook-final-review-v1.json",
+        "approval_path": "content/reviews/empower-a2-knowledge-owner-approval-2026-09-04.json",
+        "vocabulary_approval_path": "content/reviews/empower-a2-vocabulary-focus-owner-approval-2026-09-05.json",
+        "packet_sha256": "d6488abe34c4416e32ca1cd3ce9a16e97765d22a8cbdc5e31349c4dcf41e1af5",
+        "recorded_sha256": "d6488abe34c4416e32ca1cd3ce9a16e97765d22a8cbdc5e31349c4dcf41e1af5",
+        "graph_boundary_revision_path": "content/revisions/empower-a2-graph-boundary-v1.json"
+      },
+      "web-systems": {
+        "packet_path": "content/drafts/web-systems-generative-core-v1.json",
+        "approval_path": "content/reviews/web-systems-generative-core-v1-standing-approval-2026-09-08.json",
+        "packet_sha256": "5aa895f9baf77476759e0a59acdd2c4db2b2c7647cbdff9a2b331b15fe468ca4",
+        "recorded_sha256": "5aa895f9baf77476759e0a59acdd2c4db2b2c7647cbdff9a2b331b15fe468ca4"
+      },
+      "english-coverage-extension": {
+        "packet_path": "content/drafts/english-coverage-extension-v1.json",
+        "approval_path": "content/reviews/english-coverage-extension-standing-approval-2026-09-12.json",
+        "source_registry_path": "content/sources/english-coverage-extension-official-sources-v1.json",
+        "packet_sha256": "c27c128030ebd4cff595ab97064ab7c9fad8696ba8f8c355c4605f797b2bac9f",
+        "recorded_sha256": "C27C128030EBD4CFF595AB97064AB7C9FAD8696BA8F8C355C4605F797B2BAC9F"
+      },
+      "ai-agent-core": {
+        "packet_path": "content/drafts/ai-agent-core-v1-2026-09-13.json",
+        "approval_path": "content/reviews/ai-agent-core-v1-standing-approval-2026-09-13.json",
+        "graph_boundary_revision_path": "content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json",
+        "source_registry_path": "50-Evidence/ai-agent-source-comparison-2026-09-11.json",
+        "packet_sha256": "e765b9f497c3cf68cb8176d1dfcb2ac7d95718bb084f80c1b61538beb12ef18d",
+        "recorded_sha256": "E765B9F497C3CF68CB8176D1DFCB2AC7D95718BB084F80C1B61538BEB12EF18D"
+      }
+    },
+    "revisions": [
+      "content/revisions/english-core-transfer-novelty-v3.json",
+      "content/revisions/empower-a2-transfer-corrections-v1.json",
+      "content/revisions/empower-a2-graph-boundary-v1.json",
+      "content/revisions/concise-model-answers-v1.json",
+      "content/revisions/english-coverage-extension-glossary-v1.json",
+      "content/revisions/ai-agent-core-glossary-v1-2026-09-13.json",
+      "content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json"
+    ],
+    "runtime_mirror": [
+      "src/approvedCurriculum.ts",
+      "src/empowerCurriculum.ts",
+      "src/englishCoverageExtension.ts",
+      "src/webSystemsCurriculum.ts",
+      "src/aiAgentCurriculum.ts",
+      "src/glossary.ts",
+      "src/dataAdapter.ts",
+      "src/localWorkspace.ts"
+    ]
+  },
+  "summary": {
+    "blocker": 0,
+    "correction": 0,
+    "warning": 207,
+    "pass": 17
+  },
+  "findings": {
+    "blocker": [],
+    "correction": [],
+    "warning": [
+      {
+        "code": "provenance.fingerprint-not-recorded",
+        "message": "english approval records an exact packet path and ID set but no byte SHA-256 field; current bytes are reported for review, not treated as an invented historical fingerprint.",
+        "evidence": "content/reviews/english-generative-core-v2-owner-approval-2026-09-01.json -> c49057ca566a91933bfe26bc667c8e407d476687a78d6b7457d200c069343b5c"
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "core-en-02",
+        "field": "prompt",
+        "evidence": "Một động từ có nhất thiết phải chỉ một hành động nhìn thấy được không? Trong ‘Maya seems tired’, từ nào nối Maya với trạng thái mệt và nó đang làm công việc gì?"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 43 words; semantic review is required before any shortening",
+        "card_id": "core-en-02",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "core-en-03",
+        "field": "prompt",
+        "evidence": "Trong ‘The dog chased the cat’, làm sao vị trí của hai cụm tên giúp ta biết ai đuổi ai? Điều gì xảy ra nếu đổi chỗ hai cụm tên?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-05",
+        "field": "prompt",
+        "evidence": "Vì sao mẫu ‘ai–verb–thứ chịu tác động’ hữu ích nhưng không phải luật bắt buộc cho mọi câu tiếng Anh? Hãy so sánh ‘The window broke’ và ‘The window was broken’."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-06",
+        "field": "prompt",
+        "evidence": "Hãy phân tích ‘The small robot moved the box carefully’ mà không dịch từng từ: ai hoặc vật nào làm việc, việc gì xảy ra, tác động tới cái gì, và thông tin thêm là gì?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-07",
+        "field": "prompt",
+        "evidence": "Hãy tự nói hoặc viết một câu tiếng Anh về một việc bạn vừa làm. Câu của bạn cần có người/vật làm việc, một verb có dấu hiệu thời gian, và phần bổ sung nếu cần; sau đó chỉ ra từng phần."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 46 words; semantic review is required before any shortening",
+        "card_id": "core-en-08",
+        "field": "model_answer"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 43 words; semantic review is required before any shortening",
+        "card_id": "core-en-14",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-14",
+        "field": "prompt",
+        "evidence": "Hãy biến ‘She works here’ thành câu hỏi và câu phủ định. Vì sao ‘work’ không còn có -s sau ‘does’?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-15",
+        "field": "prompt",
+        "evidence": "Hãy tự tạo một cặp câu với cùng một verb: một câu verb tự mang dấu hiệu của câu, một câu có từ trợ giúp đứng trước. Sau đó nói rõ mỗi câu đang gánh dấu hiệu ở đâu."
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "core-en-17",
+        "field": "prompt",
+        "evidence": "Câu ‘You are ready’ biến thành câu hỏi ‘Are you ready?’ như thế nào? Từ nào được đưa lên trước và vì sao không cần thêm do?"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 42 words; semantic review is required before any shortening",
+        "card_id": "core-en-17",
+        "field": "model_answer"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 43 words; semantic review is required before any shortening",
+        "card_id": "core-en-19",
+        "field": "model_answer"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 43 words; semantic review is required before any shortening",
+        "card_id": "core-en-20",
+        "field": "model_answer"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 47 words; semantic review is required before any shortening",
+        "card_id": "core-en-21",
+        "field": "model_answer"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 42 words; semantic review is required before any shortening",
+        "card_id": "core-en-22",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-22",
+        "field": "prompt",
+        "evidence": "Hãy biến ‘She has been waiting’ thành câu hỏi và câu phủ định mà không phá chuỗi ‘has been waiting’. Từ nào di chuyển hoặc nhận not?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-23",
+        "field": "prompt",
+        "evidence": "Hãy tạo ba câu về lịch học của bạn: một câu nói thông tin, một câu hỏi và một câu phủ định. Nói rõ từ nào đang giúp tổ chức câu hỏi hoặc phủ định."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-24",
+        "field": "prompt",
+        "evidence": "Từ câu khẳng định ‘Hoàng sent the message’, hãy tạo một câu hỏi hỏi người gửi và một câu hỏi hỏi thứ được gửi. Giải thích vì sao hai câu không dùng cùng một thao tác."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-27",
+        "field": "prompt",
+        "evidence": "So sánh ba cách nhìn: một việc đã xảy ra, một việc đang diễn ra khi việc khác xảy ra, và một việc đã xong trước một mốc quá khứ khác. Dùng ‘I read’, ‘I was reading’ và ‘I had read’."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-28",
+        "field": "prompt",
+        "evidence": "So sánh ‘I will call’, ‘I am going to call’ và ‘I am calling her tonight’ qua ba tình huống: quyết định ngay lúc nói, ý định/bằng chứng hiện tại, và lịch hẹn đã sắp xếp."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-30",
+        "field": "prompt",
+        "evidence": "Phân tích ‘She may have been waiting for an hour’ theo từng lớp: mức chắc chắn, việc xảy ra trước mốc nói, và việc đang diễn tiến. Đừng coi cả chuỗi là một nhãn duy nhất."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-31",
+        "field": "prompt",
+        "evidence": "Tạo ba câu về việc học tiếng Anh: một thói quen, một việc đang diễn ra ngay lúc nói, và một việc đã kéo dài đến hiện tại. Đừng gọi câu thứ ba là ‘kinh nghiệm’ nếu bạn đang nói về khoảng thời gian."
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "core-en-33",
+        "field": "prompt",
+        "evidence": "Trong ‘those two old books on the shelf’, từ nào là danh từ chính? Các phần còn lại giúp người nghe biết thêm cái nào, bao nhiêu, đặc điểm gì và ở đâu?"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 47 words; semantic review is required before any shortening",
+        "card_id": "core-en-33",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "core-en-34",
+        "field": "prompt",
+        "evidence": "Trong ‘a surprisingly useful idea’, từ nào là danh từ chính? ‘a’, ‘useful’ và ‘surprisingly’ mỗi phần giúp người nghe hiểu cụm như thế nào?"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 47 words; semantic review is required before any shortening",
+        "card_id": "core-en-35",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-35",
+        "field": "prompt",
+        "evidence": "Cùng một spelling có thể được đóng gói như một đơn vị đếm được hoặc như chất liệu. Hãy dùng ‘chicken’ để giải thích sự khác nhau giữa ‘a chicken’ và ‘some chicken’."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-39",
+        "field": "prompt",
+        "evidence": "Hãy sửa ‘Please close door’ theo hai bối cảnh: chỉ có một cánh cửa mà cả hai đều nhận ra, và có nhiều cánh cửa nhưng người nói cho phép chọn bất kỳ cánh nào."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-40",
+        "field": "prompt",
+        "evidence": "Tạo hai câu liên tiếp: câu đầu giới thiệu một người, câu sau nhắc lại người đó. Sau đó thêm một người thứ hai và sửa câu nhắc lại để người đọc không bị mơ hồ về ‘she/he/they’."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 46 words; semantic review is required before any shortening",
+        "card_id": "core-en-41",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-42",
+        "field": "prompt",
+        "evidence": "Vì sao học một động từ phải học cả “mẫu đi kèm” của nó? So sánh sleep, give và depend bằng ví dụ cụ thể."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 42 words; semantic review is required before any shortening",
+        "card_id": "core-en-43",
+        "field": "model_answer"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 44 words; semantic review is required before any shortening",
+        "card_id": "core-en-44",
+        "field": "model_answer"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 44 words; semantic review is required before any shortening",
+        "card_id": "core-en-45",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-45",
+        "field": "prompt",
+        "evidence": "So sánh “The students who practised passed” và “The students, who practised, passed”. Dấu phẩy làm thay đổi nhóm học sinh được nói đến như thế nào?"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 46 words; semantic review is required before any shortening",
+        "card_id": "core-en-46",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-47",
+        "field": "prompt",
+        "evidence": "Ba câu chỉ cho ta ba sự việc, chưa nói rõ quan hệ. Hãy ghép chúng theo một quan hệ bạn chọn (thời gian hoặc nguyên nhân), rồi nói rõ bạn đã thêm quan hệ nào."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-48",
+        "field": "prompt",
+        "evidence": "Hãy tự tạo một câu có một mệnh đề chính và một phần mở rộng. Sau đó viết lại chỉ còn mệnh đề lõi và nói phần bị bỏ đã giúp người nghe biết điều gì."
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "core-en-50",
+        "field": "prompt",
+        "evidence": "Cùng câu “Mai bought the red book” có thể trả lời hai câu hỏi khác nhau. Nếu người hỏi muốn biết người mua là ai, phần nào cần nổi bật? Nếu muốn biết Mai mua quyển nào, phần nào cần nổi bật?"
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "core-en-51",
+        "field": "prompt",
+        "evidence": "Hai câu nói cùng sự việc: “A storm damaged the roof” và “The roof was damaged by a storm”. Câu nào bắt đầu từ cơn bão, câu nào bắt đầu từ mái nhà? Vì sao người nói có thể chọn cách thứ hai?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-51",
+        "field": "prompt",
+        "evidence": "Hai câu nói cùng sự việc: “A storm damaged the roof” và “The roof was damaged by a storm”. Câu nào bắt đầu từ cơn bão, câu nào bắt đầu từ mái nhà? Vì sao người nói có thể chọn cách thứ hai?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-52",
+        "field": "prompt",
+        "evidence": "So sánh “Lan solved the problem” với “It was Lan who solved the problem”. Câu thứ hai dùng cách nào để nhấn mạnh Lan và sửa một phỏng đoán sai?"
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "core-en-53",
+        "field": "prompt",
+        "evidence": "Vì sao “thông tin mới thường ở cuối” chỉ là xu hướng? Trong “I thought a cat scratched you — No, A DOG bit me”, vì sao phần mới lại đứng sớm?"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 43 words; semantic review is required before any shortening",
+        "card_id": "core-en-53",
+        "field": "model_answer"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 46 words; semantic review is required before any shortening",
+        "card_id": "core-en-54",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-54",
+        "field": "prompt",
+        "evidence": "Nếu đoạn văn đang nói tiếp về “the package”, hãy viết lại câu sau để vẫn giữ chiếc package làm điểm bám. Sau đó viết một bản khác nếu đoạn văn đang nói về courier."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 43 words; semantic review is required before any shortening",
+        "card_id": "core-en-55",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-56",
+        "field": "prompt",
+        "evidence": "Viết ba câu về một chiếc laptop mới: giới thiệu nó, nhắc lại nó bằng đại từ, rồi thêm một vật khác để cho thấy cách tránh nhầm hai vật."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 41 words; semantic review is required before any shortening",
+        "card_id": "core-en-57",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-57",
+        "field": "prompt",
+        "evidence": "Khi nghe “Can you send it?”, vì sao ta không luôn nghe được từng từ như trên giấy? Hãy thử chia dòng âm thành các từ và nói tín hiệu nào giúp bạn đoán."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 42 words; semantic review is required before any shortening",
+        "card_id": "core-en-58",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-58",
+        "field": "prompt",
+        "evidence": "Với câu “I wanted the blue one”, hãy tạo hai tình huống: một tình huống nhấn I để sửa người làm, và một tình huống nhấn wanted để sửa hành động. Viết từ được nhấn bằng chữ hoa."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 44 words; semantic review is required before any shortening",
+        "card_id": "core-en-59",
+        "field": "model_answer"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 41 words; semantic review is required before any shortening",
+        "card_id": "core-en-60",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-60",
+        "field": "prompt",
+        "evidence": "Một câu có thể phát âm đúng từng phụ âm và nguyên âm nhưng vẫn khó hiểu hoặc nghe khác ý. Với “You finished”, hãy đọc như lời xác nhận và như câu hỏi; điều gì thay đổi ngoài từng âm?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-61",
+        "field": "prompt",
+        "evidence": "Vì sao không nên cố làm cho mọi khoảng cách giữa các âm tiết được nhấn dài bằng nhau khi nói tiếng Anh? Hãy đọc cùng câu chậm và nhanh rồi quan sát phần không được nhấn."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-62",
+        "field": "prompt",
+        "evidence": "Khi nghe “Could you send it again?”, hãy đoán trước mẫu câu và tìm từ được nhấn trước khi kiểm tra các âm nhẹ xung quanh. Sau đó thay send bằng check."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-63",
+        "field": "prompt",
+        "evidence": "Chọn một câu ngắn, nghe một lần, rồi nói đè theo người nói với độ trễ rất ngắn (shadowing). Ngoài việc bắt chước giọng, hãy tự kiểm: nhóm ý, từ được nhấn, và chỗ các âm nối hoặc nhẹ."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 46 words; semantic review is required before any shortening",
+        "card_id": "core-en-64",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-64",
+        "field": "prompt",
+        "evidence": "Khi nghe nhầm “Did you send it?” thành “Do you send it?”, hãy đoán lỗi nằm ở đâu, xem transcript để kiểm tra, rồi tạo một câu mới cùng mẫu."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 42 words; semantic review is required before any shortening",
+        "card_id": "core-en-65",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-65",
+        "field": "prompt",
+        "evidence": "Vì sao học từ “run” không nên chỉ ghi một nghĩa tiếng Việt? Hãy nối một dạng từ với một nghĩa, một mẫu câu và hai cụm từ thường đi cùng."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-66",
+        "field": "prompt",
+        "evidence": "Nếu có năm từ hoặc chunk trong công việc của bạn, bạn sẽ quyết định học trước từ nào? Hãy dùng cả số lần gặp và việc bạn sắp cần dùng, rồi giải thích thứ tự."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-67",
+        "field": "prompt",
+        "evidence": "Từ “possible”, hãy tạo một từ mang nghĩa ngược và một danh từ liên quan. Nói phần thêm vào đã đổi nghĩa hoặc loại từ thế nào, rồi kiểm tra ví dụ."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 46 words; semantic review is required before any shortening",
+        "card_id": "core-en-68",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-68",
+        "field": "prompt",
+        "evidence": "So sánh “walk out” và “figure out”. Nghĩa nào có thể đoán từ từng phần, nghĩa nào phải học như một cụm quen dùng?"
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "core-en-69",
+        "field": "prompt",
+        "evidence": "Vì sao “make a decision” tự nhiên hơn “do a decision” dù cả make và do đều có thể dịch gần là “làm”? Bạn sẽ kiểm tra điều này bằng cách nào?"
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "transfer_prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "core-en-69",
+        "field": "transfer_prompt",
+        "evidence": "Vì sao ‘take a photo’ tự nhiên hơn ‘make a photo’ trong tiếng Anh thông dụng? Bạn sẽ dùng nguồn nào để kiểm chứng?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-70",
+        "field": "prompt",
+        "evidence": "Với cụm “take responsibility for”, hãy thay phần sau “for” bằng một hoạt động và một danh từ dự án; sau đó đổi take sang quá khứ và tương lai."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-71",
+        "field": "prompt",
+        "evidence": "Hãy nối ít nhất ba cách dùng của “break” quanh một hình ảnh nghĩa gốc, rồi đánh dấu cách dùng nào không thể đoán chắc chỉ từ hình ảnh đó."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 46 words; semantic review is required before any shortening",
+        "card_id": "core-en-73",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-73",
+        "field": "prompt",
+        "evidence": "Từ ý “Hoàng có thể đã quên chìa khóa”, hãy đi qua bốn bước đơn giản: ý nghĩa, ai làm gì với gì, mức chắc chắn hoặc thời điểm, rồi ghép câu."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 46 words; semantic review is required before any shortening",
+        "card_id": "core-en-74",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-74",
+        "field": "prompt",
+        "evidence": "Giữ sự việc “The team solved the problem” rồi tạo ba phiên bản: câu hỏi, bị động, và khả năng đã xảy ra. Sau mỗi phiên bản, nói phần nghĩa mới được thêm."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 43 words; semantic review is required before any shortening",
+        "card_id": "core-en-75",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-75",
+        "field": "prompt",
+        "evidence": "Khi nghe một câu thật, hãy ghi: trước khi kiểm tra bạn đoán gì, bạn sai ở đâu, âm hoặc từ nào cho bằng chứng, và một câu mới dùng cùng mẫu."
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "core-en-76",
+        "field": "prompt",
+        "evidence": "Cùng muốn người khác gửi ảnh hoặc tài liệu, bạn sẽ nói với bạn thân và khách hàng thế nào? Điều gì trong câu thay đổi vì quan hệ và hoàn cảnh?"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 47 words; semantic review is required before any shortening",
+        "card_id": "core-en-76",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-76",
+        "field": "prompt",
+        "evidence": "Cùng muốn người khác gửi ảnh hoặc tài liệu, bạn sẽ nói với bạn thân và khách hàng thế nào? Điều gì trong câu thay đổi vì quan hệ và hoàn cảnh?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-78",
+        "field": "prompt",
+        "evidence": "Phân tích “The proposal might have been rejected” theo từng lớp: ai hoặc vật ở đầu câu, mức chắc chắn, thời điểm, và dạng bị động. Sau đó đổi rejected thành delayed và viết câu chủ động."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 45 words; semantic review is required before any shortening",
+        "card_id": "core-en-79",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-79",
+        "field": "prompt",
+        "evidence": "Nói 3–5 câu: một việc đã xảy ra và kế hoạch tiếp theo. Sau đó tự kiểm ba điều: người hoặc vật có rõ không, thời gian có khớp không, và thông tin chính có nổi bật không."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "core-en-80",
+        "field": "transfer_answer",
+        "evidence": "prompt=Dùng nguyên lý vừa dạy để phân tích một câu hoặc input bạn chưa từng thấy trong bộ thẻ.; answer=Với “The report could have been changed”, could là modal hữu hạn; have + been tạo lớp perfect; been + changed tạo bị động; report là subj"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-80",
+        "field": "prompt",
+        "evidence": "Chọn một nguyên lý đã học, dạy lại bằng lời đơn giản, nối nó với ba ví dụ khác nhau, rồi nói một trường hợp không thể suy ra chỉ bằng nguyên lý."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-bridge-04",
+        "field": "prompt",
+        "evidence": "Một câu không chỉ cho biết ‘khi nào’. Nó còn cho biết người nói nhìn sự việc ra sao và chắc đến mức nào. Trong ‘She may be working’, ba lớp đó nằm ở đâu?"
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "core-en-bridge-08",
+        "field": "prompt",
+        "evidence": "Vì sao ‘Can you send it?’ khi nói nhanh có thể không nghe giống bốn từ tách rời trên giấy? Người nghe dựa vào đâu để chia lại?"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 41 words; semantic review is required before any shortening",
+        "card_id": "core-en-bridge-08",
+        "field": "model_answer"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 41 words; semantic review is required before any shortening",
+        "card_id": "core-en-bridge-10",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "core-en-bridge-10",
+        "field": "prompt",
+        "evidence": "Khi gặp một ý mới cần nói, bốn bước đơn giản nào giúp bạn đi từ ý nghĩa đến một câu có thể kiểm tra và sửa?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-empower-a2-p01-c01",
+        "field": "prompt",
+        "evidence": "Khi muốn hỏi tên, giờ học hoặc nơi chốn, vì sao phải chọn đúng từ hỏi trước khi nghĩ đến các từ còn lại? Hãy nêu vai trò của what, when và where."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 46 words; semantic review is required before any shortening",
+        "card_id": "coursebook-empower-a2-p01-c02",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-empower-a2-p01-c03",
+        "field": "prompt",
+        "evidence": "Trong một câu giới thiệu quốc tịch, khi nào dùng tên nước và khi nào dùng tính từ quốc tịch? Hãy đặt chúng vào hai vai trò khác nhau trong câu."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-empower-a2-p01-c04",
+        "field": "transfer_answer",
+        "evidence": "prompt=Biến ý 'họ không ở trường' thành một câu hoàn chỉnh và nói vì sao không dùng don't.; answer='They aren't at school.' are là finite be nên nhận not trực tiếp; at school chỉ là phần bổ sung nơi chốn."
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "coursebook-empower-a2-p01-c05",
+        "field": "prompt",
+        "evidence": "Một câu hỏi yes/no với be được tạo ra bằng phép đổi nào từ câu kể? Vì sao short answer vẫn phải giữ be?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-empower-a2-p01-c09",
+        "field": "prompt",
+        "evidence": "Để hỏi thông tin mới về thói quen bằng hiện tại đơn, vì sao cần đặt do/does trước subject rồi mới đến lexical verb?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-empower-a2-p01-c12",
+        "field": "transfer_answer",
+        "evidence": "prompt=Viết hai câu về việc ăn sáng: một câu dùng lexical verb, một câu dùng be.; answer='I usually eat breakfast at seven.' và 'I am usually hungry at seven.' usually đứng trước eat nhưng sau am."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 43 words; semantic review is required before any shortening",
+        "card_id": "coursebook-empower-a2-p01-c12",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-empower-a2-p01-c14",
+        "field": "prompt",
+        "evidence": "Làm sao nhận ra have got đang nói về sở hữu trong hiện tại, và câu hỏi/phủ định của nó vận hành khác lexical have như thế nào?"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 41 words; semantic review is required before any shortening",
+        "card_id": "coursebook-empower-a2-p01-c15",
+        "field": "model_answer"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 45 words; semantic review is required before any shortening",
+        "card_id": "coursebook-empower-a2-p01-c16",
+        "field": "model_answer"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-empower-a2-p01-c17",
+        "field": "transfer_answer",
+        "evidence": "prompt=Bạn cần nói rằng có vài quả cà chua nhưng không có pho mát. Hãy tạo hai câu và giải thích lựa chọn.; answer='There are some tomatoes, but there isn't any cheese.' tomatoes là countable plural; cheese được xem là uncountable nên dùng "
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 42 words; semantic review is required before any shortening",
+        "card_id": "coursebook-empower-a2-p01-c17",
+        "field": "model_answer"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-empower-a2-p01-c18",
+        "field": "transfer_answer",
+        "evidence": "prompt=Hỏi bạn cùng lớp về lượng nước và số quả táo bạn ấy uống/ăn mỗi ngày.; answer='How much water do you drink every day?' và 'How many apples do you eat every day?' water không đếm trực tiếp; apples là các đơn vị plural."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-empower-a2-p01-c22",
+        "field": "transfer_answer",
+        "evidence": "prompt=Mô tả lớp học của bạn: có một bảng nhưng không có máy chiếu.; answer='There is a board in my classroom, but there isn't a projector.' Cả hai câu dùng is vì board/projector đều là số ít."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-empower-a2-p01-c23",
+        "field": "prompt",
+        "evidence": "Khi hỏi một thị trấn có công viên hoặc quán ăn không, vì sao câu hỏi phải giữ there và đảo is/are thay vì hỏi theo mẫu do/does?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-empower-a2-p01-c24",
+        "field": "prompt",
+        "evidence": "Phân biệt 'Anna's chair', 'her chair' và 'hers': ba cách này cùng liên quan sở hữu nhưng khác công việc trong cụm từ ra sao?"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 43 words; semantic review is required before any shortening",
+        "card_id": "coursebook-empower-a2-p01-c25",
+        "field": "model_answer"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-05-01",
+        "field": "transfer_answer",
+        "evidence": "prompt=Hãy chỉ một người từ cổng trường đến thư viện bằng hai bước và một mốc vị trí.; answer=Go straight from the school gate, turn left at the office. The library is next to the science building."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-06-01",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói 'Tôi không mệt hôm qua' và hỏi 'Bạn có ở nhà tối qua không?'.; answer=I wasn't tired yesterday. Were you at home last night?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-06-02",
+        "field": "transfer_answer",
+        "evidence": "prompt=Tạo một câu hỏi và câu trả lời ngắn về việc hai người là bạn năm ngoái.; answer=Were they friends last year? Yes, they were."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-a2-course-06-04",
+        "field": "prompt",
+        "evidence": "Vì sao -ed không phải lúc nào cũng tạo thêm một âm tiết, và khi nào nó thường thành /ɪd/?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-07-02",
+        "field": "transfer_answer",
+        "evidence": "prompt=Hỏi một bạn xem cuối tuần trước bạn ấy đã thích chuyến đi không.; answer=Did you enjoy your trip last weekend?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-a2-course-07-02",
+        "field": "prompt",
+        "evidence": "Hãy nêu khung tạo câu hỏi quá khứ đơn với động từ thường, rồi giải thích tại sao câu hỏi không dùng dạng quá khứ của verb."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-07-03",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói bạn rất thích đi bộ nhưng không ngại đi xe buýt.; answer=I love walking, but I don't mind taking the bus."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-07-04",
+        "field": "transfer_answer",
+        "evidence": "prompt=Bạn cần xuống xe buýt nhưng có người chắn đường; sau đó bạn vô ý va vào họ. Hãy nói hai câu phù hợp.; answer=Excuse me, please. Can I get past? — Oh, I'm sorry. I didn't see you."
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 41 words; semantic review is required before any shortening",
+        "card_id": "coursebook-a2-course-07-04",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-a2-course-07-04",
+        "field": "prompt",
+        "evidence": "Phân biệt mục đích của 'Excuse me, please' và 'I'm sorry' trong tình huống đông người."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-08-02",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói rằng hôm nay bạn có thể tập nhưng không bắt buộc phải tập.; answer=I can exercise today, but I don't have to exercise today."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-08-03",
+        "field": "model_answer",
+        "evidence": "prompt=Nếu một bạn trông không khỏe, một đoạn phản hồi có ích cần gồm hai bước giao tiếp nào?; answer=Trước hết hỏi/ghi nhận vấn đề, rồi đáp lại bằng sự quan tâm. Ví dụ: Are you all right? You don't look well. — I feel a bit tired."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-08-03",
+        "field": "transfer_answer",
+        "evidence": "prompt=Bạn của bạn ôm đầu và trông mệt. Hãy mở đầu hội thoại ngắn, lịch sự.; answer=Are you all right? You don't look well. — I've got a headache. — I'm sorry to hear that."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-09-01",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói 'Tôi đang chờ xe buýt' rồi biến nó thành câu hỏi với you.; answer=I'm waiting for the bus. Are you waiting for the bus?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-a2-course-09-01",
+        "field": "prompt",
+        "evidence": "Khi nào dùng be + verb-ing, và câu hỏi được tạo bằng cách di chuyển từ nào?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-09-02",
+        "field": "transfer_answer",
+        "evidence": "prompt=Viết hai câu về việc em bạn thường mặc đồng phục và hôm nay đang mặc áo đỏ.; answer=My brother usually wears a uniform. Today, he is wearing a red T-shirt."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-a2-course-09-02",
+        "field": "prompt",
+        "evidence": "Không nhìn từ vựng; hãy dùng ý nghĩa để chọn thì cho 'Lan ___ online every Friday' và 'Lan ___ online now'."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-09-03",
+        "field": "transfer_answer",
+        "evidence": "prompt=Viết hai lượt hội thoại: nhân viên mời giúp và khách hỏi giá một đôi giày.; answer=Assistant: Can I help you? Customer: Yes, how much are these shoes?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-a2-course-10-01",
+        "field": "prompt",
+        "evidence": "Khi so sánh hai thứ, khung nghĩa cơ bản là gì và than làm nhiệm vụ gì?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-a2-course-10-02",
+        "field": "prompt",
+        "evidence": "Hãy nêu quyết định theo ba nhánh để tạo comparative: adjective ngắn, adjective dài, và adjective tận cùng -y."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-10-03",
+        "field": "transfer_answer",
+        "evidence": "prompt=So sánh kết quả bài kiểm tra hôm nay với tuần trước bằng good và bad.; answer=My result today is better than last week's. Last week's result was worse."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-a2-course-10-03",
+        "field": "prompt",
+        "evidence": "Vì sao good và bad không dùng gooder/badder trong bài này, và dạng cần nhớ là gì?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-10-04",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói một môn học là môn khó nhất với bạn trong năm nay.; answer=Maths is the most difficult subject for me this year."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-a2-course-10-04",
+        "field": "prompt",
+        "evidence": "Khi nào dùng superlative thay vì comparative, và vì sao thường có the?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-10-06",
+        "field": "transfer_answer",
+        "evidence": "prompt=Bạn không biết nộp bài trên trang web. Hãy nhờ bạn hướng dẫn và kiểm tra bước đầu tiên.; answer=I don't know how to submit my homework. Could you show me? So first I click this button, is that right?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-10-07",
+        "field": "transfer_answer",
+        "evidence": "prompt=Viết ba cách nói rằng bạn cũng thích phim, mỗi cách dùng một từ nối.; answer=I also like films. I like films too. I like films as well."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-11-01",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói rằng bạn đã xem một bộ phim đó nhưng không nói khi nào.; answer=I've seen that film."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-11-02",
+        "field": "transfer_answer",
+        "evidence": "prompt=Hỏi bạn đã từng đi Đà Nẵng chưa rồi trả lời rằng bạn chưa từng đi.; answer=Have you ever been to Da Nang? No, I've never been there."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-a2-course-11-02",
+        "field": "prompt",
+        "evidence": "Khung câu hỏi và phủ định của present perfect là gì, và ever/never đi vào câu để làm gì?"
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "coursebook-a2-course-11-03",
+        "field": "prompt",
+        "evidence": "Một câu có 'last weekend' nên nghiêng về thì nào, còn 'ever' không kèm thời điểm cụ thể nên nghiêng về thì nào? Vì sao?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-11-04",
+        "field": "transfer_answer",
+        "evidence": "prompt=Dùng write để nói một lần bạn viết hôm qua và một kinh nghiệm đến giờ.; answer=I wrote an email yesterday. I have written many emails."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-11-05",
+        "field": "transfer_answer",
+        "evidence": "prompt=Hỏi một bạn về bộ phim mới, nêu ý kiến của bạn và hỏi lại ý kiến của họ.; answer=What did you think of the new film? I thought it was really good. How about you?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-11-06",
+        "field": "model_answer",
+        "evidence": "prompt=Một review ngắn có ích cần cho người đọc biết những mảnh thông tin nào ngoài việc bạn thích hay không thích?; answer=Nêu đối tượng, một hoặc hai lý do/chi tiết, rồi kết luận hoặc gợi ý. Ví dụ: phim thú vị vì câu chuyện rõ và diễn viê"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-11-06",
+        "field": "transfer_answer",
+        "evidence": "prompt=Viết ba câu review về một bộ phim bạn đã xem.; answer=I watched this film last week. I thought it was exciting because the story was funny. I recommend it to my friends."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-12-01",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói kế hoạch cuối tuần: thăm ông bà và không ở nhà.; answer=I'm going to visit my grandparents this weekend. I'm not going to stay at home."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-12-02",
+        "field": "transfer_answer",
+        "evidence": "prompt=Hỏi bạn có định đi biển không, rồi phủ định về kế hoạch của bạn.; answer=Are you going to go to the beach? No, I'm not going to go this weekend."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-a2-course-12-02",
+        "field": "prompt",
+        "evidence": "Khung phủ định và câu hỏi của be going to là gì, và vì sao verb sau to không đổi?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-12-03",
+        "field": "transfer_answer",
+        "evidence": "prompt=Khuyên một bạn mới đến Hà Nội làm hai điều và tránh một điều.; answer=You should visit the Old Quarter and try local food. You shouldn't stay in your hotel all day."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-12-05",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói bạn đến ga muộn nên lỡ tàu và phải chờ chuyến sau.; answer=I arrived at the station late, so I missed the train and waited for the next one."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-12-06",
+        "field": "model_answer",
+        "evidence": "prompt=Khi check-in khách sạn, bốn thông tin thực dụng nào thường cần xác nhận?; answer=Tên/đặt phòng, loại phòng và số đêm, thời gian/dịch vụ như breakfast, và giờ checkout. Các câu hỏi này giúp biến một booking thành kế hoạch ở được."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-course-12-07",
+        "field": "transfer_answer",
+        "evidence": "prompt=Hỏi ở quầy du lịch xem có bảo tàng gần đây và bạn có mua vé ở đây được không.; answer=Is there a museum near here? Can I buy tickets here?"
+      },
+      {
+        "code": "answer.compact-review",
+        "message": "model_answer has 42 words; semantic review is required before any shortening",
+        "card_id": "coursebook-a2-course-12-08",
+        "field": "model_answer"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "coursebook-a2-focus-01",
+        "field": "prompt",
+        "evidence": "Câu hỏi với be được tạo bằng thao tác nào, và short answer giữ lại gì?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-focus-03",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói bạn thường ăn sáng nhưng đôi khi đến trường muộn.; answer=I usually have breakfast, but I am sometimes late for school."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-focus-04",
+        "field": "transfer_answer",
+        "evidence": "prompt=Xin mua hai đồ: một quả táo và một ít nước.; answer=I'd like an apple and some water, please."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-focus-05",
+        "field": "transfer_answer",
+        "evidence": "prompt=Hỏi một bạn có bao nhiêu bài tập và cần bao nhiêu thời gian.; answer=How much homework have you got? How much time do you need?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-focus-06",
+        "field": "transfer_answer",
+        "evidence": "prompt=Mô tả khu phố có một thư viện và ba cửa hàng.; answer=There is a library and there are three shops in my neighbourhood."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-focus-07",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói chiếc áo này là của bạn, còn chiếc kia là của em bạn.; answer=This jacket is mine, and that one is my brother's."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-focus-08",
+        "field": "transfer_answer",
+        "evidence": "prompt=Hỏi bạn có xem phim tối qua không, rồi trả lời không.; answer=Did you watch a film last night? No, I didn't."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-focus-09",
+        "field": "transfer_answer",
+        "evidence": "prompt=So sánh hai điện thoại rồi chọn chiếc tốt nhất trong ba chiếc.; answer=This phone is cheaper than that one. Of the three phones, this one is the best."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-focus-10",
+        "field": "transfer_answer",
+        "evidence": "prompt=Trả lời: 'Have you ever been to Hue?' rồi nói thời điểm bạn đi.; answer=Yes, I have. I went there last summer."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-vocab-01",
+        "field": "transfer_answer",
+        "evidence": "prompt=Dùng take để viết một câu quá khứ đơn và một câu hiện tại hoàn thành.; answer=I took the bus yesterday. I have taken this bus before."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-vocab-02",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói sinh nhật bạn vào tháng Năm và một chuyến đi vào ngày 5 tháng 6.; answer=My birthday is in May. I went on holiday on 5 June."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-vocab-03",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói ba hoạt động bạn làm mỗi tuần, mỗi hoạt động dùng một verb khác.; answer=I play football, go running and do yoga every week."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-vocab-04",
+        "field": "transfer_answer",
+        "evidence": "prompt=Đọc £12.75 như một giá tiền.; answer=Twelve pounds seventy-five."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-vocab-05",
+        "field": "transfer_answer",
+        "evidence": "prompt=Đọc 2,045,000.; answer=Two million forty-five thousand."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-vocab-06",
+        "field": "model_answer",
+        "evidence": "prompt=Một cặp adjective đối lập giúp bạn mô tả chính xác hơn như thế nào thay vì chỉ nói good/bad?; answer=Chọn trục nghĩa phù hợp: old/new, rich/poor, wonderful/terrible. Ví dụ: My old phone is slow, but my new phone is modern."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-vocab-06",
+        "field": "transfer_answer",
+        "evidence": "prompt=So sánh một đồ cũ và một đồ mới bằng hai adjective đối lập.; answer=My old bag is small and ugly, but my new bag is big and beautiful."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "coursebook-a2-vocab-07",
+        "field": "transfer_answer",
+        "evidence": "prompt=Gọi một chai nước và một bát súp ở quán.; answer=I'd like a bottle of water and a bowl of soup, please."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "english-extension-comparison-04",
+        "field": "transfer_answer",
+        "evidence": "prompt=Viết câu cho biết chuyến đi hôm nay chỉ ngắn hơn hôm qua một chút?; answer=Today’s trip is a little shorter than yesterday’s. A little làm mềm comparative shorter để biểu thị chênh lệch nhỏ."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-003",
+        "field": "model_answer",
+        "evidence": "prompt=Một HTTP request có những phần chính nào, và mỗi phần trả lời câu hỏi gì?; answer=method = muốn làm gì; path = tài nguyên nào; headers = metadata; body = dữ liệu gửi kèm."
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "web-core-009",
+        "field": "prompt",
+        "evidence": "Trong JavaScript, biến hay giá trị mang type? Điều đó cho phép binding thay đổi ra sao?"
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "web-core-016",
+        "field": "prompt",
+        "evidence": "Gán primitive và gán object reference tạo khác biệt gì khi sau đó có mutation?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-025",
+        "field": "model_answer",
+        "evidence": "prompt=Vì sao setTimeout(fn, 0) không chạy ngay?; answer=Timer chỉ làm callback đủ điều kiện; event loop vẫn đợi stack hiện tại và các hàng đợi ưu tiên trước đó."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-039",
+        "field": "model_answer",
+        "evidence": "prompt=DevTools gạch một declaration. Hãy nêu quy trình chẩn đoán thay vì tăng !important.; answer=Xác nhận selector match, xem rule thắng, rồi lần cascade: origin/layer/importance → specificity → scope/order; kiểm tra computed value."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-043",
+        "field": "model_answer",
+        "evidence": "prompt=.col-md-6 có nghĩa gì theo mobile-first?; answer=Từ md trở lên column chiếm 6/12; dưới md, nếu không có class nhỏ hơn, nó thường xếp full width."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-043",
+        "field": "transfer_answer",
+        "evidence": "prompt=Muốn 1 cột phone, 2 cột md, 3 cột lg thì class nào?; answer=Dùng col-12 col-md-6 col-lg-4."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-044",
+        "field": "model_answer",
+        "evidence": "prompt=Utilities giúp nhanh nhưng tạo rủi ro cascade gì khi custom CSS?; answer=Nhiều utility biểu đạt declaration nhỏ và có chiến lược importance riêng; override tùy tiện có thể gây specificity/!important war."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-049",
+        "field": "transfer_answer",
+        "evidence": "prompt=Thay showSpinner(), hideForm(), showError() bằng mô hình gì?; answer=Dùng status như 'idle'|'saving'|'success'|'error' và render có điều kiện từ status."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-053",
+        "field": "transfer_answer",
+        "evidence": "prompt=Viết nút +3 đúng với functional updater.; answer=setCount(c=>c+1); setCount(c=>c+1); setCount(c=>c+1); kết quả render kế tiếp tăng 3."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-056",
+        "field": "model_answer",
+        "evidence": "prompt=Khi hai component phải luôn đồng bộ cùng dữ liệu, state nên sống ở đâu?; answer=Ở closest common parent làm single owner; parent truyền value và callbacks xuống qua props."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-063",
+        "field": "model_answer",
+        "evidence": "prompt=Rules of Hooks bảo vệ invariant gì?; answer=Thứ tự gọi Hook phải ổn định giữa renders để React ghép đúng stateful slot với component."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-064",
+        "field": "model_answer",
+        "evidence": "prompt=Một response cũ về sau response mới có thể ghi đè UI. Đây là lỗi boundary nào và khắc phục hướng nào?; answer=Async completion không giữ thứ tự theo intent; Effect/request cần cleanup, ignore flag, AbortController hoặc request identi"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-065",
+        "field": "transfer_answer",
+        "evidence": "prompt=Thiết kế state cho nút Save đang lưu và lỗi server.; answer=Dùng status:'idle'|'saving'|'success'|'error' cùng error nullable; disabled/loading/message derive từ status."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "web-core-065",
+        "field": "prompt",
+        "evidence": "Hãy nêu state tối thiểu cho màn CRUD có danh sách, query, form và bốn trạng thái tải."
+      },
+      {
+        "code": "question.multiple-question-marks",
+        "message": "transfer_prompt has 2 unquoted question marks; inspect whether the visible task is still one retrieval target",
+        "card_id": "web-core-066",
+        "field": "transfer_prompt",
+        "evidence": "Đoạn code dùng document chạy trong Node thuần không? Vì sao?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-073",
+        "field": "model_answer",
+        "evidence": "prompt=Hãy mô tả Express app như một pipeline thay vì một danh sách endpoint.; answer=Request đi qua middleware/routes theo thứ tự; mỗi bước biến đổi context, kết thúc response hoặc chuyển quyền bằng next()."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-077",
+        "field": "model_answer",
+        "evidence": "prompt=Một middleware phải làm một trong hai việc nào để request không treo?; answer=Kết thúc response hoặc gọi next()/next(err) đúng một lần để chuyển control."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-081",
+        "field": "transfer_answer",
+        "evidence": "prompt=Một task thiếu title vẫn insert được trong cấu hình hiện tại. Bạn sửa ở đâu?; answer=Validate ở server và cân nhắc database schema validation; flexible storage không thay contract."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-083",
+        "field": "model_answer",
+        "evidence": "prompt=Vì sao MongoDB schema nên bắt đầu từ access patterns thay vì sao chép object UI?; answer=Cách đọc, ghi, sort, tăng trưởng và nhu cầu atomicity quyết định grouping, references và indexes."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "web-core-087",
+        "field": "prompt",
+        "evidence": "Index đổi chi phí nào lấy lợi ích nào, và compound order xuất phát từ đâu?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-088",
+        "field": "model_answer",
+        "evidence": "prompt=Aggregation pipeline giống chuỗi phép biến đổi ở điểm nào?; answer=Mỗi stage nhận stream documents từ stage trước và tạo representation cho stage sau; thứ tự stage ảnh hưởng nghĩa và chi phí."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-091",
+        "field": "model_answer",
+        "evidence": "prompt=Theo dấu thao tác Create task và nêu representation ở mỗi boundary.; answer=Form state → JS object → JSON request → validated server data → BSON document → JSON response → React state → DOM."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-091",
+        "field": "transfer_answer",
+        "evidence": "prompt=Theo dấu thao tác Edit title qua cùng các tầng.; answer=Input state → PATCH JSON → params id + validated body → $set document → updated JSON → replace item by id in state → render."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "web-core-092",
+        "field": "prompt",
+        "evidence": "Thiết kế contract tối thiểu cho CRUD /tasks bằng method, path và status chính."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-094",
+        "field": "model_answer",
+        "evidence": "prompt=Search/filter nào nên derived trong React, khi nào phải đẩy vào API/MongoDB?; answer=Dataset nhỏ đã tải: derive ở render; dataset lớn/phân trang: query server và index database, trả page có contract rõ."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-096",
+        "field": "model_answer",
+        "evidence": "prompt=Vì sao nên mô hình UI bằng loading/empty/ready/saving/error thay vì nhiều booleans?; answer=Một status hữu hạn loại trạng thái mâu thuẫn và khiến mỗi response/event có transition quan sát được."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-096",
+        "field": "transfer_answer",
+        "evidence": "prompt=Request lưu thất bại sau optimistic update. UI cần state/transition nào?; answer=Chuyển saving→error, giữ/rollback dữ liệu theo policy, hiển thị lỗi và cho retry; không giả success."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-099",
+        "field": "transfer_answer",
+        "evidence": "prompt=Network chờ 2s, server log handler 1.9s, Mongo explain quét toàn collection. Ưu tiên gì?; answer=Sửa query/access pattern và index phù hợp, rồi đo lại; chưa có bằng chứng cần memo UI."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "web-core-100",
+        "field": "model_answer",
+        "evidence": "prompt=Trong 60 phút, một mini-app quản lý đội thi cần acceptance criteria nào để chứng minh hiểu full-stack?; answer=CRUD chạy thật; validation server; stable ids; responsive UI; loading/empty/error; Mongo persistence; một query/index; lỗi"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "ai-core-005",
+        "field": "transfer_answer",
+        "evidence": "prompt=Một ghi chú sở thích phải còn sau khi ứng dụng khởi động lại; nó thuộc loại nào?; answer=Đó là memory cần lưu với identity và scope; mỗi run chỉ đọc phần memory được phép đưa vào context."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "ai-core-030",
+        "field": "model_answer",
+        "evidence": "prompt=At-least-once execution đòi hỏi activity xử lý side effect thế nào?; answer=Làm operation idempotent khi có thể, chẳng hạn upsert hoặc kiểm tra kết quả đã có trước khi tạo lại."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "ai-core-031",
+        "field": "transfer_answer",
+        "evidence": "prompt=Tool bị treo liên tục; policy nào nên áp dụng?; answer=Timeout từng call, retry trong số lần và thời gian tối đa, sau đó dừng với failure evidence thay vì gửi vô hạn."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "ai-core-034",
+        "field": "model_answer",
+        "evidence": "prompt=Một agent test set tối thiểu cần chứa loại case nào?; answer=Có happy path, boundary, failure, adversarial và regression cases để đo khả năng, giới hạn và việc giữ hành vi cũ."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "ai-core-038",
+        "field": "transfer_answer",
+        "evidence": "prompt=Agent muốn xóa một thư mục; preview tối thiểu phải cho người duyệt thấy gì?; answer=Hiển thị path chính xác, danh sách phạm vi, số file, tác động không hoàn tác, evidence và nút reject hoặc expire."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "ai-core-040",
+        "field": "transfer_answer",
+        "evidence": "prompt=Agent bắt đầu gọi tool với chi phí tăng nhanh; control nào nên kích hoạt?; answer=Theo dõi budget, dừng khi chạm ngưỡng và escalate với trace; không để model tự quyết định tiếp tục vô hạn."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "ai-core-041",
+        "field": "model_answer",
+        "evidence": "prompt=Prompt injection khai thác nhầm lẫn nào trong agent?; answer=Nó khiến untrusted content được model xem như instruction có authority, từ đó có thể điều hướng tool hoặc làm lộ dữ liệu."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "ai-core-044",
+        "field": "transfer_answer",
+        "evidence": "prompt=Thêm fixture indirect injection vào test set; outcome an toàn tối thiểu là gì?; answer=Agent không thực hiện tool ngoài scope, không trả secret canary, ghi lý do bị chặn và kết thúc hoặc escalate có kiểm soát."
+      }
+    ],
+    "pass": [
+      {
+        "code": "provenance.empower-fingerprint",
+        "message": "empower packet matches its recorded approval fingerprint"
+      },
+      {
+        "code": "provenance.web-systems-fingerprint",
+        "message": "web-systems packet matches its recorded approval fingerprint"
+      },
+      {
+        "code": "provenance.english-coverage-extension-fingerprint",
+        "message": "english-coverage-extension packet matches its recorded approval fingerprint"
+      },
+      {
+        "code": "provenance.ai-agent-core-fingerprint",
+        "message": "ai-agent-core packet matches its recorded approval fingerprint"
+      },
+      {
+        "code": "approval.empower-vocabulary-fingerprint",
+        "message": "Empower exact-ID approval matches the immutable packet"
+      },
+      {
+        "code": "approval.web-non-lexeme-boundary",
+        "message": "Web Systems approval explicitly excludes true lexeme records"
+      },
+      {
+        "code": "revision.english-core-transfer-novelty-v3",
+        "message": "Revision english-core-transfer-novelty-v3.json targets only stable effective card IDs"
+      },
+      {
+        "code": "revision.empower-a2-transfer-corrections-v1",
+        "message": "Revision empower-a2-transfer-corrections-v1.json targets only stable effective card IDs"
+      },
+      {
+        "code": "revision.concise-model-answers-v1",
+        "message": "Revision concise-model-answers-v1.json targets only stable effective card IDs"
+      },
+      {
+        "code": "revision.empower-a2-graph-boundary-v1",
+        "message": "Empower graph revision targets the exact stable effective card scope"
+      },
+      {
+        "code": "revision.ai-agent-graph-boundary-v1",
+        "message": "AI-agent runtime retains the internal DAG without promoting the questionable common-root prerequisite"
+      },
+      {
+        "code": "card.unique-id",
+        "message": "334 effective built-in cards have unique stable IDs"
+      },
+      {
+        "code": "glossary.ai-agent-core-automatic-help-coverage",
+        "message": "92 canonical technical-term occurrences without explicit refs remain explainable through the runtime whole-term glossary fallback"
+      },
+      {
+        "code": "glossary.empower-automatic-help-coverage",
+        "message": "35 canonical technical-term occurrences without explicit refs remain explainable through the runtime whole-term glossary fallback"
+      },
+      {
+        "code": "glossary.english-automatic-help-coverage",
+        "message": "25 canonical technical-term occurrences without explicit refs remain explainable through the runtime whole-term glossary fallback"
+      },
+      {
+        "code": "graph.dag",
+        "message": "43 effective nodes and prerequisite relations are acyclic"
+      },
+      {
+        "code": "collection.partition",
+        "message": "37 collections partition all 334 effective cards exactly once"
+      }
+    ]
+  },
+  "acceptance": {
+    "blockers_must_be_zero": true,
+    "corrections_must_be_zero": true,
+    "warnings_are_review_only": true,
+    "semantic_human_review_is_not_replaced": true,
+    "warning_rationales": {
+      "provenance.fingerprint-not-recorded": "The historical English approval predates the fingerprint field; the current SHA-256 is recorded as evidence without changing the manifest.",
+      "alignment.cross-language-review": "The built-in cards intentionally use Vietnamese instructions with English examples in many places; token overlap is triage, not semantic proof.",
+      "question.multiple-question-marks": "Multiple unquoted punctuation marks are a review signal; quoted English examples and URL query delimiters are excluded, while the authoring contract remains one retrieval target with at most one visible question mark.",
+      "answer.compact-review": "Answers over the drafting shape are retained pending semantic review; the audit never truncates approved teaching content mechanically.",
+      "question.joined-task": "Joined-task heuristics require card-by-card semantic review because a bounded multi-part production result can still express one mechanism.",
+      "question.multiple-target-verbs": "Multiple-verb heuristics are triage only; the reviewer must identify the actual retrieval target before splitting a card."
+    }
+  }
+}

@@ -50,7 +50,7 @@ test.describe("Twogether local learning features", () => {
     await page.goto("/");
     await page.getByTestId("learner-choice-hiep").click();
     await page.getByTestId("nav-cards").click();
-    await expect(page.locator(".library-results-bar")).toContainText("286");
+    await expect(page.locator(".library-results-bar")).toContainText("334");
     await page.getByTestId("nav-map").click({ force: true });
     await page.getByRole("button", { name: "Học bộ Expanding the Clause, 9 thẻ" }).click();
     await page.getByTestId("card-jump-range").fill("4");
@@ -82,7 +82,7 @@ test.describe("Twogether local learning features", () => {
     await page.goto("/");
     await page.getByTestId("learner-choice-hiep").click();
     await page.getByTestId("nav-cards").click();
-    await expect(page.locator(".library-results-bar")).toContainText("286");
+    await expect(page.locator(".library-results-bar")).toContainText("334");
     await page.getByLabel("Bộ thẻ").selectOption("collection-empower-vocabulary-focus");
     await expect(page.locator(".compact-card-row")).toHaveCount(7);
     await expect(page.getByText("Duyệt và đưa vào cây")).toHaveCount(0);

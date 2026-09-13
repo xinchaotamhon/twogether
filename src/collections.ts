@@ -7,6 +7,7 @@ import {
 } from "./empowerCurriculum";
 import { WEB_SYSTEMS_COLLECTIONS } from "./webSystemsCurriculum";
 import { ENGLISH_COVERAGE_EXTENSION_COLLECTIONS } from "./englishCoverageExtension";
+import { AI_AGENT_CORE_COLLECTIONS } from "./aiAgentCurriculum";
 
 /** Built-in collections are content-versioned; learner-created collections live in localWorkspace. */
 export const COLLECTION_FIXTURES: readonly CardCollection[] = [
@@ -15,6 +16,7 @@ export const COLLECTION_FIXTURES: readonly CardCollection[] = [
   EMPOWER_VOCABULARY_COLLECTION,
   ...ENGLISH_COVERAGE_EXTENSION_COLLECTIONS,
   ...WEB_SYSTEMS_COLLECTIONS,
+  ...AI_AGENT_CORE_COLLECTIONS,
 ];
 
 export function cardsInCollection(cards: readonly Card[], collection: CardCollection): Card[] {

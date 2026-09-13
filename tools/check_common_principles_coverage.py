@@ -10,12 +10,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = ROOT / "50-Evidence/common-principles-coverage-2026-09-13.json"
+AI_RUNTIME_DELTA = ROOT / "50-Evidence/common-principles-coverage-ai-agent-runtime-delta-2026-09-13.json"
 FRAMEWORK = ROOT / "src/knowledgeFramework.ts"
 ADAPTER = ROOT / "src/dataAdapter.ts"
 
 
 def main() -> int:
     data = json.loads(MATRIX.read_text(encoding="utf-8"))
+    delta = json.loads(AI_RUNTIME_DELTA.read_text(encoding="utf-8"))
     errors: list[str] = []
     expected_lenses = {
         "representation",
@@ -107,8 +109,6 @@ def main() -> int:
     ):
         errors.append("English matrix must record the runtime constraints applies_to edge")
     ai = next((item for item in domains if item.get("id") == "ai-agent"), {})
-    if "AI_AGENT" in adapter_text or "AI_AGENT_CARDS" in adapter_text:
-        errors.append("AI-agent content appears to have entered the runtime adapter during the audit checkpoint")
     review_edge = ai.get("review_graph_attachment", {}).get("edge", {})
     if review_edge.get("type") != "prerequisite" or not ai.get("review_graph_attachment", {}).get("requires_additive_graph_boundary_decision_before_runtime"):
         errors.append("AI review-only prerequisite boundary is not explicitly protected")
@@ -124,6 +124,42 @@ def main() -> int:
     ):
         if boundary.get(key) is not False:
             errors.append(f"publication boundary {key} must remain false in this audit checkpoint")
+    if delta.get("schema_version") != 1 or delta.get("delta_id") != "common-principles-coverage-ai-agent-runtime-delta-2026-09-13" or delta.get("status") != "runtime_reconciled_additive_delta":
+        errors.append("AI runtime reconciliation delta has an invalid identity or status")
+    if delta.get("base_matrix") != "50-Evidence/common-principles-coverage-2026-09-13.json":
+        errors.append("AI runtime reconciliation delta must point to the historical root-first matrix")
+    if delta.get("base_matrix_sha256", "").casefold() != hashlib.sha256(MATRIX.read_bytes()).hexdigest():
+        errors.append("AI runtime reconciliation delta base matrix fingerprint does not match the historical matrix")
+    runtime = delta.get("runtime_snapshot", {})
+    if runtime != {
+        "verified_at": "2026-09-13",
+        "card_count": 334,
+        "node_count": 43,
+        "edge_count": 54,
+        "collection_count": 37,
+        "source_report": "50-Evidence/effective-card-quality-report-2026-09-13.json",
+    }:
+        errors.append("AI runtime reconciliation delta counts/source report are not the verified effective snapshot")
+    ai_update = delta.get("ai_agent_runtime_update", {})
+    if ai_update.get("runtime_inclusion") is not True or ai_update.get("runtime_source") != "src/dataAdapter.ts":
+        errors.append("AI runtime reconciliation delta does not record the current runtime inclusion")
+    visual_anchor = ai_update.get("visual_anchor", {})
+    if visual_anchor != {"from": "twogether-common-transformation", "to": "twogether-domain-ai-agent", "type": "part_of"}:
+        errors.append("AI runtime reconciliation delta has the wrong visual anchor")
+    membership = ai_update.get("domain_membership", {})
+    if membership != {"from": "twogether-domain-ai-agent", "to": "ai-language-vs-program", "type": "part_of"}:
+        errors.append("AI runtime reconciliation delta has the wrong AI domain membership")
+    secondary = ai_update.get("secondary_lens_relations", [])
+    if len(secondary) != 5 or any(edge.get("type") != "applies_to" for edge in secondary):
+        errors.append("AI runtime reconciliation delta must preserve five non-learning secondary lens relations")
+    if ai_update.get("learning_boundary", "").find("not promoted") < 0:
+        errors.append("AI runtime reconciliation delta must preserve the non-promotion learning boundary")
+    publication = delta.get("publication_boundary", {})
+    for key in ("true_lexemes_published", "ordinary_phrases_published", "vendor_resources_adopted", "runtime_dependencies_added", "learner_data_touched", "ui_changed", "cloud_or_deploy_changed", "raw_source_packets_mutated", "old_approval_manifests_mutated"):
+        if publication.get(key) is not False:
+            errors.append(f"AI runtime reconciliation boundary {key} must remain false")
+    if "AI_AGENT_CORE_CARDS" not in adapter_text or "AI_AGENT_CORE_NODES" not in adapter_text or "AI_AGENT_CORE_EDGES" not in adapter_text:
+        errors.append("current adapter must include the additive AI Agent Core runtime projection")
     if errors:
         print(f"[FAIL] common principles coverage: {len(errors)} error(s)")
         for error in errors:

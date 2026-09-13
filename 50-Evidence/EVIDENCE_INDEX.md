@@ -112,6 +112,42 @@ Raw logs and future screenshots belong under dated evidence subfolders; do not r
   26 enabled gates. No runtime card, lexeme, learner data, UI, cloud setting,
   deployment, raw packet or approval manifest changed in this checkpoint.
 
+## AI Agent Core additive runtime checkpoint — 2026-09-13
+
+- The historical five-source research/adoption boundary remains intact:
+  Microsoft, Anthropic, OpenAI, Model Context Protocol and OWASP are still
+  candidate-only runtime resources. The new runtime content is a separate
+  project-owned packet, not a vendor SDK or resource adoption.
+- `content/drafts/ai-agent-core-v1-2026-09-13.json` adds exactly 48 stable,
+  source-linked non-lexeme mechanism cards across 12 existing AI nodes and six
+  collections. `content/revisions/ai-agent-core-glossary-v1-2026-09-13.json`
+  adds 43 technical comprehension supports; it is not an English lexeme
+  approval.
+- `50-Evidence/ai-agent-claim-evidence-v1-2026-09-13.json` records official
+  claim-level anchors and caveats for Microsoft, Anthropic, OpenAI, MCP and
+  OWASP. `content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json`
+  preserves the internal prerequisite DAG and removes only the historical
+  questionable common-root prerequisite.
+- `60-Decisions/ADR-0027-ai-agent-core-publication-2026-09-13.md` records the
+  exact owner scope, standing-policy boundary, cost/privacy assumptions,
+  alternatives, gate and rollback. The runtime reconciliation is kept as the
+  additive `50-Evidence/common-principles-coverage-ai-agent-runtime-delta-2026-09-13.json`,
+  so the earlier root-first matrix remains a truthful historical snapshot.
+- `docs/CONTENT_QUALITY_PLAYBOOK.md` is the durable cross-domain authoring
+  method routed from `START_HERE.md`; `foundation.authoring-memory-contract`
+  passes with focused receipt `20260913T085919Z-379a569a` together with the AI,
+  common-root and effective-card contracts. The production build and browser
+  contract pass in focused browser receipt `20260913T090727Z-30bf7577`.
+  Final cumulative smoke receipt `20260913T090919Z-738c30d1` passes all 27
+  enabled smoke gates, including the browser contract. The
+  independent Vitest run passes 64/64 tests and the TypeScript/Vite production
+  build passes; the Windows npm-shim workaround is recorded in
+  `40-State/KNOWN_FAILURES.md`. The
+  effective audit reports 334 cards, 43 nodes, 54 edges and 37 collections,
+  with 0 blockers and 0 corrections; heuristic warnings retain their
+  review-only rationale. No ordinary English lexeme, vendor resource,
+  dependency, learner data, UI, cloud setting or deployment changed.
+
 ## P0 implementation evidence — 2026-08-18
 
 - `50-Evidence/p0-implementation-2026-08-18.md` records the local P0 artifact, focused test/build/audit results, preview HTTP checks, and known limits.

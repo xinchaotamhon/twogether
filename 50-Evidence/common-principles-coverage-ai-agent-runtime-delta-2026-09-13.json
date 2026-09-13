@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "delta_id": "common-principles-coverage-ai-agent-runtime-delta-2026-09-13",
+  "created_at": "2026-09-13",
+  "status": "runtime_reconciled_additive_delta",
+  "purpose": "Reconcile the completed root-first audit with the later additive AI Agent Core runtime checkpoint without rewriting the historical audit snapshot.",
+  "base_matrix": "50-Evidence/common-principles-coverage-2026-09-13.json",
+  "base_matrix_sha256": "FD9EC24A92DBBF893BA595C068291857EAECB34576FC811E1353A643E831BAFA",
+  "runtime_snapshot": {
+    "verified_at": "2026-09-13",
+    "card_count": 334,
+    "node_count": 43,
+    "edge_count": 54,
+    "collection_count": 37,
+    "source_report": "50-Evidence/effective-card-quality-report-2026-09-13.json"
+  },
+  "common_root": {
+    "node_id": "twogether-common-system",
+    "principle": "Hiểu để dự đoán và hành động",
+    "interpretation": "The shared root names reusable system lenses; it is not a claim that English, Web Systems and AI Agent have one material cause or one irreversible prerequisite chain."
+  },
+  "ai_agent_runtime_update": {
+    "domain_id": "twogether-domain-ai-agent",
+    "content_root": "ai-language-vs-program",
+    "runtime_inclusion": true,
+    "runtime_source": "src/dataAdapter.ts",
+    "visual_anchor": {
+      "from": "twogether-common-transformation",
+      "to": "twogether-domain-ai-agent",
+      "type": "part_of"
+    },
+    "domain_membership": {
+      "from": "twogether-domain-ai-agent",
+      "to": "ai-language-vs-program",
+      "type": "part_of"
+    },
+    "secondary_lens_relations": [
+      {"from": "twogether-common-representation", "to": "twogether-domain-ai-agent", "type": "applies_to"},
+      {"from": "twogether-common-state", "to": "twogether-domain-ai-agent", "type": "applies_to"},
+      {"from": "twogether-common-boundary", "to": "twogether-domain-ai-agent", "type": "applies_to"},
+      {"from": "twogether-common-constraints", "to": "twogether-domain-ai-agent", "type": "applies_to"},
+      {"from": "twogether-common-feedback", "to": "twogether-domain-ai-agent", "type": "applies_to"}
+    ],
+    "learning_boundary": "Only the internal twelve-node prerequisite DAG is a learning dependency. The common-root prerequisite from the historical review graph is not promoted; visual placement and cross-lens relations are typed separately."
+  },
+  "publication_boundary": {
+    "runtime_cards_changed_in_this_delta": true,
+    "ai_cards_added": 48,
+    "true_lexemes_published": false,
+    "ordinary_phrases_published": false,
+    "vendor_resources_adopted": false,
+    "runtime_dependencies_added": false,
+    "learner_data_touched": false,
+    "ui_changed": false,
+    "cloud_or_deploy_changed": false,
+    "raw_source_packets_mutated": false,
+    "old_approval_manifests_mutated": false
+  },
+  "evidence": {
+    "focused_gate": "content.ai-agent-core-publication-contract",
+    "quality_gate": "content.effective-card-quality-contract",
+    "packet": "content/drafts/ai-agent-core-v1-2026-09-13.json",
+    "approval": "content/reviews/ai-agent-core-v1-standing-approval-2026-09-13.json",
+    "graph_boundary": "content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json",
+    "claim_evidence": "50-Evidence/ai-agent-claim-evidence-v1-2026-09-13.json"
+  },
+  "review_boundary": {
+    "historical_root_audit_preserved": true,
+    "source_urls_are_evidence_not_runtime_adoptions": true,
+    "standing_policy_owner": "hiep",
+    "remaining_claim": "AI Agent Core is a bounded mechanism backbone, not proof of agent-building skill, safety, fluency or mastery."
+  },
+  "rollback": "Remove only the additive AI runtime module, spread and version pointer plus this delta; preserve the historical base matrix, packet, approval record and learner state."
+}

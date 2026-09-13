@@ -87,6 +87,13 @@ const DOMAIN_DEFINITIONS = [
     anchorId: "twogether-common-transformation",
     matches: (nodeId: string) => nodeId.startsWith("core-react-"),
   },
+  {
+    id: "twogether-domain-ai-agent",
+    title: "AI Agent",
+    purpose: "Dùng các lăng kính hệ thống để hiểu model, tool, state, boundary, evidence và mức tự chủ có giới hạn.",
+    anchorId: "twogether-common-transformation",
+    matches: (nodeId: string) => nodeId.startsWith("ai-"),
+  },
 ] as const;
 
 function edgeKey(edge: ConceptEdge): string {
@@ -154,6 +161,11 @@ export function buildKnowledgeFramework(
     addEdge({ from: "twogether-common-boundary", to: "web-system-root", type: "part_of" });
     ["twogether-common-representation", "twogether-common-transformation", "twogether-common-state", "twogether-common-constraints", "twogether-common-feedback"]
       .forEach((from) => addEdge({ from, to: "web-system-root", type: "applies_to" }));
+  }
+
+  if (nodeIds.has("twogether-domain-ai-agent")) {
+    ["twogether-common-representation", "twogether-common-state", "twogether-common-boundary", "twogether-common-constraints", "twogether-common-feedback"]
+      .forEach((from) => addEdge({ from, to: "twogether-domain-ai-agent", type: "applies_to" }));
   }
 
   return { nodes: projectedNodes, edges: projectedEdges };

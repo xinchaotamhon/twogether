@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Validate the review-only AI-agent research and curriculum checkpoint.
+"""Validate the historical review-only AI-agent research checkpoint.
 
 This gate protects the official-source boundary, candidate-only resource
-adoption state, review-stage DAG placement and plan-only lab boundary.  It
-must not be interpreted as evidence that an agent lab or runtime card exists.
+adoption state, review-stage DAG placement and plan-only lab boundary. It does
+not assert that a separate, newer approved AI-agent card packet is absent from
+runtime; that packet has its own publication-contract gate.
 """
 
 from __future__ import annotations
@@ -373,7 +374,8 @@ def main() -> int:
         return 1
 
     prerequisite_count = sum(edge.get("type") == "prerequisite" for edge in edges)
-    print(f"[PASS] AI-agent Stage 6 research: {len(source_records)} official sources, {len(nodes)} review nodes, {len(edges)} edges ({prerequisite_count} prerequisites), {len(collections)} collections, {len(lab_records)} plan-only labs; 0 new adoptions; runtime publication unchanged")
+    print(f"[PASS] AI-agent Stage 6 research: {len(source_records)} official sources, {len(nodes)} review nodes, {len(edges)} edges ({prerequisite_count} prerequisites), {len(collections)} collections, {len(lab_records)} plan-only labs; 0 new adoptions; historical research artifacts remain unchanged")
+    print("[INFO] Separate AI-agent runtime cards are checked by content.ai-agent-core-publication-contract")
     print(f"[INFO] Candidate-only adoption boundary: {len(decisions)} resources remain pending item-level owner review")
     return 0
 

@@ -2,6 +2,7 @@ import empowerGlossary from "../content/revisions/empower-a2-glossary-v1.json";
 import coreTerminology from "../content/revisions/english-core-terminology-v1.json";
 import webSystemsGlossary from "../content/revisions/web-systems-glossary-v1.json";
 import coverageExtensionGlossary from "../content/revisions/english-coverage-extension-glossary-v1.json";
+import aiAgentGlossary from "../content/revisions/ai-agent-core-glossary-v1-2026-09-13.json";
 
 export interface GlossaryTerm {
   id: string;
@@ -88,7 +89,17 @@ const coverageExtensionTerms: GlossaryTerm[] = coverageExtensionGlossary.terms.m
   sourceRefs: [coverageExtensionGlossary.revision_id, ...coverageExtensionGlossary.source_refs, ...(term.source_refs ?? [])],
   status: "draft",
 }));
-export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [...CORE_GLOSSARY_TERMS, ...coursebookTerms, ...supplementalCoreTerms, ...webTerms, ...coverageExtensionTerms];
+const aiAgentTerms: GlossaryTerm[] = aiAgentGlossary.terms.map((term) => ({
+  id: term.id,
+  label: term.label,
+  meaningVi: term.meaning_vi,
+  explanation: term.explanation,
+  example: term.example,
+  whyItMatters: term.why_it_matters,
+  sourceRefs: [aiAgentGlossary.revision_id, ...(aiAgentGlossary.source_registry ? [aiAgentGlossary.source_registry] : []), ...(term.source_refs ?? [])],
+  status: "draft",
+}));
+export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [...CORE_GLOSSARY_TERMS, ...coursebookTerms, ...supplementalCoreTerms, ...webTerms, ...coverageExtensionTerms, ...aiAgentTerms];
 
 // Detect grammar labels across old cards, but do not underline every everyday word.
 // Common vocabulary remains clickable wherever that card explicitly declares it.

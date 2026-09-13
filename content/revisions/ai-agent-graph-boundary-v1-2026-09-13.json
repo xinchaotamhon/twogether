@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "revision_id": "ai-agent-graph-boundary-v1-2026-09-13",
+  "status": "approved_for_runtime_graph_boundary",
+  "created_by": "hiep",
+  "base_graph_path": "content/reviews/ai-agent-curriculum-graph-v1-2026-09-11.json",
+  "base_graph_sha256": "393b0eef18f8082cec967ed2f13c2da82365e5255db7e28bc6e440ff9ad2eb26",
+  "decision": "Retain the twelve AI mechanism nodes and their internal learning DAG, but do not promote the review graph's questionable common-root prerequisite. The runtime uses a typed visual part_of anchor plus non-learning applies_to relations.",
+  "publication_boundary": {
+    "old_review_graph_mutated": false,
+    "common_root_prerequisite_promoted": false,
+    "runtime_dependencies_added": false,
+    "learner_data_touched": false,
+    "ui_changed": false,
+    "cloud_or_deploy_changed": false,
+    "vendor_resource_adopted": false,
+    "true_lexemes_published": false
+  },
+  "node_policy": {
+    "source_node_ids": [
+      "ai-language-vs-program",
+      "ai-instructions-context-state",
+      "ai-tools-schemas-loop",
+      "ai-workflow-vs-agent",
+      "ai-planning-delegation",
+      "ai-retrieval-grounding",
+      "ai-permissions-sandbox",
+      "ai-reliability-recovery",
+      "ai-evaluation-evidence",
+      "ai-human-oversight",
+      "ai-adversarial-containment",
+      "ai-mcp-boundary"
+    ],
+    "runtime_status": "published_project_owned_source_linked_non_lexeme",
+    "vendor_api_leaves": "not included; the five official sources remain candidate-only runtime resources"
+  },
+  "edge_policy": {
+    "removed_from_runtime": [
+      {
+        "from": "twogether-common-system",
+        "to": "ai-language-vs-program",
+        "type": "prerequisite",
+        "reason": "A shared system lens is a useful placement anchor, not a proven subject prerequisite. The existing review edge is retained only as historical review evidence."
+      }
+    ],
+    "retain_base_prerequisites_except_removed": true,
+    "retain_base_applies_to": true,
+    "map_base_secondary_relation_to": "applies_to",
+    "runtime_edge_type_boundary": "Only prerequisite, part_of and applies_to are emitted into the runtime ConceptEdge model; only the retained base prerequisite edges are learning dependencies."
+  },
+  "runtime_attachment": {
+    "domain_id": "twogether-domain-ai-agent",
+    "visual_anchor_node_id": "twogether-common-transformation",
+    "visual_anchor_edge_type": "part_of",
+    "domain_member_root": "ai-language-vs-program",
+    "domain_membership_edge_type": "part_of",
+    "common_lens_relations": "The existing graph's non-learning applies_to relations are retained after the questionable prerequisite is removed."
+  },
+  "verification": {
+    "required_card_packet": "content/drafts/ai-agent-core-v1-2026-09-13.json",
+    "required_glossary_revision": "content/revisions/ai-agent-core-glossary-v1-2026-09-13.json",
+    "required_focused_gate": "content.ai-agent-core-publication-contract",
+    "required_cumulative_gate": "content.effective-card-quality-contract"
+  }
+}

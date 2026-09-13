@@ -3,7 +3,8 @@
 
 The audit mirrors the project-owned composition boundary in
 ``src/approvedCurriculum.ts``, ``src/empowerCurriculum.ts``,
-``src/englishCoverageExtension.ts``, ``src/webSystemsCurriculum.ts`` and
+``src/englishCoverageExtension.ts``, ``src/webSystemsCurriculum.ts``,
+``src/aiAgentCurriculum.ts`` and
 ``src/localWorkspace.ts``. It deliberately
 does not read browser-local learner state: that state is private, mutable and
 not part of the built-in content artifact.
@@ -24,8 +25,8 @@ from urllib.parse import quote
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT_PATH = ROOT / "50-Evidence/effective-card-quality-report-2026-09-12.json"
-REVIEW_PATH = ROOT / "50-Evidence/effective-card-quality-review-2026-09-12.md"
+REPORT_PATH = ROOT / "50-Evidence/effective-card-quality-report-2026-09-13.json"
+REVIEW_PATH = ROOT / "50-Evidence/effective-card-quality-review-2026-09-13.md"
 
 CARD_TYPES = {
     "core_recall",
@@ -203,6 +204,7 @@ def build_glossary_catalog(audit: Audit) -> tuple[dict[str, str], dict[str, dict
         "empower": {},
         "english-coverage-extension": {},
         "web-systems": {},
+        "ai-agent-core": {},
     }
     glossary_source = (ROOT / "src/glossary.ts").read_text(encoding="utf-8")
     for match in re.finditer(r'\{ id: "([^"]+)", label: "([^"]+)"', glossary_source):
@@ -237,6 +239,13 @@ def build_glossary_catalog(audit: Audit) -> tuple[dict[str, str], dict[str, dict
         label = str(term.get("label", ""))
         catalog[term_id] = label
         technical_by_track["english-coverage-extension"][term_id] = label
+
+    ai_terms = load_json("content/revisions/ai-agent-core-glossary-v1-2026-09-13.json")
+    for term in ai_terms.get("terms", []):
+        term_id = str(term.get("id", ""))
+        label = str(term.get("label", ""))
+        catalog[term_id] = label
+        technical_by_track["ai-agent-core"][term_id] = label
 
     duplicates = len(catalog) - len(set(catalog))
     if duplicates:
@@ -324,6 +333,19 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
         card.update({"status": "published", "reviewer": "hiep-standing-policy"})
         extension_cards.append(card)
 
+    ai_packet = load_json("content/drafts/ai-agent-core-v1-2026-09-13.json")
+    ai_approval = load_json("content/reviews/ai-agent-core-v1-standing-approval-2026-09-13.json")
+    ai_graph = load_json("content/reviews/ai-agent-curriculum-graph-v1-2026-09-11.json")
+    ai_boundary = load_json("content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json")
+    ai_ids = set(ai_approval.get("card_ids", []))
+    ai_cards = []
+    for source in ai_packet.get("cards", []):
+        if source.get("id") not in ai_ids:
+            continue
+        card = {key: value for key, value in source.items() if key not in {"track", "collection_id"}}
+        card.update({"status": "published", "reviewer": "hiep-standing-policy"})
+        ai_cards.append(card)
+
     graph_packet = load_json("content/drafts/core-curriculum-drafts-v2.json")
     english_node_ids = {card.get("node_id") for card in english_cards}
     english_nodes = [
@@ -345,11 +367,25 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
         "source_refs": ["empower-a2-long-term-learning-review-v1"],
         "maintainer": "hiep",
     }
-    nodes = [*english_nodes, vocabulary_node, *[{**node, "status": "published"} for node in web_packet.get("nodes", [])]]
+    ai_node_ids = {node.get("id") for node in ai_graph.get("nodes", [])}
+    ai_nodes = [{**node, "status": "published"} for node in ai_graph.get("nodes", [])]
+    ai_edges = []
+    for edge in ai_graph.get("edges", []):
+        if edge.get("type") == "prerequisite" and edge.get("from") == "twogether-common-system" and edge.get("to") == "ai-language-vs-program":
+            continue
+        if edge.get("from") not in ai_node_ids or edge.get("to") not in ai_node_ids:
+            continue
+        ai_edges.append({
+            "from": edge.get("from"),
+            "to": edge.get("to"),
+            "type": "applies_to" if edge.get("type") == "secondary_relation" else edge.get("type"),
+        })
+    nodes = [*english_nodes, vocabulary_node, *[{**node, "status": "published"} for node in web_packet.get("nodes", [])], *ai_nodes]
     edges = [
         *english_edges,
         {"from": "core-en-module-09", "to": "core-en-vocabulary-focus", "type": "part_of"},
         *[dict(edge) for edge in web_packet.get("edges", [])],
+        *ai_edges,
     ]
 
     english_collections = [
@@ -403,8 +439,18 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
         for collection in extension_packet.get("collections", [])
         if collection.get("id") in set(extension_approval.get("collection_ids", []))
     ]
-    collections = [*english_collections, *empower_collections, *extension_collections, *web_collections]
-    cards = [*english_cards, *empower_cards, *extension_cards, *web_cards]
+    ai_collections = [
+        {
+            "id": collection.get("id"),
+            "rootNodeId": collection.get("node_id"),
+            "cardIds": list(collection.get("card_ids", [])),
+            "status": "published",
+            "track": "ai-agent-core",
+        }
+        for collection in ai_packet.get("collections", [])
+    ]
+    collections = [*english_collections, *empower_collections, *extension_collections, *web_collections, *ai_collections]
+    cards = [*english_cards, *empower_cards, *extension_cards, *web_cards, *ai_cards]
     packets = {
         "english": {
             "packet_path": "content/drafts/english-core-beginner-revision-v2.json",
@@ -444,6 +490,17 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
             "recorded_sha256": extension_approval.get("source_sha256"),
             "approval": extension_approval,
             "packet": extension_packet,
+        },
+        "ai-agent-core": {
+            "packet_path": "content/drafts/ai-agent-core-v1-2026-09-13.json",
+            "approval_path": "content/reviews/ai-agent-core-v1-standing-approval-2026-09-13.json",
+            "graph_boundary_revision_path": "content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json",
+            "source_registry_path": "50-Evidence/ai-agent-source-comparison-2026-09-11.json",
+            "packet_sha256": sha256("content/drafts/ai-agent-core-v1-2026-09-13.json"),
+            "recorded_sha256": ai_approval.get("source_sha256"),
+            "approval": ai_approval,
+            "graph_boundary_revision": ai_boundary,
+            "packet": ai_packet,
         },
     }
     return cards, nodes, edges, {"collections": collections, "packets": packets, "concise": concise}
@@ -525,6 +582,22 @@ def validate_revisions(audit: Audit, cards: list[dict[str, Any]], packets: dict[
     else:
         audit.passed("revision.empower-a2-graph-boundary-v1", "Empower graph revision targets the exact stable effective card scope")
 
+    ai_record = packets["ai-agent-core"]
+    ai_boundary_relative = "content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json"
+    ai_boundary = ai_record["graph_boundary_revision"]
+    ai_boundary_digest = sha256(ai_boundary_relative)
+    if ai_boundary.get("schema_version") != 1 or ai_boundary.get("status") != "approved_for_runtime_graph_boundary":
+        audit.add("blocker", "revision.ai-agent-graph-status", "AI-agent graph boundary revision is not approved for its scoped runtime relation", evidence=ai_boundary_relative)
+    if ai_boundary.get("base_graph_sha256", "").casefold() != sha256("content/reviews/ai-agent-curriculum-graph-v1-2026-09-11.json"):
+        audit.add("blocker", "revision.ai-agent-base-fingerprint", "AI-agent graph boundary does not fingerprint the immutable review graph", evidence=ai_boundary_relative)
+    if ai_record["approval"].get("graph_boundary_sha256", "").casefold() != ai_boundary_digest:
+        audit.add("blocker", "revision.ai-agent-boundary-fingerprint", "AI-agent approval does not fingerprint its graph-boundary revision", evidence=ai_record["approval_path"])
+    removed = ai_boundary.get("edge_policy", {}).get("removed_from_runtime", [])
+    if len(removed) != 1 or (removed[0].get("from"), removed[0].get("to"), removed[0].get("type")) != ("twogether-common-system", "ai-language-vs-program", "prerequisite"):
+        audit.add("blocker", "revision.ai-agent-common-root-boundary", "AI-agent runtime must disposition exactly the questionable common-root prerequisite", evidence=ai_boundary_relative)
+    else:
+        audit.passed("revision.ai-agent-graph-boundary-v1", "AI-agent runtime retains the internal DAG without promoting the questionable common-root prerequisite")
+
 
 def validate_cards(
     audit: Audit,
@@ -571,6 +644,7 @@ def validate_cards(
             else "empower" if card_id.startswith("coursebook-")
             else "english-coverage-extension" if card_id.startswith("english-extension-")
             else "web-systems" if card_id.startswith("web-")
+            else "ai-agent-core" if card_id.startswith("ai-core-")
             else ""
         )
         for term_id, label in technical_by_track.get(track, {}).items():
@@ -739,7 +813,7 @@ def make_report(audit: Audit, cards: list[dict[str, Any]], nodes: list[dict[str,
         }
     return {
         "schema_version": 1,
-        "report_id": "effective-card-quality-2026-09-12",
+            "report_id": "effective-card-quality-2026-09-13",
         "scope": {
             "effective_builtin_cards": len(cards),
             "effective_nodes": len(nodes),
@@ -756,12 +830,15 @@ def make_report(audit: Audit, cards: list[dict[str, Any]], nodes: list[dict[str,
                 "content/revisions/empower-a2-graph-boundary-v1.json",
                 "content/revisions/concise-model-answers-v1.json",
                 "content/revisions/english-coverage-extension-glossary-v1.json",
+                "content/revisions/ai-agent-core-glossary-v1-2026-09-13.json",
+                "content/revisions/ai-agent-graph-boundary-v1-2026-09-13.json",
             ],
             "runtime_mirror": [
                 "src/approvedCurriculum.ts",
                 "src/empowerCurriculum.ts",
                 "src/englishCoverageExtension.ts",
                 "src/webSystemsCurriculum.ts",
+                "src/aiAgentCurriculum.ts",
                 "src/glossary.ts",
                 "src/dataAdapter.ts",
                 "src/localWorkspace.ts",
@@ -788,7 +865,7 @@ def make_report(audit: Audit, cards: list[dict[str, Any]], nodes: list[dict[str,
 
 def render_review(report: dict[str, Any]) -> str:
     lines = [
-        "# Effective card quality review — 2026-09-12",
+        "# Effective card quality review — 2026-09-13",
         "",
         "This packet audits the composed built-in runtime after approval and revision maps. It does not read or alter learner-local state, raw source packets or approval manifests.",
         "",

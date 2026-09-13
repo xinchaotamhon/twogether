@@ -27,7 +27,7 @@ describe("workspace content migration", () => {
     const migrated = readWorkspace(storage);
     expect(migrated.version).toBe(2);
     expect(migrated.contentVersion).toBe(APPROVED_CONTENT_VERSION);
-    expect(migrated.collections).toHaveLength(32);
+    expect(migrated.collections).toHaveLength(38);
     expect(migrated.collections.some((collection) => LEGACY_FIXTURE_COLLECTION_IDS.has(collection.id))).toBe(false);
     expect(migrated.collections.some((collection) => collection.id === "collection-empower-a2-learning-v1")).toBe(false);
     expect(migrated.collections.some((collection) => collection.id === customCollection.id)).toBe(true);

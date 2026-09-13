@@ -15,19 +15,20 @@ This file is stable navigation. Do not put current test totals, temporary blocke
 7. [Architecture](docs/ARCHITECTURE.md)
 8. [Card authoring contract](docs/CONTENT_AUTHORING.md)
 9. [Content style for Hiệp and Hoàng](docs/CONTENT_STYLE_HIEP_HOANG.md)
-10. [AI authoring acceptance test](docs/AI_AUTHORING_ACCEPTANCE_TEST.md)
-11. [Curriculum expansion roadmap](docs/CURRICULUM_EXPANSION_ROADMAP.md)
-12. [Claude source status](docs/CLAUDE_SOURCE_STATUS.md)
-13. [Adopted resources](10-Resources/RESOURCE_ADOPTIONS.json)
-14. [Resource workflow](10-Resources/README.md)
-15. [Current state](40-State/CURRENT_STATE.md)
-16. [Known failures](40-State/KNOWN_FAILURES.md)
-17. [Resource candidates](40-State/RESOURCE_CANDIDATES.json)
-18. [Next actions](40-State/NEXT_ACTIONS.md)
-19. [Evidence index](50-Evidence/EVIDENCE_INDEX.md)
-20. [Gate registry](gates/gates.json)
-21. [ADR template](60-Decisions/ADR_TEMPLATE.md)
-22. [Next AI handoff](80-Handoffs/NEXT_AI_PROMPT.md)
+10. [Content quality playbook](docs/CONTENT_QUALITY_PLAYBOOK.md)
+11. [AI authoring acceptance test](docs/AI_AUTHORING_ACCEPTANCE_TEST.md)
+12. [Curriculum expansion roadmap](docs/CURRICULUM_EXPANSION_ROADMAP.md)
+13. [Claude source status](docs/CLAUDE_SOURCE_STATUS.md)
+14. [Adopted resources](10-Resources/RESOURCE_ADOPTIONS.json)
+15. [Resource workflow](10-Resources/README.md)
+16. [Current state](40-State/CURRENT_STATE.md)
+17. [Known failures](40-State/KNOWN_FAILURES.md)
+18. [Resource candidates](40-State/RESOURCE_CANDIDATES.json)
+19. [Next actions](40-State/NEXT_ACTIONS.md)
+20. [Evidence index](50-Evidence/EVIDENCE_INDEX.md)
+21. [Gate registry](gates/gates.json)
+22. [ADR template](60-Decisions/ADR_TEMPLATE.md)
+23. [Next AI handoff](80-Handoffs/NEXT_AI_PROMPT.md)
 
 Routine continuation is self-contained here; the Vault is only needed to discover or adopt a new resource or deliberately upgrade the owner standard. If sources conflict, prefer reproducible runtime evidence, current code/schema, accepted decisions, then current state; treat chat and memory as leads.
 
@@ -43,11 +44,11 @@ Routine continuation is self-contained here; the Vault is only needed to discove
 
 ## When adding a flashcard
 
-- Read `docs/CONTENT_AUTHORING.md` and `docs/CONTENT_STYLE_HIEP_HOANG.md` before writing or revising content.
+- Read `docs/CONTENT_AUTHORING.md`, `docs/CONTENT_STYLE_HIEP_HOANG.md` and `docs/CONTENT_QUALITY_PLAYBOOK.md` before writing or revising content.
 - One card has exactly one simple, direct and clear retrieval question, one matching compact answer, and optional on-demand glossary annotations. Split multiple tasks into separate cards.
 - Preserve exact technical keywords when they carry the mechanism; annotate them instead of deleting or replacing them with a long paraphrase.
 - Put stable authoring rules in the two content documents. Put counts, active versions, approval totals, runtime mode and current blockers only in `40-State/CURRENT_STATE.md`.
 - Do not rewrite an immutable source packet. Keep provenance and apply approved corrections through versioned revisions.
 - Before giving a new AI permission to author or promote content, evaluate it with `docs/AI_AUTHORING_ACCEPTANCE_TEST.md`.
 
-Read `docs/CONTENT_AUTHORING.md`, `docs/CONTENT_STYLE_HIEP_HOANG.md` and `docs/CURRICULUM_EXPANSION_ROADMAP.md`. Immutable source/review packets live under `content/drafts/`; exact Human approvals live under `content/reviews/`; `src/approvedCurriculum.ts` derives published runtime without mutating either. Consult `40-State/CURRENT_STATE.md` for the currently active approval rather than recording a changing version here. Place every new card at one or more legitimate DAG prerequisites with model answer, misconception, matching transfer prompt/answer, provenance, and Human-review status; then run focused content/support checks plus all cumulative gates. AI generation, fresh-agent critique and in-app visibility are never publication.
+Read `docs/CONTENT_AUTHORING.md`, `docs/CONTENT_STYLE_HIEP_HOANG.md`, `docs/CONTENT_QUALITY_PLAYBOOK.md` and `docs/CURRICULUM_EXPANSION_ROADMAP.md`. Immutable source/review packets live under `content/drafts/`; exact Human approvals live under `content/reviews/`; `src/approvedCurriculum.ts` derives published runtime without mutating either. Consult `40-State/CURRENT_STATE.md` for the currently active approval rather than recording a changing version here. Place every new card at one or more legitimate DAG prerequisites with model answer, misconception, matching transfer prompt/answer, provenance, and Human-review status; then run focused content/support checks plus all cumulative gates. AI generation, fresh-agent critique and in-app visibility are never publication.

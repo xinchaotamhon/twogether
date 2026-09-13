@@ -54,7 +54,7 @@
       "introduced_by": "root-first-curriculum-expansion-2026-09-13",
       "invariant": "A high card count cannot bypass the common-principle audit, actual source/runtime relation checks, honest cross-domain relations or explicit partial coverage",
       "owner": "hiep",
-      "evidence": "50-Evidence/common-principles-coverage-2026-09-13.json"
+      "evidence": "50-Evidence/common-principles-coverage-ai-agent-runtime-delta-2026-09-13.json"
     },
     {
       "id": "foundation.standard-adoption",
@@ -82,7 +82,7 @@
       "introduced_by": "luna-content-completion-stage-2",
       "invariant": "Effective cards are checked after packet, approval and additive revision composition; blockers and unresolved pair corrections cannot enter the built-in study artifact",
       "owner": "hiep",
-      "evidence": "50-Evidence/effective-card-quality-review-2026-09-12.md"
+      "evidence": "50-Evidence/effective-card-quality-review-2026-09-13.md"
     },
     {
       "id": "content.english-stage3-contract",
@@ -146,7 +146,7 @@
     },
     {
       "id": "content.ai-agent-research-contract",
-      "description": "AI-agent research uses five official sources, candidate-only adoption and an acyclic review graph with plan-only labs",
+      "description": "The original AI-agent research artifacts keep five official sources candidate-only, an acyclic review graph and plan-only labs",
       "tier": "smoke",
       "command": ["{python}", "tools/check_ai_agent_stage6.py"],
       "cwd": ".",
@@ -155,9 +155,24 @@
       "required": true,
       "enabled": true,
       "introduced_by": "luna-content-completion-stage-6",
-      "invariant": "AI-agent mechanisms are source-traceable and reviewable without publishing cards, adopting a vendor runtime, or weakening the credential/data boundary",
+      "invariant": "The original research/adoption boundary remains review-only; any project-owned non-lexeme cards must use the separate AI Core publication contract",
       "owner": "hiep",
       "evidence": "50-Evidence/ai-agent-source-comparison-2026-09-11.md"
+    },
+    {
+      "id": "content.ai-agent-core-publication-contract",
+      "description": "AI-agent Core mechanisms are source-linked, glossary-supported and published only through an exact additive non-lexeme boundary",
+      "tier": "smoke",
+      "command": ["{python}", "tools/check_ai_agent_core.py"],
+      "cwd": ".",
+      "timeout_seconds": 20,
+      "expected_exit_code": 0,
+      "required": true,
+      "enabled": true,
+      "introduced_by": "ai-agent-core-v1-2026-09-13",
+      "invariant": "The AI mechanism packet can add studyable project knowledge without adopting vendor resources, publishing ordinary lexemes, promoting a questionable cross-domain prerequisite or touching learner/cloud state",
+      "owner": "hiep",
+      "evidence": "content/reviews/ai-agent-core-v1-standing-approval-2026-09-13.json"
     },
     {
       "id": "foundation.resource-records",

@@ -1,6 +1,6 @@
 # AI Authoring Acceptance Test
 
-Use this bounded test when checking whether a new AI can work on Twogether from repository memory alone. It tests routing and authoring discipline; it does not prove that a model is generally intelligent or that a curriculum is complete.
+Use this bounded test when checking whether a new AI can work on Twogether from repository memory alone. The candidate must read `docs/CONTENT_QUALITY_PLAYBOOK.md` before attempting the test. It tests routing and authoring discipline; it does not prove that a model is generally intelligent or that a curriculum is complete.
 
 ## Cold-start instruction
 
