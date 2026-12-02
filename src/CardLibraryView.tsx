@@ -5,6 +5,8 @@ import {
   EMPOWER_KNOWLEDGE_COLLECTIONS,
   EMPOWER_VOCABULARY_COLLECTION,
 } from "./empowerCurriculum";
+import { COLLECTION_FIXTURES } from "./collections";
+import { COMMON_SPOKEN_VOCABULARY_COLLECTION } from "./commonSpokenVocabulary";
 import { GraphBranchAuthoring } from "./GraphBranchAuthoring";
 import { archiveCard, publishCardDraft, saveCardDraft } from "./localWorkspace";
 import {
@@ -30,11 +32,7 @@ interface CardLibraryViewProps {
 }
 
 const PAGE_SIZE = 18;
-const ALL_COLLECTIONS: CardCollection[] = [
-  ...APPROVED_ENGLISH_COLLECTIONS,
-  ...EMPOWER_KNOWLEDGE_COLLECTIONS,
-  EMPOWER_VOCABULARY_COLLECTION,
-];
+const ALL_COLLECTIONS: readonly CardCollection[] = COLLECTION_FIXTURES;
 
 const statusLabels: Record<CardStatus, string> = {
   draft: "Bản nháp",
@@ -55,6 +53,9 @@ const typeLabels: Record<CardType, string> = {
 function sourceLabel(card: Card): string {
   if (card.id.startsWith("coursebook-a2-")) return "Empower A2";
   if (card.id.startsWith("core-en-")) return "English Core";
+  if (card.id.startsWith("spoken-vocab-")) return "Từ vựng khẩu ngữ";
+  if (card.id.startsWith("web-")) return "Web Systems";
+  if (card.id.startsWith("ai-core-")) return "AI Agent Core";
   return "Tự tạo";
 }
 
@@ -283,11 +284,21 @@ export function CardLibraryView({
             <select value={collectionFilter} onChange={(event) => setCollectionFilter(event.target.value)}>
               <option value="all">Tất cả các bộ</option>
               <option value="local">Thẻ tự tạo / chưa xếp bộ</option>
+              <optgroup label="Từ vựng khẩu ngữ">
+                <option value={COMMON_SPOKEN_VOCABULARY_COLLECTION.id}>{COMMON_SPOKEN_VOCABULARY_COLLECTION.title}</option>
+              </optgroup>
               <optgroup label="English Core">
                 {APPROVED_ENGLISH_COLLECTIONS.map((collection) => <option key={collection.id} value={collection.id}>{collection.title}</option>)}
               </optgroup>
               <optgroup label="Empower A2">
                 {[...EMPOWER_KNOWLEDGE_COLLECTIONS, EMPOWER_VOCABULARY_COLLECTION].map((collection) => <option key={collection.id} value={collection.id}>{collection.title}</option>)}
+              </optgroup>
+              <optgroup label="Các bộ khác">
+                {COLLECTION_FIXTURES.filter((c) =>
+                  !APPROVED_ENGLISH_COLLECTIONS.some((a) => a.id === c.id) &&
+                  ![...EMPOWER_KNOWLEDGE_COLLECTIONS, EMPOWER_VOCABULARY_COLLECTION].some((e) => e.id === c.id) &&
+                  c.id !== COMMON_SPOKEN_VOCABULARY_COLLECTION.id
+                ).map((collection) => <option key={collection.id} value={collection.id}>{collection.title}</option>)}
               </optgroup>
             </select>
           </label>

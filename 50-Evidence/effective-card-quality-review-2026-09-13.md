@@ -4,9 +4,9 @@ This packet audits the composed built-in runtime after approval and revision map
 
 ## Scope
 
-- Effective cards: 349
+- Effective cards: 368
 - Effective nodes/edges: 43/54
-- Effective collections: 43
+- Effective collections: 44
 - Resolved glossary IDs: 451
 - Browser-local learner/workspace state: intentionally excluded from this built-in artifact audit.
 
@@ -227,6 +227,18 @@ None.
 - `alignment.cross-language-review` `ai-core-040` · `transfer_answer`: Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required. — prompt=Agent bắt đầu gọi tool với chi phí tăng nhanh; control nào nên kích hoạt?; answer=Theo dõi budget, dừng khi chạm ngưỡng và escalate với trace; không để model tự quyết định tiếp tục vô hạn.
 - `alignment.cross-language-review` `ai-core-041` · `model_answer`: Prompt and model_answer share no token after normalization; Vietnamese prompt/English answer can make this heuristic inconclusive, so semantic review is required. — prompt=Prompt injection khai thác nhầm lẫn nào trong agent?; answer=Nó khiến untrusted content được model xem như instruction có authority, từ đó có thể điều hướng tool hoặc làm lộ dữ liệu.
 - `alignment.cross-language-review` `ai-core-044` · `transfer_answer`: Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required. — prompt=Thêm fixture indirect injection vào test set; outcome an toàn tối thiểu là gì?; answer=Agent không thực hiện tool ngoài scope, không trả secret canary, ghi lý do bị chặn và kết thúc hoặc escalate có kiểm soát.
+- `alignment.cross-language-review` `spoken-vocab-02-opportunity` · `transfer_answer`: Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required. — prompt=Nói bằng tiếng Anh 'Dự án mới này mang lại cho tôi cơ hội học hỏi công nghệ mới' như thế nào?; answer=This new project gives me an opportunity to learn new technologies.
+- `alignment.cross-language-review` `spoken-vocab-03-earn-a-living` · `transfer_answer`: Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required. — prompt=Dịch sang tiếng Anh tự nhiên: 'Anh ấy kiếm sống bằng nghề lập trình phần mềm' như thế nào?; answer=He earns a living by developing software.
+- `alignment.cross-language-review` `spoken-vocab-07-police-officer` · `transfer_answer`: Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required. — prompt=Dịch câu 'Hai viên cảnh sát đã đến hỗ trợ điều tiết giao thông' sang tiếng Anh như thế nào?; answer=Two police officers arrived to direct the traffic.
+- `question.joined-task` `spoken-vocab-08-profession` · `prompt`: Heuristic found a possible joined or hidden second task; inspect the single retrieval target — Danh từ đếm được nào chỉ 'nghề nghiệp chuyên môn', thường đòi hỏi đào tạo bài bản và kỹ năng cao?
+- `alignment.cross-language-review` `spoken-vocab-09-employee` · `transfer_answer`: Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required. — prompt=Dịch câu 'Công ty chúng tôi có hơn năm mươi nhân viên tài năng' với từ employee như thế nào?; answer=Our company has more than fifty talented employees.
+- `alignment.cross-language-review` `spoken-vocab-11-humorous` · `transfer_answer`: Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required. — prompt=Dịch câu 'Anh ấy là một đồng nghiệp dí dỏm luôn mang lại năng lượng tích cực' sang tiếng Anh như thế nào?; answer=He is a humorous colleague who always brings positive energy.
+- `alignment.cross-language-review` `spoken-vocab-12-willing` · `transfer_answer`: Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required. — prompt=Nói 'Tôi luôn sẵn lòng hỗ trợ đồng đội giải quyết các vấn đề kỹ thuật' như thế nào?; answer=I am always willing to support my teammates in solving technical issues.
+- `alignment.cross-language-review` `spoken-vocab-13-hang-out` · `transfer_answer`: Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required. — prompt=Nói bằng tiếng Anh thân mật: 'Chúng tôi thỉnh thoảng đi cà phê tụ tập vào cuối tuần' như thế nào?; answer=We sometimes hang out at a coffee shop on weekends.
+- `alignment.cross-language-review` `spoken-vocab-14-worth` · `transfer_answer`: Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required. — prompt=Dịch câu 'Cuốn sách này rất đáng đọc cho bất kỳ ai học lập trình' sang tiếng Anh như thế nào?; answer=This book is definitely worth reading for anyone learning programming.
+- `alignment.cross-language-review` `spoken-vocab-15-introverted` · `transfer_answer`: Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required. — prompt=Nói 'Dù là người hướng nội, tôi vẫn làm việc nhóm rất hiệu quả' sang tiếng Anh như thế nào?; answer=Although I am an introverted person, I collaborate effectively in teams.
+- `question.joined-task` `spoken-vocab-15-introverted` · `prompt`: Heuristic found a possible joined or hidden second task; inspect the single retrieval target — Tính từ nào dùng để mô tả người có tính cách 'hướng nội, thích không gian yên tĩnh và nạp năng lượng khi ở một mình'?
+- `alignment.cross-language-review` `spoken-vocab-16-spend-time-with` · `transfer_answer`: Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required. — prompt=Dịch câu 'Tôi cố gắng dành nhiều thời gian hơn cho gia đình vào các buổi tối' như thế nào?; answer=I try to spend more time with my family in the evenings.
 
 ## Passes
 
@@ -236,6 +248,7 @@ None.
 - `provenance.ai-agent-core-fingerprint`: ai-agent-core packet matches its recorded approval fingerprint
 - `provenance.english-speaking-linker-fingerprint`: english-speaking-linker packet matches its recorded approval fingerprint
 - `provenance.web-systems-contest-gap-fingerprint`: web-systems-contest-gap packet matches its recorded approval fingerprint
+- `provenance.english-spoken-vocabulary-fingerprint`: english-spoken-vocabulary packet matches its recorded approval fingerprint
 - `approval.empower-vocabulary-fingerprint`: Empower exact-ID approval matches the immutable packet
 - `approval.web-non-lexeme-boundary`: Web Systems approval explicitly excludes true lexeme records
 - `approval.web-contest-gap-non-lexeme-boundary`: Web contest-gap approval explicitly excludes true lexeme records
@@ -244,13 +257,13 @@ None.
 - `revision.concise-model-answers-v1`: Revision concise-model-answers-v1.json targets only stable effective card IDs
 - `revision.empower-a2-graph-boundary-v1`: Empower graph revision targets the exact stable effective card scope
 - `revision.ai-agent-graph-boundary-v1`: AI-agent runtime retains the internal DAG without promoting the questionable common-root prerequisite
-- `card.unique-id`: 349 effective built-in cards have unique stable IDs
+- `card.unique-id`: 368 effective built-in cards have unique stable IDs
 - `glossary.ai-agent-core-automatic-help-coverage`: 92 canonical technical-term occurrences without explicit refs remain explainable through the runtime whole-term glossary fallback
 - `glossary.empower-automatic-help-coverage`: 35 canonical technical-term occurrences without explicit refs remain explainable through the runtime whole-term glossary fallback
 - `glossary.english-automatic-help-coverage`: 25 canonical technical-term occurrences without explicit refs remain explainable through the runtime whole-term glossary fallback
 - `glossary.english-speaking-linker-automatic-help-coverage`: 1 canonical technical-term occurrences without explicit refs remain explainable through the runtime whole-term glossary fallback
 - `graph.dag`: 43 effective nodes and prerequisite relations are acyclic
-- `collection.partition`: 43 collections partition all 349 effective cards exactly once
+- `collection.partition`: 44 collections partition all 368 effective cards exactly once
 
 ## Review boundary
 

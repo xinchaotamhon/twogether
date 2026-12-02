@@ -96,7 +96,7 @@ test.describe("Twogether P0 browser contract", () => {
     await expect(page.getByText("KNOWLEDGE MAP · DAG")).toHaveCount(0);
     await expect(page.getByText("shared content")).toHaveCount(0);
     await expect(page.getByText("Đây là một lối đi gợi ý, không phải chiếc cây hoàn hảo của tiếng Anh.")).toHaveCount(0);
-    await expect(page.getByTestId("tree-node-twogether-universal-root")).toContainText("349 thẻ học ngay");
+    await expect(page.getByTestId("tree-node-twogether-universal-root")).toContainText("368 thẻ học ngay");
     await expect(page.getByTestId("tree-node-twogether-common-system")).toContainText("Mô hình một hệ thống");
     await expect(page.getByTestId("tree-node-web-react")).toContainText("Học · 20 thẻ");
     await expect(page.getByTestId("nav-progress")).toHaveCount(0);

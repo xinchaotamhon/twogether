@@ -2,10 +2,10 @@
   "schema_version": 1,
   "report_id": "effective-card-quality-2026-09-13",
   "scope": {
-    "effective_builtin_cards": 349,
+    "effective_builtin_cards": 368,
     "effective_nodes": 43,
     "effective_edges": 54,
-    "effective_collections": 43,
+    "effective_collections": 44,
     "glossary_ids": 451,
     "local_workspace_edits": "not included; browser-local learner/project state is a separate mutable boundary"
   },
@@ -60,6 +60,12 @@
         "source_registry_path": "content/sources/web-systems-contest-gap-official-sources-v1-2026-09-13.json",
         "packet_sha256": "4eb7b6904b9b1dd8358cbadb0660abac1b2b6a724bb70c0b29da41ec001e557c",
         "recorded_sha256": "4EB7B6904B9B1DD8358CBADB0660ABAC1B2B6A724BB70C0B29DA41EC001E557C"
+      },
+      "english-spoken-vocabulary": {
+        "packet_path": "content/drafts/common-spoken-vocabulary-v1-2026-09-15.json",
+        "approval_path": "content/reviews/common-spoken-vocabulary-v1-owner-approval-2026-09-15.json",
+        "packet_sha256": "73040767d93663f341a33c58d0d01589fb09ba6e36fd703cb75547f2c161dacc",
+        "recorded_sha256": "73040767D93663F341A33C58D0D01589FB09BA6E36FD703CB75547F2C161DACC"
       }
     },
     "revisions": [
@@ -89,8 +95,8 @@
   "summary": {
     "blocker": 0,
     "correction": 0,
-    "warning": 207,
-    "pass": 21
+    "warning": 219,
+    "pass": 22
   },
   "findings": {
     "blocker": [],
@@ -1502,6 +1508,90 @@
         "card_id": "ai-core-044",
         "field": "transfer_answer",
         "evidence": "prompt=Thêm fixture indirect injection vào test set; outcome an toàn tối thiểu là gì?; answer=Agent không thực hiện tool ngoài scope, không trả secret canary, ghi lý do bị chặn và kết thúc hoặc escalate có kiểm soát."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "spoken-vocab-02-opportunity",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói bằng tiếng Anh 'Dự án mới này mang lại cho tôi cơ hội học hỏi công nghệ mới' như thế nào?; answer=This new project gives me an opportunity to learn new technologies."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "spoken-vocab-03-earn-a-living",
+        "field": "transfer_answer",
+        "evidence": "prompt=Dịch sang tiếng Anh tự nhiên: 'Anh ấy kiếm sống bằng nghề lập trình phần mềm' như thế nào?; answer=He earns a living by developing software."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "spoken-vocab-07-police-officer",
+        "field": "transfer_answer",
+        "evidence": "prompt=Dịch câu 'Hai viên cảnh sát đã đến hỗ trợ điều tiết giao thông' sang tiếng Anh như thế nào?; answer=Two police officers arrived to direct the traffic."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "spoken-vocab-08-profession",
+        "field": "prompt",
+        "evidence": "Danh từ đếm được nào chỉ 'nghề nghiệp chuyên môn', thường đòi hỏi đào tạo bài bản và kỹ năng cao?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "spoken-vocab-09-employee",
+        "field": "transfer_answer",
+        "evidence": "prompt=Dịch câu 'Công ty chúng tôi có hơn năm mươi nhân viên tài năng' với từ employee như thế nào?; answer=Our company has more than fifty talented employees."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "spoken-vocab-11-humorous",
+        "field": "transfer_answer",
+        "evidence": "prompt=Dịch câu 'Anh ấy là một đồng nghiệp dí dỏm luôn mang lại năng lượng tích cực' sang tiếng Anh như thế nào?; answer=He is a humorous colleague who always brings positive energy."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "spoken-vocab-12-willing",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói 'Tôi luôn sẵn lòng hỗ trợ đồng đội giải quyết các vấn đề kỹ thuật' như thế nào?; answer=I am always willing to support my teammates in solving technical issues."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "spoken-vocab-13-hang-out",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói bằng tiếng Anh thân mật: 'Chúng tôi thỉnh thoảng đi cà phê tụ tập vào cuối tuần' như thế nào?; answer=We sometimes hang out at a coffee shop on weekends."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "spoken-vocab-14-worth",
+        "field": "transfer_answer",
+        "evidence": "prompt=Dịch câu 'Cuốn sách này rất đáng đọc cho bất kỳ ai học lập trình' sang tiếng Anh như thế nào?; answer=This book is definitely worth reading for anyone learning programming."
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "spoken-vocab-15-introverted",
+        "field": "transfer_answer",
+        "evidence": "prompt=Nói 'Dù là người hướng nội, tôi vẫn làm việc nhóm rất hiệu quả' sang tiếng Anh như thế nào?; answer=Although I am an introverted person, I collaborate effectively in teams."
+      },
+      {
+        "code": "question.joined-task",
+        "message": "Heuristic found a possible joined or hidden second task; inspect the single retrieval target",
+        "card_id": "spoken-vocab-15-introverted",
+        "field": "prompt",
+        "evidence": "Tính từ nào dùng để mô tả người có tính cách 'hướng nội, thích không gian yên tĩnh và nạp năng lượng khi ở một mình'?"
+      },
+      {
+        "code": "alignment.cross-language-review",
+        "message": "Transfer prompt and transfer_answer share no token after normalization; Vietnamese instruction/English worked example can make this heuristic inconclusive, so semantic review is required.",
+        "card_id": "spoken-vocab-16-spend-time-with",
+        "field": "transfer_answer",
+        "evidence": "prompt=Dịch câu 'Tôi cố gắng dành nhiều thời gian hơn cho gia đình vào các buổi tối' như thế nào?; answer=I try to spend more time with my family in the evenings."
       }
     ],
     "pass": [
@@ -1528,6 +1618,10 @@
       {
         "code": "provenance.web-systems-contest-gap-fingerprint",
         "message": "web-systems-contest-gap packet matches its recorded approval fingerprint"
+      },
+      {
+        "code": "provenance.english-spoken-vocabulary-fingerprint",
+        "message": "english-spoken-vocabulary packet matches its recorded approval fingerprint"
       },
       {
         "code": "approval.empower-vocabulary-fingerprint",
@@ -1563,7 +1657,7 @@
       },
       {
         "code": "card.unique-id",
-        "message": "349 effective built-in cards have unique stable IDs"
+        "message": "368 effective built-in cards have unique stable IDs"
       },
       {
         "code": "glossary.ai-agent-core-automatic-help-coverage",
@@ -1587,7 +1681,7 @@
       },
       {
         "code": "collection.partition",
-        "message": "43 collections partition all 349 effective cards exactly once"
+        "message": "44 collections partition all 368 effective cards exactly once"
       }
     ]
   },

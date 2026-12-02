@@ -385,6 +385,17 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
         card.update({"status": "published", "reviewer": "hiep-standing-policy"})
         web_contest_gap_cards.append(card)
 
+    common_spoken_vocab_packet = load_json("content/drafts/common-spoken-vocabulary-v1-2026-09-15.json")
+    common_spoken_vocab_approval = load_json("content/reviews/common-spoken-vocabulary-v1-owner-approval-2026-09-15.json")
+    common_spoken_vocab_ids = set(common_spoken_vocab_approval.get("card_ids", []))
+    common_spoken_vocab_cards = []
+    for source in common_spoken_vocab_packet.get("cards", []):
+        if source.get("id") not in common_spoken_vocab_ids:
+            continue
+        card = dict(source)
+        card.update({"status": "published", "reviewer": "hiep"})
+        common_spoken_vocab_cards.append(card)
+
     graph_packet = load_json("content/drafts/core-curriculum-drafts-v2.json")
     english_node_ids = {card.get("node_id") for card in english_cards}
     english_nodes = [
@@ -510,8 +521,15 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
         for collection in web_contest_gap_packet.get("collections", [])
         if collection.get("id") in set(web_contest_gap_approval.get("collection_ids", []))
     ]
-    collections = [*english_collections, *empower_collections, *extension_collections, *web_collections, *ai_collections, *speaking_collections, *web_contest_gap_collections]
-    cards = [*english_cards, *empower_cards, *extension_cards, *web_cards, *ai_cards, *speaking_cards, *web_contest_gap_cards]
+    common_spoken_vocab_collection = {
+        "id": common_spoken_vocab_packet["collection"]["id"],
+        "rootNodeId": common_spoken_vocab_packet["collection"]["node_id"],
+        "cardIds": list(common_spoken_vocab_packet["collection"]["card_ids"]),
+        "status": "published",
+        "track": "english-spoken-vocabulary",
+    }
+    collections = [*english_collections, *empower_collections, *extension_collections, *web_collections, *ai_collections, *speaking_collections, *web_contest_gap_collections, common_spoken_vocab_collection]
+    cards = [*english_cards, *empower_cards, *extension_cards, *web_cards, *ai_cards, *speaking_cards, *web_contest_gap_cards, *common_spoken_vocab_cards]
     packets = {
         "english": {
             "packet_path": "content/drafts/english-core-beginner-revision-v2.json",
@@ -580,6 +598,14 @@ def compose_effective_content(audit: Audit) -> tuple[list[dict[str, Any]], list[
             "recorded_sha256": web_contest_gap_approval.get("source_sha256"),
             "approval": web_contest_gap_approval,
             "packet": web_contest_gap_packet,
+        },
+        "english-spoken-vocabulary": {
+            "packet_path": "content/drafts/common-spoken-vocabulary-v1-2026-09-15.json",
+            "approval_path": "content/reviews/common-spoken-vocabulary-v1-owner-approval-2026-09-15.json",
+            "packet_sha256": sha256("content/drafts/common-spoken-vocabulary-v1-2026-09-15.json"),
+            "recorded_sha256": common_spoken_vocab_approval.get("source_sha256"),
+            "approval": common_spoken_vocab_approval,
+            "packet": common_spoken_vocab_packet,
         },
     }
     return cards, nodes, edges, {"collections": collections, "packets": packets, "concise": concise}

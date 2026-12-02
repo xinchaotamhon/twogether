@@ -10,6 +10,7 @@ import { ENGLISH_COVERAGE_EXTENSION_COLLECTIONS } from "./englishCoverageExtensi
 import { AI_AGENT_CORE_COLLECTIONS } from "./aiAgentCurriculum";
 import { ENGLISH_SPEAKING_LINKER_COLLECTIONS } from "./englishSpeakingLinker";
 import { WEB_SYSTEMS_CONTEST_GAP_COLLECTIONS } from "./webSystemsContestGap";
+import { COMMON_SPOKEN_VOCABULARY_COLLECTION } from "./commonSpokenVocabulary";
 
 /** Built-in collections are content-versioned; learner-created collections live in localWorkspace. */
 export const COLLECTION_FIXTURES: readonly CardCollection[] = [
@@ -21,6 +22,7 @@ export const COLLECTION_FIXTURES: readonly CardCollection[] = [
   ...AI_AGENT_CORE_COLLECTIONS,
   ...ENGLISH_SPEAKING_LINKER_COLLECTIONS,
   ...WEB_SYSTEMS_CONTEST_GAP_COLLECTIONS,
+  COMMON_SPOKEN_VOCABULARY_COLLECTION,
 ];
 
 export function cardsInCollection(cards: readonly Card[], collection: CardCollection): Card[] {

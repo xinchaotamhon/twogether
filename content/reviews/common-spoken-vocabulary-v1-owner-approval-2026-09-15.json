@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "decision_id": "common-spoken-vocabulary-v1-owner-approval-2026-09-15",
+  "decided_at": "2026-09-15",
+  "decided_by": "hiep",
+  "decision": "approved_for_published_study_by_exact_ids",
+  "curriculum_id": "common-spoken-vocabulary-v1",
+  "source_packet": "content/drafts/common-spoken-vocabulary-v1-2026-09-15.json",
+  "source_sha256": "73040767D93663F341A33C58D0D01589FB09BA6E36FD703CB75547F2C161DACC",
+  "approved_scope": {
+    "rule": "all 19 high-value communicative vocabulary and phrase cards derived from observed production needs",
+    "expected_count": 19
+  },
+  "card_ids": [
+    "spoken-vocab-01-furthermore",
+    "spoken-vocab-02-opportunity",
+    "spoken-vocab-03-earn-a-living",
+    "spoken-vocab-04-decent",
+    "spoken-vocab-05-cost",
+    "spoken-vocab-06-ethnic",
+    "spoken-vocab-07-police-officer",
+    "spoken-vocab-08-profession",
+    "spoken-vocab-09-employee",
+    "spoken-vocab-10-enthusiastic",
+    "spoken-vocab-11-humorous",
+    "spoken-vocab-12-willing",
+    "spoken-vocab-13-hang-out",
+    "spoken-vocab-14-worth",
+    "spoken-vocab-15-introverted",
+    "spoken-vocab-16-spend-time-with",
+    "spoken-vocab-17-worry",
+    "spoken-vocab-18-consider-yourself",
+    "spoken-vocab-19-see-yourself-as"
+  ],
+  "collection_ids": [
+    "collection-english-spoken-vocabulary"
+  ],
+  "owner_note": "Hiệp explicitly approved all 19 common spoken vocabulary cards for published study on the English tree and flashcard review."
+}

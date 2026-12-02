@@ -1,4 +1,4 @@
-const CACHE_NAME = "twogether-shell-v6";
+const CACHE_NAME = "twogether-shell-v7";
 const APP_SHELL = ["/", "/manifest.webmanifest", "/icon-192.svg", "/icon-512.svg"];
 
 self.addEventListener("install", (event) => {

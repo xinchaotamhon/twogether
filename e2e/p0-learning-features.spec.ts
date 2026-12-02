@@ -50,7 +50,7 @@ test.describe("Twogether local learning features", () => {
     await page.goto("/");
     await page.getByTestId("learner-choice-hiep").click();
     await page.getByTestId("nav-cards").click();
-    await expect(page.locator(".library-results-bar")).toContainText("349");
+    await expect(page.locator(".library-results-bar")).toContainText("368");
     await page.getByTestId("nav-map").click({ force: true });
     await page.getByRole("button", { name: "Học bộ Expanding the Clause, 9 thẻ" }).click();
     await page.getByTestId("card-jump-range").fill("4");
@@ -82,7 +82,7 @@ test.describe("Twogether local learning features", () => {
     await page.goto("/");
     await page.getByTestId("learner-choice-hiep").click();
     await page.getByTestId("nav-cards").click();
-    await expect(page.locator(".library-results-bar")).toContainText("349");
+    await expect(page.locator(".library-results-bar")).toContainText("368");
     await page.getByLabel("Bộ thẻ").selectOption("collection-empower-vocabulary-focus");
     await expect(page.locator(".compact-card-row")).toHaveCount(7);
     await expect(page.getByText("Duyệt và đưa vào cây")).toHaveCount(0);
@@ -115,5 +115,20 @@ test.describe("Twogether local learning features", () => {
     await page.getByTestId("library-row-core-en-bridge-02").getByRole("button", { name: /Sửa thẻ/ }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await expect(page.getByLabel("Thử chuyển sang tình huống mới")).not.toHaveValue("");
+  });
+
+  test("publishes all 19 common spoken vocabulary cards into published study collection", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("learner-choice-hiep").click();
+    await page.getByTestId("nav-cards").click();
+    await page.getByLabel("Bộ thẻ").selectOption("collection-english-spoken-vocabulary");
+    await expect(page.locator(".library-results-bar")).toContainText("19");
+    await expect(page.locator(".compact-card-row")).toHaveCount(18);
+    await page.getByRole("button", { name: "Sau →" }).click();
+    await expect(page.locator(".compact-card-row")).toHaveCount(1);
+    await page.getByTestId("library-row-spoken-vocab-19-see-yourself-as").getByRole("button", { name: /Sửa thẻ/ }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(page.getByRole("dialog")).toContainText("see yourself as");
+    await page.getByRole("dialog").getByRole("button", { name: "Đóng" }).click();
   });
 });

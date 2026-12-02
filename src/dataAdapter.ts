@@ -23,6 +23,7 @@ import {
 } from "./aiAgentCurriculum";
 import { ENGLISH_SPEAKING_LINKER_CARDS } from "./englishSpeakingLinker";
 import { WEB_SYSTEMS_CONTEST_GAP_CARDS } from "./webSystemsContestGap";
+import { COMMON_SPOKEN_VOCABULARY_CARDS } from "./commonSpokenVocabulary";
 import { applyRating, createInitialFsrsCard } from "./scheduler";
 import type {
   AttemptKind,
@@ -214,6 +215,7 @@ export function createLocalDataAdapter(
     ...AI_AGENT_CORE_CARDS,
     ...ENGLISH_SPEAKING_LINKER_CARDS,
     ...WEB_SYSTEMS_CONTEST_GAP_CARDS,
+    ...COMMON_SPOKEN_VOCABULARY_CARDS,
   ];
   const nodes = [...APPROVED_ENGLISH_NODES, EMPOWER_VOCABULARY_NODE, ...WEB_SYSTEMS_NODES, ...AI_AGENT_CORE_NODES];
   const edges = [...APPROVED_ENGLISH_EDGES, EMPOWER_VOCABULARY_EDGE, ...WEB_SYSTEMS_EDGES, ...AI_AGENT_CORE_EDGES];
